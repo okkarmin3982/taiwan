@@ -17,6 +17,18 @@ a{color:var(--blue)}
 .band{padding:clamp(20px,3vw,40px) max(4vw,16px)}.wrap{max-width:1240px;margin:0 auto}
 .scroll{overflow-x:auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.tmctl{justify-content:space-between;flex-wrap:wrap;gap:10px;align-items:end}.ctl label.tmck{display:flex;flex-direction:row;align-items:center;gap:8px;white-space:nowrap}.tmck input{width:18px;height:18px}
+.tmgrid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;margin-top:12px;align-items:start}
+@media (max-width:900px){.tmgrid{grid-template-columns:minmax(0,1fr)}}
+.tmw{height:min(74vh,680px)}.tmnomap[hidden]{display:none}.tmnomap{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;color:var(--mute);z-index:3}
+.tmlist{max-height:min(74vh,680px);overflow:auto;padding:10px 12px}
+.tmlist h4{margin:14px 0 6px;font:700 15px "Gothic A1",sans-serif;display:flex;align-items:center;gap:8px}.tmlist h4:first-child{margin-top:4px}
+.tmlist button{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;background:none;border:0;border-radius:10px;padding:7px 6px;cursor:pointer;color:inherit;font:inherit}
+.tmlist button:hover,.tmlist button[aria-current=true]{background:var(--panel)}
+.tmlist button small{display:block;color:var(--mute);font-size:12.5px}.tmlist .lpin{flex:none;width:24px;height:24px;font-size:11px}
+.tmleg{display:flex;flex-wrap:wrap;gap:6px 16px;margin:10px 2px;font-size:13.5px;color:var(--mute)}.tmleg span{display:flex;align-items:center;gap:6px}.tmleg i{width:14px;height:14px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line)}
+.tmnear{margin-top:10px;padding:12px 14px}.tmnear h4{margin:0 0 6px;font:700 15px "Gothic A1",sans-serif}.tmnear ol{margin:0;padding-left:20px}.tmnear li{margin:3px 0}
+.tmpop b{display:block;font-size:14px}.tmpop .sub{display:block;margin:2px 0 6px}.tmpop a{margin-right:10px}.tmpk{color:#c79a1e;font-weight:700}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0]?.cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script><style>
 /* Fresh theme: sea-glass mint ground, teal-to-sky header, coral accent */
 :root{--bg:light-dark(#ffffff,#0f2228);--panel:light-dark(#eaf7f3,#16313a);--ink:light-dark(#0e2a33,#e6f6f4);--mute:light-dark(#4f6b72,#9cc1c4);--line:light-dark(#d3ebe5,#244650);--blue:light-dark(#0a7ea8,#4fd1d9);--red:light-dark(#f2545b,#ff7d84);--land:light-dark(#dff3ec,#1b3a40);--sea:light-dark(#f2fbff,#0d1f25)}
@@ -437,6 +449,15 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,.bt:focus-visibl
 <div id="wxTrip"></div>
 </div></section>
 
+<!-- TRIP MAP (v5) -->
+<section class="tabp band" id="tab-trip" hidden><div class="wrap">
+<div class="ph"><h2>Trip map: every hotel, restaurant and sight</h2><p>All your places on one map. It updates by itself when you change a hotel, a restaurant or a stop. Tap a pin or a name in the list for directions. Turn on live location to see where you are and what's closest.</p></div>
+<div class="ctl tmctl"><div class="seg" id="tmF" role="group" aria-label="Show"></div><label>Day<select id="tmDay"></select></label><label class="tmck"><input type="checkbox" id="tmLines" checked> Route lines</label></div>
+<div class="tmgrid"><div><div class="mapw tmw" id="tmWrap"><div class="tmnomap" id="tmNo" hidden>The map needs an internet connection (it doesn't load inside the Claude viewer). Open the page in your browser — the list on the right still works.</div></div>
+<div class="locbar" role="group" aria-label="Live location"></div>
+<div class="tmleg" id="tmLeg"></div><div class="card tmnear" id="tmNear" hidden></div></div>
+<div class="card tmlist" id="tmList"></div></div>
+</div></section>
 <!-- MAP -->
 <section class="tabp band" id="tab-map" hidden><div class="wrap">
 <div class="ph"><h2>Map of every stop</h2><p>Drag to pan, scroll or use + / − to zoom, tap a dot for directions. For live traffic, transit times and your own location, each stop opens in Google Maps.</p></div>
@@ -742,7 +763,7 @@ const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim
 const dayLbl=i=>`Day ${i+1} · ${fmtDate(D.days[i].date)}`;
 
 // ---------- tabs ----------
-const TABS=[['route','Route & days'],['budget','Budget'],['food','Restaurants'],['hotels','Hotels'],['checklist','Checklists'],['careful','Be careful'],['shopping','Shopping list'],['weather','Weather'],['map','Map'],['transport','Transport vs Klook'],['visa','Visa & entry'],['apps','Apps'],['sos','Emergency']];
+const TABS=[['route','Route & days'],['trip','Trip map'],['budget','Budget'],['food','Restaurants'],['hotels','Hotels'],['checklist','Checklists'],['careful','Be careful'],['shopping','Shopping list'],['weather','Weather'],['map','Map'],['transport','Transport vs Klook'],['visa','Visa & entry'],['apps','Apps'],['sos','Emergency']];
 const tabBar=$('tabs');
 tabBar.innerHTML=TABS.map(([k,l])=>`<button type="button" role="tab" data-t="${k}" aria-selected="false">${l}</button>`).join('');
 let curTab='route';
@@ -1124,11 +1145,32 @@ buildDays=function(withPicks){
 
 // ---------- picks move the map pin; manual hotel overrides everything ----------
 const _applyPicks=applyPicks;
-applyPicks=function(d,di){_applyPicks(d,di);
- d.stops.forEach(s=>{if(!s.pick)return;const g=GEO[s.place];if(Array.isArray(g))s.ll=g;else{s.ll=null;geocode(s.place,s.city&&s.city!=='Flight'?s.city:CFG.ctry)}});
+// v5: picks keep a map pin (planned spot nearby) until the exact address is found,
+// hotel stops show the picked hotel's name, and travel legs use the new names.
+const bookedOf=place=>{for(const c of HT)for(const h of c[3])if(sameName(place,h[0]))return c[3][0][0];return null};
+const tailName=w=>w&&w.includes(' - ')?w.split(' - ').slice(1).join(' - '):'';
+applyPicks=function(d,di){
+ const before=d.stops.map(s=>({s,what:s.what,place:s.place,ll:s.ll,type:s.type}));
+ _applyPicks(d,di);
+ const fixLeg=(oldN,newN)=>{if(!oldN||!newN||sameName(oldN,newN))return;const o=oldN.toLowerCase();
+  d.legs.forEach(l=>{let hit=false;['fr','to'].forEach(f=>{const v=String(l[f]||''),lv=v.toLowerCase(),core=lv.replace(/\s*\(.*?\)\s*/g,' ').replace(/\s*\/.*$/,'').trim();
+    if(lv.includes(o)||(core.length>5&&o.startsWith(core))){l[f]=newN;hit=true}});
+   if(hit&&!l.v5){l.v5=1;l.tip=(l.tip?l.tip+' ':'')+`Planned for ${oldN} — you picked ${newN}, so check the live route.`}})};
+ const pinFor=(s,ll0)=>{const g=GEO[s.place];if(Array.isArray(g)){s.ll=g;return}
+  s.ll=ll0||null;geocode(s.place,s.city&&s.city!=='Flight'?s.city:CFG.ctry);
+  if(ll0)s.notes=(s.notes?s.notes+' · ':'')+'Map pin is at the original planned spot nearby until the exact address is found'};
+ before.forEach(b=>{const s=b.s;if(!s.pick||s.off)return;pinFor(s,b.ll);
+  if(b.type==='Hotel'){if(!s.what.includes(s.place))s.what=s.what+' · '+s.place;fixLeg(bookedOf(b.place)||b.place,s.place)}
+  else fixLeg(tailName(b.what)||b.place,tailName(s.what)||s.place)});
+ // generic legs such as "Hotel", "Seomyeon hotel": rename when that city's hotel was changed
+ HT.forEach((c,ci)=>{const k=HP[ci]||0,m=HLOC[ci];if(!k&&!(m&&m.name))return;const name=m&&m.name?m.name:c[3][k][0];if(d.hotel!==name&&!d.stops.some(s=>s.place===name))return;
+  const words=c[0].split(/\s+/).filter(w=>w.length>3);
+  d.legs.forEach(l=>['fr','to'].forEach(f=>{const v=String(l[f]||'');if(!/\bhotel\b/i.test(v)||v.includes(name))return;
+   if(/^hotel\b/i.test(v)||words.some(w=>v.includes(w))){l[f]=name+(/\(bags\)/.test(v)?' (bags)':'');if(!l.v5){l.v5=1;l.tip=(l.tip?l.tip+' ':'')+'Hotel changed to your pick, so check the live route.'}}}))});
  HT.forEach((c,ci)=>{const m=HLOC[ci];if(!m||!m.name)return;const booked=c[3][0][0],pk=c[3][HP[ci]||0][0],ll=manualLL(m);
   if(sameName(d.hotel,booked)||sameName(d.hotel,pk)){d.hotel=m.name;d.hotelLL=ll}
-  d.stops.forEach(s=>{if(sameName(s.place,booked)||sameName(s.place,pk)){s.place=m.name;s.ll=ll;s.notes='Your own hotel location'+(m.q?' · '+m.q:'');s.pick=true;s.manual=true}})});
+  before.forEach(b=>{const s=b.s;if(sameName(b.place,booked)||sameName(s.place,pk)){s.place=m.name;s.ll=ll||b.ll;s.notes='Your own hotel location'+(m.q?' · '+m.q:'');s.pick=true;s.manual=true;
+   if(b.type==='Hotel'){s.what=b.what+' · '+m.name;fixLeg(booked,m.name)}}})});
 };
 function hotelLoc(d){if(!d||!d.hotel||d.hotel==='-')return null;if(d.hotelLL)return d.hotelLL;
  for(const x of D.days)for(const s of x.stops)if(s.ll&&s.type==='Hotel'&&sameName(s.place,d.hotel))return s.ll;
@@ -1454,6 +1496,60 @@ applyPicks=function(d,di){_applyPicksM(d,di);MEALS.forEach((m,mi)=>{const k=FP[d
 const _renderDetailM=renderDetail;
 renderDetail=function(){_renderDetailM();if(cur<0)return;const s=D.days[cur].stops[sel];if(!s||!['Breakfast','Lunch','Dinner','Cafe','Night'].includes(s.type)||s.off)return;
  const items=menuFor(s.what,s.place);$('detail').querySelector('.facts')?.insertAdjacentHTML('afterend',`<div class="hopd"><b>What to order here</b><div class="mchips">${items.map(it=>`<span class="hopt"><b>${esc(it[0])}</b> <span class="mko">${esc(it[1])}</span> · ${MON(it[2])} (${sgd(it[2])})</span>`).join('')}</div><p class="sub" style="margin:4px 0 0">Approx. prices. Pick quantities and get a “show to staff” card on the Restaurants tab.</p></div>`)};
+
+// ---------- v5: Trip map tab (all hotels, restaurants and sights; follows every change) ----------
+const TM={map:null,f:LS.get('tmf','all'),day:-1,lines:true,fit:true,sel:null,items:[],mk:{}};
+const TMK={hotel:['Hotels','#c79a1e'],food:['Restaurants','#d9480f'],sight:['Sights','#0a7ea8'],move:['Transport','#7b8aa3']};
+const tmKind=s=>s.type==='Hotel'?'hotel':['Breakfast','Lunch','Dinner','Cafe','Night'].includes(s.type)?'food':['Transport','Flight'].includes(s.type)?'move':'sight';
+const tmLetter=s=>({Breakfast:'B',Lunch:'L',Dinner:'D',Cafe:'C',Night:'N'})[s.type]||'•';
+function tmCollect(){const out=[],hotels={};
+ D.days.forEach((d,di)=>{d.stops.forEach((s,k)=>{if(!s.ll||s.off)return;const kind=tmKind(s);
+   if(kind==='hotel'){const key=s.place;(hotels[key]=hotels[key]||{kind,place:s.place,ll:s.ll,days:new Set(),pick:false,manual:false,notes:''});hotels[key].days.add(di);if(s.pick)hotels[key].pick=true;if(s.manual)hotels[key].manual=true;return}
+   out.push({kind,di,k,s,place:s.place,ll:s.ll,pick:!!s.pick,what:s.what,t:s.t,type:s.type})});
+  const hl=hotelLoc(d);if(hl&&d.hotel&&d.hotel!=='-'){const key=Object.keys(hotels).find(x=>sameName(x,d.hotel))||d.hotel;(hotels[key]=hotels[key]||{kind:'hotel',place:d.hotel,ll:hl,days:new Set(),pick:false});hotels[key].days.add(di);hotels[key].sleep=true}});
+ Object.values(hotels).sort((a,b)=>Math.min(...b.days)-Math.min(...a.days)).forEach(h=>{const ds=[...h.days].sort((a,b)=>a-b);
+  HT.forEach((c,ci)=>{const k=HP[ci]||0;if(k&&sameName(h.place,c[3][k][0]))h.pick=true});
+  out.unshift({kind:'hotel',di:ds[0],ds,place:h.place,ll:h.ll,pick:h.pick,what:h.place,t:'',type:'Hotel'})});
+ return out}
+function tmShown(){return TM.items.filter(o=>(TM.f==='all'?o.kind!=='move':TM.f===o.kind)&&(TM.day<0||(o.ds?o.ds.includes(TM.day):o.di===TM.day)))}
+const tmDays=o=>o.ds?(o.ds.length>1?`Days ${o.ds[0]+1}–${o.ds[o.ds.length-1]+1}`:`Day ${o.ds[0]+1}`):`Day ${o.di+1}`;
+function tmIcon(o,on){const c=o.kind==='hotel'?TMK.hotel[1]:o.kind==='food'?TMK.food[1]:o.kind==='move'?TMK.move[1]:(CITY[dayCity(D.days[o.di])]||TMK.sight[1]);
+ const lbl=o.kind==='hotel'?'H':o.kind==='food'?tmLetter(o):o.kind==='move'?'•':o.di+1;return pin(lbl,on?'#0e2a33':c,on||o.kind==='hotel')}
+function tmPopup(o){const dst=llS(o.ll),q=enc(o.place);
+ return `<div class="tmpop"><b>${esc(o.kind==='hotel'?o.place:o.what)}</b><span class="sub">${esc(TMK[o.kind][0].replace(/s$/,''))} · ${esc(tmDays(o))}${o.t?' · '+esc(o.t):''}${o.pick?' · <span class="tmpk">your pick</span>':''}${LOC.pos?' · '+kmTxt(hav(LOC.pos,o.ll))+' from you':''}</span>
+ <a href="https://www.google.com/maps/search/?api=1&query=${esc(dst)}" target="_blank" rel="noopener">Google Maps</a>${LOC.pos?`<a href="${esc(gDir(llS(LOC.pos),dst,'transit'))}" target="_blank" rel="noopener">Transit from me</a><a href="${esc(gDir(llS(LOC.pos),dst,'walking'))}" target="_blank" rel="noopener">Walk from me</a>`:`<a href="https://www.google.com/maps/dir/?api=1&destination=${esc(dst)}" target="_blank" rel="noopener">Directions</a>`}${o.kind!=='hotel'?`<a href="#" data-tmgo="${o.di}|${o.k}">Open in Route</a>`:''}</div>`}
+function tmControls(){
+ const cnt=k=>TM.items.filter(o=>(k==='all'?o.kind!=='move':o.kind===k)&&(TM.day<0||(o.ds?o.ds.includes(TM.day):o.di===TM.day))).length;
+ $('tmF').innerHTML=[['all','All'],['hotel','Hotels'],['food','Restaurants'],['sight','Sights'],['move','Transport']].map(([k,l])=>`<button type="button" data-f="${k}" aria-pressed="${TM.f===k}">${l} (${cnt(k)})</button>`).join('');
+ const sd=$('tmDay');if(sd.options.length!==D.days.length+1)sd.innerHTML=`<option value="-1">Whole trip</option>`+D.days.map((d,i)=>`<option value="${i}">Day ${i+1} · ${esc(fmtDate(d.date))} · ${esc(dayCity(d))}</option>`).join('');sd.value=TM.day;
+ $('tmLeg').innerHTML=`<span><i style="background:${TMK.hotel[1]}"></i>H = hotel</span><span><i style="background:${TMK.food[1]}"></i>B / L / D = breakfast, lunch, dinner · C cafe · N night</span><span><i style="background:${TMK.sight[1]}"></i>Number = day (colour by area)</span><span><i style="background:#1a73e8"></i>You (live)</span>`}
+function tmList(){const sh=tmShown(),el=$('tmList');if(!sh.length){el.innerHTML='<p class="empty2">Nothing to show for this filter.</p>';return}
+ const row=o=>{const key=tmKey(o);return `<button type="button" data-tm="${esc(key)}" aria-current="${TM.sel===key}">${tmIconHtml(o)}<span><b>${esc(o.kind==='hotel'?o.place:o.what)}</b><small>${esc(tmDays(o))}${o.t?' · '+esc(o.t):''}${o.pick?' · <span class="tmpk">your pick</span>':''}${LOC.pos?' · '+kmTxt(hav(LOC.pos,o.ll)):''}</small></span></button>`};
+ const hs=sh.filter(o=>o.kind==='hotel'),rest=sh.filter(o=>o.kind!=='hotel');
+ el.innerHTML=(hs.length?`<h4><span class="lpin" style="background:${TMK.hotel[1]};width:18px;height:18px"></span>Where you sleep</h4>`+hs.map(row).join(''):'')+
+  D.days.map((d,di)=>{const r=rest.filter(o=>o.di===di);return r.length?`<h4><span class="lpin" style="background:${CITY[dayCity(d)]||'#0a7ea8'};width:18px;height:18px"></span>Day ${di+1} · ${esc(fmtDate(d.date))} · ${esc(dayCity(d))}</h4>`+r.map(row).join(''):''}).join('')}
+const tmKey=o=>o.kind==='hotel'?'h|'+o.place:o.di+'|'+o.k;
+function tmIconHtml(o){const c=o.kind==='hotel'?TMK.hotel[1]:o.kind==='food'?TMK.food[1]:o.kind==='move'?TMK.move[1]:(CITY[dayCity(D.days[o.di])]||TMK.sight[1]);return `<span class="lpin" style="background:${c}">${o.kind==='hotel'?'H':o.kind==='food'?tmLetter(o):o.kind==='move'?'•':o.di+1}</span>`}
+function tmNear(){const el=$('tmNear');if(!LOC.pos){el.hidden=true;return}const sh=tmShown().map(o=>({o,k:hav(LOC.pos,o.ll)})).sort((a,b)=>a.k-b.k).slice(0,5);if(!sh.length){el.hidden=true;return}
+ el.hidden=false;el.innerHTML=`<h4>Closest to you now</h4><ol>${sh.map(({o,k})=>`<li><a href="#" data-tm="${esc(tmKey(o))}">${esc(o.kind==='hotel'?o.place:o.what)}</a> — ${kmTxt(k)} <span class="sub" style="display:inline">· ${esc(tmDays(o))}</span></li>`).join('')}</ol>`}
+function tmDraw(){if(curTab!=='trip')return;TM.items=tmCollect();tmControls();tmList();tmNear();
+ if(!REAL.lib||REAL.ok===false){$('tmNo').hidden=false;return}$('tmNo').hidden=true;
+ if(!TM.map){TM.map=mkMap($('tmWrap'));TM.fit=true}
+ const m=TM.map,g=m._v4.g;g.clearLayers();TM.mk={};const sh=tmShown(),b=[];
+ if(TM.lines&&TM.f!=='hotel')D.days.forEach((d,di)=>{if(TM.day>=0&&di!==TM.day)return;const pts=d.stops.filter(s=>s.ll&&!s.off).map(s=>s.ll);if(pts.length>1)L.polyline(pts,{color:CITY[dayCity(d)]||'#0a7ea8',weight:3,opacity:.55,dashArray:TM.day<0?'4 6':null}).addTo(g)});
+ sh.forEach(o=>{const key=tmKey(o),on=TM.sel===key;b.push(o.ll);TM.mk[key]=L.marker(o.ll,{icon:tmIcon(o,on),zIndexOffset:on?1500:o.kind==='hotel'?900:o.kind==='food'?500:0}).bindTooltip(esc((o.kind==='hotel'?'Hotel: '+o.place:o.what))).bindPopup(tmPopup(o),{maxWidth:280}).on('click',()=>{TM.sel=key;tmList()}).addTo(g)});
+ locDraw(false);
+ if(TM.fit&&b.length){setTimeout(()=>{m.invalidateSize();b.length>1?m.fitBounds(b,{padding:[30,30],maxZoom:16}):m.setView(b[0],15)},60);TM.fit=false}}
+function tmFocus(key){TM.sel=key;tmDraw();const mk=TM.mk[key];if(mk&&TM.map){TM.map.setView(mk.getLatLng(),Math.max(TM.map.getZoom(),15));mk.openPopup()}}
+$('tmF').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;TM.f=b.dataset.f;LS.set('tmf',TM.f);TM.fit=true;tmDraw()});
+$('tmDay').addEventListener('change',e=>{TM.day=+e.target.value;TM.fit=true;TM.sel=null;tmDraw()});
+$('tmLines').addEventListener('change',e=>{TM.lines=e.target.checked;tmDraw()});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-tm]');if(a){e.preventDefault();tmFocus(a.dataset.tm);return}
+ const g=e.target.closest('[data-tmgo]');if(g){e.preventDefault();const [di,k]=g.dataset.tmgo.split('|').map(Number);openTab('route');show(di,k)}});
+const _openTabTM=openTab;openTab=function(t){_openTabTM(t);if(t==='trip'){if(TM.map)setTimeout(()=>TM.map.invalidateSize(),60);tmDraw();locUI()}};
+const _applyAllTM=applyAll;applyAll=function(){_applyAllTM();if(curTab==='trip')tmDraw()};
+const _locDrawTM=locDraw;locDraw=function(c){_locDrawTM(c);if(curTab==='trip'&&TM.items.length){tmNear();if(LOC.pos)tmList()}};
+if(!REAL.lib){const t0=setInterval(()=>{if(REAL.lib||REAL.ok===false){clearInterval(t0);if(curTab==='trip')tmDraw()}},500)}
 
 applyAll();
 const h=location.hash.match(/^#day-(\d+)$/);
