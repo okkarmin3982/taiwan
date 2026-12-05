@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Taiwan Trip Route · v6</title>
+<title>Taiwan Trip Route · v7</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@500;700;800&family=Noto+Sans:wght@400;600&family=Noto+Sans+TC:wght@500;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: a calm, practical travel desk - the finding first, then the day.
@@ -156,7 +156,7 @@ h3 .stk6{width:1.6em;height:1.6em;font-size:16px}
 .annr h4{margin:0 0 4px}.annr p{margin:0 0 4px}
 .newsl{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px}
 .air6{margin-top:10px}.air6 summary{cursor:pointer}.airl{margin:6px 0;padding-left:20px}.airl li{margin:4px 0}
-</style></head><body>
+</style><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet"></head><body>
 
 <style>
 .top{background:var(--blue);color:#fff;padding-bottom:28px}
@@ -744,12 +744,12 @@ function show(i,s){cur=i;sel=s;
  document.getElementById('dayTools').innerHTML=i<0?'':dayTools(i);
  if(i<0){
   const gal=D.days.flatMap((d,di)=>d.stops.map((s,k)=>({di,k,s})).filter(o=>o.s.oi!=null&&PH[pcode(o.di,o.s.oi)]));
-  h.innerHTML=`<h2>The whole route</h2><p>One base at Taipei Main Station, with day trips to Pingxi & Jiufen, Alishan, Wulai and Sun Moon Lake. ${gal.length?gal.length+' places with photos — tap one to open it.':'Pick a day to see its stops.'}</p><div class="gal" id="gal">${gal.map(o=>`<button type="button" data-d="${o.di}" data-k="${o.k}"><img src="photos/${pcode(o.di,o.s.oi)}.jpg" alt="${esc(o.s.place)}" loading="lazy">Day ${o.di+1} · ${esc(o.s.place.replace(/ (Taipei|Jiufen|Wulai|Chiayi|Sun Moon Lake)$/,''))}</button>`).join('')}</div>`;
+  h.innerHTML=`<h2>The whole route</h2><p>One base at Taipei Main Station, with day trips to Pingxi & Jiufen, Alishan, Wulai and Sun Moon Lake. ${gal.length?gal.length+' places with photos — tap one to open it.':'Pick a day to see its stops.'}</p><div class="gal" id="gal">${gal.map(o=>`<button type="button" data-d="${o.di}" data-k="${o.k}"><img src="../v6/photos/${pcode(o.di,o.s.oi)}.jpg" alt="${esc(o.s.place)}" loading="lazy">Day ${o.di+1} · ${esc(o.s.place.replace(/ (Taipei|Jiufen|Wulai|Chiayi|Sun Moon Lake)$/,''))}</button>`).join('')}</div>`;
   list.innerHTML=D.days.map((d,k)=>`<button class="stop" type="button" data-d="${k}"><span class="num" style="background:${CITY[dayCity(d)]}">${k+1}</span><time>${esc(fmtDate(d.date))}</time><div><b>${esc(d.plan)}</b><span>${esc(d.dow)} · sleep in ${esc(d.city)} · ${esc(d.hotel)}</span></div></button>`).join('');
  }else{
   const d=D.days[i],c=CITY[dayCity(d)];
   h.innerHTML=`<h2>Day ${i+1} · ${esc(d.dow)} ${esc(fmtDate(d.date))} · ${esc(dayCity(d))}</h2><p>${esc(d.plan)}</p><div class="chips"><span class="chip">Sleep: ${esc(d.hotel)}</span><span class="chip">Weather: ${esc(d.weather||'–')}</span><span class="chip">Wear: ${esc(d.wear||'–')}</span>${d.planB?`<span class="chip">Rain plan: ${esc(d.planB)}</span>`:''}<span class="chip">Day cost for ${N}: ${MON(d.cost)} (${sgd(d.cost)})${N>1?` · <b>per person ${MON(d.cost/N)} (${sgd(d.cost/N)})</b>`:''}</span></div>`;
-  list.innerHTML=d.stops.map((s,k)=>`<button class="stop${s.off?' off':''}" type="button" data-s="${k}" aria-current="${k===sel}"><span class="num" style="background:${s.off?'#9aa5b1':s.ll?c:'#7b8aa3'}">${k+1}</span><time>${esc(s.t)}${s.sh?`<small class="shf">${s.sh>0?'+':''}${s.sh} min</small>`:''}</time><div><b>${esc(s.what)}</b><span>${s.off?(s.skipMeal?'Skipped meal':'Taken out')+' · tap to put back':esc(TYPE[s.type]||s.type)+(s.krw?` · ${MON(s.krw)} · ${sgd(s.krw)} for ${N}${N>1?` <b class="pp">${MON(s.krw/N)} · ${sgd(s.krw/N)} per person</b>`:''}`:'')}${s.pick?' · <em class="pk2">your pick</em>':''}${s.cid?' · <em class="pk2">added by you</em>':''}</span></div>${s.oi!=null&&PH[pcode(i,s.oi)]?`<img src="photos/${pcode(i,s.oi)}.jpg" alt="" loading="lazy">`:'<i></i>'}</button>`).join('');
+  list.innerHTML=d.stops.map((s,k)=>`<button class="stop${s.off?' off':''}" type="button" data-s="${k}" aria-current="${k===sel}"><span class="num" style="background:${s.off?'#9aa5b1':s.ll?c:'#7b8aa3'}">${k+1}</span><time>${esc(s.t)}${s.sh?`<small class="shf">${s.sh>0?'+':''}${s.sh} min</small>`:''}</time><div><b>${esc(s.what)}</b><span>${s.off?(s.skipMeal?'Skipped meal':'Taken out')+' · tap to put back':esc(TYPE[s.type]||s.type)+(s.krw?` · ${MON(s.krw)} · ${sgd(s.krw)} for ${N}${N>1?` <b class="pp">${MON(s.krw/N)} · ${sgd(s.krw/N)} per person</b>`:''}`:'')}${s.pick?' · <em class="pk2">your pick</em>':''}${s.cid?' · <em class="pk2">added by you</em>':''}</span></div>${s.oi!=null&&PH[pcode(i,s.oi)]?`<img src="../v6/photos/${pcode(i,s.oi)}.jpg" alt="" loading="lazy">`:'<i></i>'}</button>`).join('');
  }
  drawMap();renderDetail();renderLegs();renderPk();
 }
@@ -774,7 +774,7 @@ function renderDetail(){
  const d=D.days[cur],s=d.stops[sel],c=CITY[dayCity(d)]||'#0a7ea8',q=encodeURIComponent(s.place+(s.city&&s.city!=='Flight'?' '+s.city:'')+' Taiwan');
  const l=legFor(d,s);
  const pc=pcode(cur,s.oi??-1),ph=s.oi!=null&&PH[pc];
- el.innerHTML=`<div><div class="photo">${ph?`<img src="photos/${pc}.jpg" alt="${esc(s.place)}">`:scene(TYPE[s.type]||'Sight',c)}<div>${esc(s.place)}</div></div>${ph?`<div class="credit">Photo: ${esc(ph.a)} · <a href="${esc(ph.u)}" target="_blank" rel="noopener">${esc(ph.l)}</a> · Wikimedia Commons</div>`:''}</div>
+ el.innerHTML=`<div><div class="photo">${ph?`<img src="../v6/photos/${pc}.jpg" alt="${esc(s.place)}">`:scene(TYPE[s.type]||'Sight',c)}<div>${esc(s.place)}</div></div>${ph?`<div class="credit">Photo: ${esc(ph.a)} · <a href="${esc(ph.u)}" target="_blank" rel="noopener">${esc(ph.l)}</a> · Wikimedia Commons</div>`:''}</div>
  <div><h3>${sel+1}. ${esc(s.what)}</h3>
  <div class="facts"><div class="fact"><small>Time</small><b>${esc(s.t)}</b></div><div class="fact"><small>Type</small><b>${esc(s.type)}</b></div><div class="fact"><small>Cost for ${N}</small><b>${s.krw?MON(s.krw)+' · '+sgd(s.krw)+(N>1?`<span class="hs ok">Per person: ${MON(s.krw/N)} · ${sgd(s.krw/N)}</span>`:''):'Free / included'}</b></div><div class="fact"><small>Opening hours</small><b>${esc(s.hours||'Check Google Maps')}</b></div></div>
  ${adjBox(s)}${s.notes?`<p style="margin:0">${esc(s.notes)}</p>`:''}
@@ -1916,4 +1916,69 @@ fromHash();addEventListener('hashchange',fromHash);
 
 }
 </script>
-</body></html>
+
+<style id="cute-v7">
+/* ===== v7 cute theme: Bubble-tea pastel — layered on top of v6, nothing else changed ===== */
+:root{--bg:light-dark(#fff8f3,#2a1e26)!important;--panel:light-dark(#ffeee6,#3a2933)!important;--ink:light-dark(#4a3142,#fbe9f0)!important;
+--mute:light-dark(#8a6f7f,#d0aebf)!important;--line:light-dark(#f6d9cf,#553d4a)!important;--blue:#ff8fab!important;--red:#ffb38a!important;
+--land:light-dark(#fff,#3a2f45)!important;--sea:light-dark(#eef9ff,#1f2433)!important;--c1:#ff8fab;--c2:#ffb38a;--c3:#7ed6c1;--c4:#a78bfa;--r:22px}
+body{font-family:"Nunito","Quicksand","Noto Sans TC","Noto Sans KR","Noto Sans",system-ui,sans-serif!important;
+ background:var(--bg)!important;background-image:radial-gradient(color-mix(in srgb,var(--c1) 18%,transparent) 1.5px,transparent 1.6px)!important;background-size:26px 26px!important}
+h1,h2,h3,h4,.kpi b,.sosb b{font-family:"Baloo 2","Nunito","Noto Sans TC","Noto Sans KR",sans-serif!important;letter-spacing:.2px}
+a{color:color-mix(in srgb,var(--c1) 80%,var(--ink))}
+/* header */
+header.top{position:relative;overflow:hidden;background:linear-gradient(125deg,var(--c1) 0%,var(--c2) 45%,var(--c4) 100%)!important;color:#fff;padding-bottom:56px!important;
+ border-radius:0 0 42px 42px;box-shadow:0 14px 30px -18px color-mix(in srgb,var(--c1) 70%,transparent)}
+header.top::before{content:"🧋 🏮 🥟";position:absolute;right:4vw;top:70px;font-size:clamp(28px,4vw,46px);letter-spacing:10px;opacity:.9;animation:cuteFloat 4s ease-in-out infinite;pointer-events:none}
+header.top::after{content:"🌿 🍍";position:absolute;right:5vw;top:128px;font-size:26px;letter-spacing:14px;opacity:.75;animation:cuteFloat 5s ease-in-out -1.5s infinite;pointer-events:none}
+header.top h1{text-shadow:0 3px 0 rgba(0,0,0,.08);padding-right:clamp(0px,18vw,240px)}
+header.top h1::after{content:" ✨";}
+.kpi{background:light-dark(rgba(255,255,255,.92),rgba(40,30,45,.85))!important;color:var(--ink)!important;border:2px dashed color-mix(in srgb,var(--c1) 55%,#fff)!important;border-radius:20px!important;backdrop-filter:blur(6px);transition:transform .25s}
+.kpi b{color:color-mix(in srgb,var(--c1) 80%,var(--ink))}.kpi span{color:var(--mute);opacity:1!important}
+.kpi:hover{transform:translateY(-4px) rotate(-1deg)}
+.kpi:nth-child(odd){transform:rotate(-.6deg)}.kpi:nth-child(even){transform:rotate(.6deg)}
+/* tabs as candy pills */
+.tabs{background:transparent!important;gap:8px!important;padding:14px max(4vw,16px) 6px!important;margin-top:-28px;position:relative;z-index:6;flex-wrap:nowrap}
+.tabs button{background:light-dark(#fff,var(--panel))!important;color:var(--ink)!important;opacity:1!important;border:2px solid var(--line)!important;border-radius:999px!important;
+ min-height:40px!important;padding:8px 16px!important;box-shadow:0 4px 0 var(--line);transition:transform .15s,box-shadow .15s}
+.tabs button:hover{transform:translateY(-2px)}
+.tabs button[aria-selected=true]{background:linear-gradient(135deg,var(--c1),var(--c2))!important;color:#fff!important;border-color:transparent!important;box-shadow:0 4px 0 color-mix(in srgb,var(--c1) 55%,#000 10%)}
+/* day strip */
+.days{background:color-mix(in srgb,var(--bg) 88%,transparent)!important;border-bottom:2px dotted var(--line)!important}
+.days button,.seg button,.dstrip button{border-radius:18px!important;border:2px solid var(--line)!important;background:light-dark(#fff,var(--panel))!important;transition:transform .15s}
+.days button:hover,.seg button:hover{transform:translateY(-2px) scale(1.03)}
+.days button[aria-pressed=true],.seg button[aria-pressed=true],.dstrip button[aria-pressed=true]{background:linear-gradient(135deg,var(--c3),var(--c1))!important;border-color:transparent!important;color:#fff!important;box-shadow:0 6px 14px -6px var(--c1)}
+/* cards & surfaces */
+.card,.meal,.hcard,.sc,.stop,.pk,.tile,.mapbox,.dw{border-radius:var(--r)!important;border:2px solid var(--line)!important;
+ box-shadow:0 2px 0 var(--line),0 12px 24px -16px color-mix(in srgb,var(--c1) 60%,transparent)!important}
+.card,.sc,.pk,.meal,.hcard{background:light-dark(#fff,var(--panel))!important}
+.stop{background:light-dark(#fff,var(--panel))!important;transition:transform .15s}
+.stop:hover{transform:translateX(4px)}
+.sc.win,.hcard.on,.meal.on{border-color:var(--c1)!important;box-shadow:0 0 0 4px color-mix(in srgb,var(--c1) 22%,transparent)!important}
+.ph h2::before{content:"🧋 ";}
+.ph h2{display:inline-block;background:linear-gradient(transparent 62%,color-mix(in srgb,var(--c4) 45%,transparent) 62%);padding:0 4px}
+.card h3::before{content:"♡ ";color:var(--c1)}
+.dayhead h2{color:color-mix(in srgb,var(--c1) 75%,var(--ink))}
+/* buttons, chips, tags */
+.bt,.btns a{border-radius:999px!important;background:linear-gradient(135deg,var(--c1),var(--c2))!important;border:0!important;color:#fff!important;box-shadow:0 4px 0 color-mix(in srgb,var(--c1) 60%,#000 12%);transition:transform .12s,box-shadow .12s}
+.bt:active,.btns a:active{transform:translateY(3px);box-shadow:0 1px 0 color-mix(in srgb,var(--c1) 60%,#000 12%)}
+.bt.alt,.btns a.alt{background:light-dark(#fff,var(--panel))!important;color:var(--ink)!important;border:2px solid var(--line)!important;box-shadow:0 3px 0 var(--line)}
+.chip,.pill{background:color-mix(in srgb,var(--c3) 22%,light-dark(#fff,var(--panel)))!important;color:var(--ink)!important;border:1.5px solid color-mix(in srgb,var(--c3) 45%,transparent)}
+.tag.pt{background:var(--c3)!important}.tag.kl{background:var(--c2)!important}
+input,select,textarea{border-radius:14px!important;border:2px solid var(--line)!important}
+input:focus,select:focus,textarea:focus{outline:3px solid color-mix(in srgb,var(--c1) 40%,transparent)!important}
+input[type=checkbox]{accent-color:var(--c1)}
+table th{background:color-mix(in srgb,var(--c1) 14%,transparent)}
+.sosb{border-radius:var(--r)!important;background:linear-gradient(135deg,#ff6b8b,#ff9a76)!important}
+.sosb.b2{background:linear-gradient(135deg,var(--c3),#5fb8ff)!important}.sosb.b3{background:linear-gradient(135deg,var(--c4),var(--c1))!important}
+.bar i{border-radius:999px}
+.lpin{box-shadow:0 0 0 3px #fff,0 3px 8px rgba(0,0,0,.18)}
+::-webkit-scrollbar{height:10px;width:10px}::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--c1) 45%,transparent);border-radius:999px}
+/* sign-in screen */
+.au-panel,.au-box,[class^=au-] .card{border-radius:28px!important}
+@keyframes cuteFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@media (prefers-reduced-motion:reduce){header.top::before,header.top::after{animation:none}}
+@media (max-width:700px){header.top::after{display:none}header.top::before{font-size:24px;top:52px;letter-spacing:4px}header.top h1{padding-right:0;margin-top:26px}}
+.cute-foot{text-align:center;padding:26px 16px 40px;color:var(--mute);font-size:14px}
+</style>
+<div class="cute-foot">🧋 Have a lovely trip! · v7 cute edition 🏮</div></body></html>
