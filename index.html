@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Taiwan Trip Route</title>
+<title>Taiwan Trip Route · v6</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Gothic+A1:wght@500;700;800&family=Noto+Sans:wght@400;600&family=Noto+Sans+TC:wght@500;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE: a calm, practical travel desk - the finding first, then the day.
@@ -112,7 +112,51 @@ mark.exit{background:#ffd54a;color:#1b1b1b;border-radius:5px;padding:0 5px;font-
 .bigord{font-size:clamp(30px,7vw,60px);line-height:1.35}
 body.ro .qty,body.ro [data-muse],body.ro [data-mclr]{pointer-events:none;opacity:.6}
 </style>
-</head><body>
+<style>
+/* v6 */
+.stk6{display:inline-grid;place-items:center;width:1.9em;height:1.9em;margin-right:7px;border-radius:50%;background:var(--panel);border:1px solid var(--line);font-size:18px;line-height:1;vertical-align:-3px;box-shadow:0 1px 0 rgba(0,0,0,.06)}
+.stk6.t-hotel{background:#fff3d6}.stk6.t-home{background:#e7f0ff}.stk6.t-dinner,.stk6.t-lunch,.stk6.t-breakfast{background:#ffe9dc}.stk6.t-night{background:#efe6ff}.stk6.t-cafe{background:#f4ebe1}.stk6.t-transport,.stk6.t-flight{background:#e6f4f1}
+.stk6.sm{width:1.4em;height:1.4em;font-size:12px;margin:0 4px 0 -2px}
+h3 .stk6{width:1.6em;height:1.6em;font-size:16px}
+.stop.home6{border-style:dashed;background:var(--panel)}
+.sw6{font-style:normal;color:var(--blue);font-weight:600}
+.swap6{margin:-4px 0 6px 40px;padding:10px 12px;border:1px solid var(--line);border-top:0;border-radius:0 0 10px 10px;background:var(--panel);font-size:14px}
+.swap6 label{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-weight:600}
+.swap6 select{min-height:38px;max-width:100%;flex:1 1 16em;border:1px solid var(--line);border-radius:8px;padding:4px 8px;background:var(--bg);color:var(--ink);font:inherit}
+.swap6.dsw{margin:10px 0;border-top:1px solid var(--line);border-radius:10px}
+.go6{margin:6px 0}
+.hopg{margin:5px 0 0;color:var(--ink);font-size:13px}
+.arr6{margin:8px 0 0;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.arr6 summary{list-style:none;cursor:pointer;padding:8px 10px;font-weight:700;display:flex;align-items:center;gap:8px}
+.arr6 summary::-webkit-details-marker{display:none}
+.pl6{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--blue);color:#fff;font-weight:800;flex:none}
+.pl6::before{content:'+'}
+.arr6[open] .pl6::before{content:'−'}
+.arr6 ul{margin:0;padding:0 12px 10px 34px}
+.arr6 li{margin:3px 0}
+.ord6{margin:10px 0}
+.ord6 summary{cursor:pointer}
+.ordbar{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.ordw{margin:6px 0;padding:8px 12px 8px 28px;border-radius:10px;background:#fff1f1;color:#8a1c22}
+.ordl{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
+.ordl li{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--bg)}
+.ordl .dot{width:10px;height:10px;border-radius:50%;flex:none}
+.ordt{flex:1 1 16em}.ordt small{display:block;color:var(--mute)}
+.ordc{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.ordc select{min-height:34px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.bk6,.ann6{display:grid;gap:10px;margin:14px 0}
+.bkr{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:12px;align-items:center;border:1px solid var(--line);border-left:6px solid #9aa5b1;border-radius:12px;padding:12px;background:var(--bg)}
+.bkr.bad{border-left-color:#d9363e}.bkr.warn{border-left-color:#e0862b}.bkr.mid{border-left-color:var(--blue)}.bkr.ok{border-left-color:#2e8b57}
+.bks span{font-weight:800}.bkr.bad .bks span{color:#d9363e}.bkr.warn .bks span{color:#c26a12}.bkr.ok .bks span{color:#2e8b57}
+.bks small{display:block;color:var(--mute);font-size:12px}
+.bkr a.bt{display:inline-grid;place-items:center;text-decoration:none;color:#fff;white-space:nowrap}.bkm h4{margin:0 0 4px}.bkm p{margin:0}
+@media (max-width:700px){.bkr{grid-template-columns:1fr}}
+.annr{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:start;border:1px solid var(--line);border-left:6px solid var(--blue);border-radius:12px;padding:12px;background:var(--bg)}
+.annr.bad{border-left-color:#d9363e}.annr.ok{border-left-color:#2e8b57}.annr.mine{border-left-color:#8a4fbf}
+.annr h4{margin:0 0 4px}.annr p{margin:0 0 4px}
+.newsl{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px}
+.air6{margin-top:10px}.air6 summary{cursor:pointer}.airl{margin:6px 0;padding-left:20px}.airl li{margin:4px 0}
+</style></head><body>
 
 <style>
 .top{background:var(--blue);color:#fff;padding-bottom:28px}
@@ -363,6 +407,14 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,.bt:focus-visibl
 <div class="big" id="bigPh" hidden role="dialog" aria-modal="true" aria-label="Phrase"><div class="k" id="bigK"></div><div class="e" id="bigE"></div><button class="bt" type="button" id="bigX">Close</button></div>
 
 <!-- VISA -->
+<section class="tabp band" id="tab-book" hidden><div class="wrap">
+<div class="ph"><h2>Book early: which tickets to buy first</h2><p>Everything that sells out or opens on a fixed date, sorted by what to do first. Dates follow your day order.</p></div>
+<div id="bookWrap"></div>
+</div></section>
+<section class="tabp band" id="tab-news" hidden><div class="wrap">
+<div class="ph"><h2>Announcements: closures, maintenance and changes</h2><p>Things that affect your route — newest heads-ups first — plus quick links to check the latest news before each day.</p></div>
+<div id="annWrap"></div>
+</div></section>
 <section class="tabp band" id="tab-visa" hidden><div class="wrap">
 <div class="ph"><h2>Visa &amp; entry: what you need before you fly</h2><p>For Singapore passport holders on this trip — what's needed, when to submit the arrival card, and a tick box for each traveller.</p></div>
 <div id="visaWrap"></div>
@@ -586,11 +638,17 @@ const D={"rate":24.8,"days":[{"date":"2026-12-08","dow":"Tue","city":"Taipei","a
 const PH={"D01-05":{"a":"AngMoKio","l":"CC BY-SA 3.0","u":"https://commons.wikimedia.org/wiki/File:Chiang_Kai-shek_memorial_amk.jpg"},"D02-03":{"a":"4300streetcar","l":"CC BY 4.0","u":"https://commons.wikimedia.org/wiki/File:Black_cat_at_Houtong_Cat_Village_February_2026.jpg"},"D02-04":{"a":"xiquinhosilva","l":"CC BY 2.0","u":"https://commons.wikimedia.org/wiki/File:TRA_DRC1029_and_Pingxi_Sky_Lanterns_at_Shifen_Old_Street_20171028.jpg"},"D02-06":{"a":"Weihao.chiu at Chinese Wikipedia","l":"CC BY-SA 3.0","u":"https://commons.wikimedia.org/wiki/File:ShiFengWaterFall_002.jpg"},"D03-06":{"a":"Shoichi","l":"CC BY-SA 3.0","u":"https://commons.wikimedia.org/wiki/File:Alishan_Forest_Railway_Sacred_Tree_Model.jpg"},"D04-03":{"a":"Abasaa","l":"Public domain","u":"https://commons.wikimedia.org/wiki/File:Wulai_Old_Street_01.JPG"},"D04-08":{"a":"Balon Greyjoy","l":"CC0","u":"https://commons.wikimedia.org/wiki/File:20190418_Elephant_Mountain_view-3.jpg"},"D04-09":{"a":"CEphoto, Uwe Aranas","l":"CC BY-SA 3.0","u":"https://commons.wikimedia.org/wiki/File:Taipei_Taiwan_Taipei-101-Tower-01.jpg"},"D05-07":{"a":"Extremes Tim from Taiwan","l":"CC BY-SA 3.0","u":"https://commons.wikimedia.org/wiki/File:Evergreen_grassland.jpg"},"D06-03":{"a":"lumoplank","l":"CC0","u":"https://commons.wikimedia.org/wiki/File:Dadaocheng,_Taipei_-_Dadaocheng5123.jpg"},"D06-05":{"a":"CEphoto, Uwe Aranas","l":"CC BY-SA 3.0","u":"https://commons.wikimedia.org/wiki/File:Taipei_Taiwan_National-Palace-Museum-01.jpg"},"D06-06":{"a":"Ganmatthew","l":"CC BY 4.0","u":"https://commons.wikimedia.org/wiki/File:Shilin_Night_Market_Dadong_Road.jpg"},"D01-06":{"a":"CEphoto, Uwe Aranas","l":"CC BY-SA 3.0","u":"https://commons.wikimedia.org/wiki/File:Taipei_Taiwan_Ximending-Party-World-Building-03.jpg"},"D01-07":{"a":"Kiyoteru Awaji","l":"CC BY 4.0","u":"https://commons.wikimedia.org/wiki/File:NingXia_Road_(NingXia_Night_Market),_Taipei_(at_PingYang_Street).jpg"},"D02-09":{"a":"Ralff Nestor Nacor","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:A-Mei_Teahouse,_Jiufen,_New_Taipei,_Feb_2025_(5).jpg"},"D03-04":{"a":"Tzu-Te Wang","l":"CC BY 2.0","u":"https://commons.wikimedia.org/wiki/File:Alishan_National_Forest_Recreation_Area_main_entrance_20071201.jpg"},"D03-07":{"a":"Unknown author","l":"Attribution","u":"https://commons.wikimedia.org/wiki/File:Train_in_the_Alishan_Forest_Railway_Garage_Park_c._2021.jpg"},"D03-10":{"a":"Mk2010","l":"CC BY-SA 3.0","u":"https://commons.wikimedia.org/wiki/File:Wenhua_Road_Night_Market,_Chiayi_(Taiwan).jpg"},"D04-06":{"a":"Martin Lindstrom","l":"CC BY 2.0","u":"https://commons.wikimedia.org/wiki/File:Wulai_Hotsprings_01.jpg"},"D04-10":{"a":"jslander","l":"CC BY 2.0","u":"https://commons.wikimedia.org/wiki/File:Xiaolongbao_on_a_tang_chi_by_jslander_at_Din_Tai_Fung,_Arcadia.jpg"},"D04-11":{"a":"Fauzty","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:East_Entrance_of_Raohe_Street_Night_Market_20060118_night.jpg"},"D05-05":{"a":"alq666","l":"CC BY-SA 2.0","u":"https://commons.wikimedia.org/wiki/File:Overlooking_Sun_Moon_Lake_with_Ita_Thao_in_the_distance.jpg"},"D02-08":{"a":"Ralff Nestor Nacor","l":"CC BY-SA 4.0","u":"https://commons.wikimedia.org/wiki/File:Shuqi_Road,_Jiufen,_New_Taipei,_Feb_2025_(2).jpg"},"D05-04":{"a":"CEphoto, Uwe Aranas","l":"CC BY-SA 3.0","u":"https://commons.wikimedia.org/wiki/File:Nantou-County_Taiwan_Sun-Moon-Lake-Ropeway-02.jpg"},"D04-04":{"a":"Bernard Gagnon","l":"CC BY-SA 3.0","u":"https://commons.wikimedia.org/wiki/File:Wulai_Scenic_Train.jpg"}};
 const K=[[[121.91,24.95],[121.83,24.87],[121.82,24.85],[121.82,24.83],[121.81,24.81],[121.81,24.78],[121.81,24.75],[121.82,24.7],[121.82,24.69],[121.81,24.67],[121.82,24.64],[121.83,24.62],[121.85,24.61],[121.88,24.6],[121.87,24.6],[121.86,24.6],[121.85,24.59],[121.84,24.59],[121.85,24.57],[121.86,24.55],[121.85,24.53],[121.83,24.52],[121.83,24.51],[121.83,24.5],[121.84,24.49],[121.84,24.48],[121.83,24.47],[121.81,24.46],[121.78,24.43],[121.78,24.42],[121.78,24.4],[121.78,24.39],[121.77,24.38],[121.77,24.37],[121.77,24.35],[121.77,24.34],[121.76,24.34],[121.76,24.33],[121.77,24.32],[121.77,24.31],[121.77,24.3],[121.74,24.28],[121.72,24.25],[121.7,24.24],[121.7,24.23],[121.7,24.22],[121.67,24.2],[121.66,24.19],[121.65,24.17],[121.64,24.13],[121.61,24.09],[121.61,24.08],[121.61,24.06],[121.61,24.04],[121.62,24.03],[121.63,24.03],[121.63,24.02],[121.63,24.0],[121.61,23.98],[121.61,23.97],[121.61,23.95],[121.59,23.89],[121.57,23.83],[121.54,23.69],[121.52,23.66],[121.48,23.43],[121.46,23.34],[121.45,23.33],[121.43,23.29],[121.42,23.28],[121.41,23.25],[121.4,23.22],[121.4,23.18],[121.4,23.15],[121.38,23.11],[121.37,23.1],[121.36,23.09],[121.35,23.08],[121.34,23.07],[121.34,23.05],[121.32,23.03],[121.31,22.98],[121.3,22.96],[121.26,22.91],[121.25,22.9],[121.2,22.86],[121.19,22.84],[121.19,22.83],[121.19,22.81],[121.19,22.8],[121.19,22.79],[121.18,22.78],[121.16,22.76],[121.14,22.74],[121.08,22.7],[121.04,22.66],[121.03,22.66],[121.02,22.65],[121.0,22.6],[120.99,22.58],[120.96,22.55],[120.95,22.53],[120.94,22.48],[120.92,22.42],[120.89,22.37],[120.88,22.35],[120.88,22.29],[120.88,22.24],[120.88,22.06],[120.87,22.03],[120.86,22.01],[120.85,22.0],[120.84,21.99],[120.84,21.96],[120.84,21.93],[120.84,21.9],[120.82,21.93],[120.8,21.95],[120.77,21.96],[120.74,21.97],[120.74,21.94],[120.73,21.94],[120.71,21.94],[120.7,21.95],[120.7,21.96],[120.7,21.98],[120.68,22.01],[120.68,22.02],[120.68,22.03],[120.68,22.04],[120.68,22.08],[120.69,22.09],[120.7,22.1],[120.7,22.11],[120.62,22.29],[120.61,22.3],[120.59,22.33],[120.58,22.36],[120.57,22.37],[120.54,22.4],[120.53,22.4],[120.52,22.4],[120.52,22.41],[120.51,22.42],[120.5,22.43],[120.46,22.45],[120.44,22.46],[120.42,22.48],[120.41,22.48],[120.4,22.49],[120.39,22.48],[120.38,22.48],[120.33,22.52],[120.29,22.58],[120.33,22.53],[120.33,22.55],[120.32,22.57],[120.32,22.58],[120.29,22.6],[120.26,22.63],[120.25,22.64],[120.24,22.66],[120.25,22.67],[120.25,22.69],[120.25,22.71],[120.24,22.73],[120.22,22.76],[120.2,22.79],[120.2,22.81],[120.2,22.82],[120.2,22.83],[120.2,22.84],[120.2,22.85],[120.19,22.85],[120.19,22.86],[120.18,22.88],[120.17,22.88],[120.17,22.93],[120.16,22.95],[120.16,22.97],[120.14,22.98],[120.16,22.99],[120.17,23.01],[120.17,23.03],[120.14,23.03],[120.14,23.02],[120.13,23.01],[120.11,23.01],[120.11,23.02],[120.11,23.04],[120.11,23.05],[120.09,23.05],[120.08,23.05],[120.08,23.04],[120.07,23.03],[120.06,23.04],[120.05,23.06],[120.06,23.07],[120.06,23.08],[120.07,23.08],[120.08,23.08],[120.1,23.09],[120.1,23.1],[120.06,23.11],[120.06,23.12],[120.09,23.12],[120.08,23.13],[120.07,23.14],[120.06,23.15],[120.06,23.16],[120.07,23.17],[120.08,23.17],[120.09,23.18],[120.08,23.2],[120.08,23.21],[120.08,23.22],[120.09,23.23],[120.1,23.24],[120.1,23.25],[120.1,23.26],[120.11,23.29],[120.12,23.29],[120.11,23.3],[120.12,23.32],[120.13,23.32],[120.14,23.32],[120.15,23.32],[120.15,23.33],[120.14,23.33],[120.13,23.33],[120.12,23.33],[120.12,23.34],[120.13,23.36],[120.15,23.36],[120.16,23.36],[120.15,23.4],[120.14,23.43],[120.14,23.44],[120.14,23.45],[120.13,23.45],[120.13,23.46],[120.14,23.47],[120.16,23.49],[120.12,23.49],[120.12,23.52],[120.14,23.54],[120.14,23.6],[120.14,23.64],[120.15,23.67],[120.17,23.7],[120.17,23.73],[120.19,23.76],[120.19,23.77],[120.21,23.8],[120.22,23.81],[120.22,23.82],[120.24,23.83],[120.25,23.84],[120.25,23.87],[120.26,23.88],[120.29,23.9],[120.29,23.91],[120.3,23.94],[120.32,23.97],[120.34,24.02],[120.35,24.04],[120.36,24.05],[120.37,24.05],[120.38,24.06],[120.39,24.06],[120.39,24.07],[120.39,24.08],[120.41,24.1],[120.42,24.11],[120.42,24.14],[120.42,24.15],[120.43,24.16],[120.48,24.21],[120.48,24.22],[120.49,24.23],[120.5,24.25],[120.51,24.3],[120.55,24.35],[120.56,24.39],[120.57,24.41],[120.62,24.46],[120.65,24.48],[120.66,24.5],[120.66,24.52],[120.67,24.54],[120.69,24.58],[120.7,24.6],[120.7,24.61],[120.73,24.61],[120.74,24.62],[120.74,24.63],[120.74,24.64],[120.76,24.65],[120.78,24.67],[120.8,24.67],[120.83,24.67],[120.82,24.69],[120.83,24.7],[120.85,24.71],[120.86,24.73],[120.86,24.74],[120.87,24.74],[120.88,24.76],[120.9,24.8],[120.91,24.81],[120.91,24.82],[120.91,24.83],[120.9,24.84],[120.91,24.85],[120.92,24.85],[120.92,24.86],[120.92,24.87],[120.93,24.89],[120.93,24.9],[120.95,24.9],[120.95,24.91],[120.96,24.92],[120.96,24.94],[120.97,24.95],[121.01,25.0],[121.03,25.03],[121.06,25.05],[121.13,25.07],[121.15,25.08],[121.16,25.09],[121.18,25.1],[121.21,25.11],[121.29,25.12],[121.33,25.13],[121.35,25.14],[121.37,25.16],[121.38,25.16],[121.39,25.16],[121.4,25.16],[121.41,25.16],[121.42,25.15],[121.42,25.14],[121.43,25.13],[121.44,25.14],[121.43,25.16],[121.41,25.18],[121.4,25.18],[121.4,25.19],[121.41,25.2],[121.42,25.2],[121.42,25.22],[121.43,25.24],[121.46,25.26],[121.5,25.28],[121.54,25.29],[121.58,25.28],[121.6,25.27],[121.64,25.22],[121.65,25.2],[121.67,25.2],[121.68,25.2],[121.68,25.19],[121.68,25.18],[121.69,25.17],[121.7,25.16],[121.72,25.15],[121.89,25.11],[121.91,25.11],[121.9,25.09],[121.9,25.08],[121.9,25.07],[121.91,25.04],[121.92,25.02],[121.93,25.02],[121.95,25.02],[121.97,25.02],[121.98,25.02],[122.0,25.01],[122.01,25.0],[121.93,24.97],[121.91,24.95]],[[121.56,22.04],[121.58,22.03],[121.59,22.02],[121.59,22.01],[121.57,22.01],[121.54,22.02],[121.51,22.03],[121.5,22.05],[121.5,22.06],[121.5,22.07],[121.5,22.08],[121.49,22.08],[121.57,22.08],[121.56,22.07],[121.56,22.06],[121.56,22.05],[121.56,22.04]],[[118.39,24.52],[118.42,24.53],[118.45,24.51],[118.47,24.46],[118.46,24.43],[118.45,24.42],[118.42,24.43],[118.4,24.44],[118.37,24.43],[118.35,24.42],[118.33,24.4],[118.32,24.39],[118.3,24.4],[118.29,24.4],[118.28,24.4],[118.28,24.41],[118.29,24.42],[118.29,24.43],[118.29,24.44],[118.29,24.46],[118.28,24.47],[118.28,24.48],[118.29,24.48],[118.32,24.49],[118.36,24.47],[118.38,24.47],[118.39,24.5],[118.39,24.52]],[[119.65,23.6],[119.67,23.57],[119.67,23.56],[119.67,23.55],[119.66,23.56],[119.65,23.56],[119.64,23.56],[119.63,23.56],[119.62,23.55],[119.61,23.55],[119.6,23.53],[119.58,23.52],[119.56,23.52],[119.54,23.52],[119.53,23.54],[119.53,23.55],[119.54,23.54],[119.56,23.53],[119.57,23.54],[119.59,23.55],[119.58,23.55],[119.57,23.56],[119.56,23.57],[119.56,23.56],[119.55,23.56],[119.55,23.58],[119.55,23.59],[119.56,23.59],[119.57,23.59],[119.59,23.61],[119.61,23.61],[119.61,23.6],[119.61,23.59],[119.62,23.6],[119.63,23.59],[119.64,23.59],[119.65,23.6]],[[119.48,23.6],[119.49,23.64],[119.5,23.65],[119.52,23.64],[119.51,23.63],[119.5,23.62],[119.49,23.59],[119.49,23.58],[119.49,23.57],[119.48,23.57],[119.47,23.57],[119.46,23.57],[119.46,23.56],[119.44,23.56],[119.44,23.57],[119.45,23.57],[119.46,23.58],[119.47,23.58],[119.48,23.58],[119.48,23.59],[119.48,23.6]],[[120.02,23.45],[120.07,23.5],[120.12,23.55],[120.09,23.5],[120.07,23.48],[120.06,23.47],[120.05,23.46],[120.04,23.45],[120.02,23.44],[120.01,23.43],[120.02,23.45]]];
 
+// ---- v6: day order (move days; dates stay in place) ----
+const DATES6=D.days.map(d=>({date:d.date,dow:d.dow,city:/flight/i.test(d.city||'')?'':d.city}));
+const ORD6=(()=>{try{const o=JSON.parse(localStorage.getItem(TRIP.key+'order')||'null');const n=D.days.length;if(Array.isArray(o)&&o.length===n&&o.slice().sort((a,b)=>a-b).every((v,i)=>v===i))return o}catch(e){}return D.days.map((_,i)=>i)})();
+{const src=D.days.slice();D.days=ORD6.map((o,p)=>Object.assign(src[o],{date:DATES6[p].date,dow:DATES6[p].dow,od:o}))}
+
 // ===== Shared planner core: traveller count, schedule edits, hotel & restaurant picks =====
 // Plan amounts in D are for 2 people; fares are per person. N = travellers chosen on the Budget tab (1-10).
 const N=(()=>{try{const b=JSON.parse(localStorage.getItem(TRIP.key+'budget')||'null');const n=b&&Array.isArray(b.names)?b.names.length:0;return n>=1&&n<=10?n:TRIP.defN}catch(e){return TRIP.defN}})();
 const scale=v=>Math.round(v*N/2/TRIP.rnd)*TRIP.rnd;
 const D0=JSON.parse(JSON.stringify(D));
+const OD=i=>(D0.days[i]&&D0.days[i].od!=null)?D0.days[i].od:i;const POS=o=>ORD6.indexOf(o);
 const toMin=s=>{const [hm,x]=String(s).split(' ');const [h,m]=hm.split(':').map(Number);return h*60+m+(x==='+1'?1440:0)};
 const fmtT=m=>{m=Math.max(0,Math.round(m));const nx=m>=1440;if(nx)m-=1440;m=Math.min(m,1439);return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')+(nx?' +1':'')};
 let ED=(()=>{try{return JSON.parse(localStorage.getItem(TRIP.key+'edits')||'{}')||{}}catch(e){return {}}})();
@@ -623,7 +681,7 @@ function applyAll(){BASE=buildDays(false);D.days=buildDays(true);renderKPIs();bu
 D.days=buildDays(false);BASE=D.days; // picks are applied at the end, once restaurants and hotels are defined
 
 const MON=k=>'NT$'+krw(k);
-const pcode=(d,k)=>`D${String(d+1).padStart(2,'0')}-${String(k+1).padStart(2,'0')}`;
+const pcode=(d,k)=>`D${String(OD(d)+1).padStart(2,'0')}-${String(k+1).padStart(2,'0')}`;
 const CITY={'Taipei':'#cd2e3a','Pingxi & Jiufen':'#e0862b','Alishan':'#2e8b57','Wulai & Taipei 101':'#0f8b8d','Sun Moon Lake & Cingjing':'#3a6fd8','Taipei & airport':'#8a4fbf','Flight home':'#7b8aa3',
  'Pingxi':'#e0862b','Jiufen':'#e0862b','Chiayi':'#2e8b57','Wulai':'#0f8b8d','Taichung':'#3a6fd8','Sun Moon Lake':'#3a6fd8','Cingjing':'#3a6fd8','Flight':'#7b8aa3'};
 const TYPE={Sight:'Sight',Breakfast:'Food',Lunch:'Food',Dinner:'Food',Cafe:'Cafe',Night:'Night',Hotel:'Hotel',Transport:'Move',Flight:'Flight'};
@@ -763,7 +821,7 @@ const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim
 const dayLbl=i=>`Day ${i+1} · ${fmtDate(D.days[i].date)}`;
 
 // ---------- tabs ----------
-const TABS=[['route','Route & days'],['trip','Trip map'],['budget','Budget'],['food','Restaurants'],['hotels','Hotels'],['checklist','Checklists'],['careful','Be careful'],['shopping','Shopping list'],['weather','Weather'],['map','Map'],['transport','Transport vs Klook'],['visa','Visa & entry'],['apps','Apps'],['sos','Emergency']];
+const TABS=[['route','Route & days'],['trip','Trip map'],['book','Book early'],['news','Announcements'],['budget','Budget'],['food','Restaurants'],['hotels','Hotels'],['checklist','Checklists'],['careful','Be careful'],['shopping','Shopping list'],['weather','Weather'],['transport','Transport vs Klook'],['visa','Visa & entry'],['apps','Apps'],['sos','Emergency']];
 const tabBar=$('tabs');
 tabBar.innerHTML=TABS.map(([k,l])=>`<button type="button" role="tab" data-t="${k}" aria-selected="false">${l}</button>`).join('');
 let curTab='route';
@@ -902,7 +960,7 @@ const CVG=[['Money','b',[['Cash still matters','Night markets, street stalls and
  ['Safety & etiquette','',[['Emergency numbers','110 police · 119 fire & ambulance · 0800-011-765 tourist hotline (English, 24 h).'],['Priority seats','Dark-blue seats on MRT and buses are for elderly, pregnant and disabled riders.'],['Temples','Dress modestly, keep voices low and don\'t point at statues.']]],
  ['Phone & power','b',[['Plugs are Type A / B, 110 V','Bring an adapter from Singapore; most chargers handle 110 V.'],['Activate the eSIM on landing','Taiwan is the same time zone as Singapore.']]],
  ['Documents','y',[['Taiwan Arrival Card (TWAC)','Submit online before you fly (opens 3 days before arrival).'],['Passport for tax refund','Needed for TRS refunds in shops and at the airport.']]]];
-$('cvDays').innerHTML=CVD.map(([i,h,p])=>`<div class="dw"><b>${esc(dayLbl(i))}</b><div><b style="font-family:inherit">${esc(h)}</b><br><span style="color:var(--mute)">${esc(p)}</span></div></div>`).join('');
+$('cvDays').innerHTML=CVD.slice().sort((a,b)=>POS(a[0])-POS(b[0])).map(([i,h,p])=>`<div class="dw"><b>${esc(dayLbl(POS(i)))}</b><div><b style="font-family:inherit">${esc(h)}</b><br><span style="color:var(--mute)">${esc(p)}</span></div></div>`).join('');
 $('cvGen').innerHTML=CVG.map(([t,c,its])=>`<div><h3 style="font-size:19px;margin-bottom:8px">${t}</h3><div class="rows">${its.map(([h,p])=>`<div class="warn ${c}"><h4>${esc(h)}</h4><p>${esc(p)}</p></div>`).join('')}</div></div>`).join('');
 
 // ---------- shopping ----------
@@ -973,7 +1031,7 @@ new ResizeObserver(()=>{if(curTab==='map')mDraw()}).observe($('mWrap'));
 // ---------- transport vs Klook ----------
 const legK=i=>D.days[i].legs.reduce((a,l)=>a+l.fare*N,0),legM=i=>D.days[i].legs.reduce((a,l)=>a+l.min,0);
 const SML_TOUR=1330,SML_DIY=690; // per person: Klook tour ~US$42 / Nantou bus both ways + boat pass (skips Cingjing)
-const PKG={1:{n:'Jiufen + Shifen day tour (Trip.com)',pp:686,rep:()=>legK(1),src:'from ~NT$686 pp',inc:'Coach from Taipei: Shifen lantern & waterfall, Jiufen — no Houtong',v:'Public transport — DIY keeps Houtong and Jiufen at dusk'},
+const PKG={1:{n:'Jiufen + Shifen day tour (Trip.com)',pp:686,rep:()=>legK(POS(1)),src:'from ~NT$686 pp',inc:'Coach from Taipei: Shifen lantern & waterfall, Jiufen — no Houtong',v:'Public transport — DIY keeps Houtong and Jiufen at dusk'},
  2:{n:'Alishan day tour from Chiayi',pp:1550,rep:()=>(283+244)*N,src:'Trip.com ~NT$1,550 pp',inc:'Van + guide from Chiayi; you still take the HSR',v:'Tour if you\'re worried about the last bus down'},
  4:{n:'Sun Moon Lake + Cingjing tour (Klook)',pp:SML_TOUR,rep:()=>0,src:'~US$42 pp, boat usually included',inc:'Van + guide from Taichung HSR — already in your plan',v:'Tour — Cingjing is hard to reach by bus in one day',inPlan:true}};
 function renderTr(){const L=D.days.reduce((a,d,i)=>a+legK(i),0),Lm=D.days.reduce((a,d,i)=>a+legM(i),0);
@@ -986,7 +1044,7 @@ function renderTr(){const L=D.days.reduce((a,d,i)=>a+legK(i),0),Lm=D.days.reduce
  $('trSc').innerHTML=sc.map(([n,k,t,ul])=>`<div class="sc${k===best?' win':''}"><span class="tag ${t}">${k===best?'Cheapest':t==='pt'?'Public transport':'Klook / Trip.com'}</span><h4 style="margin-top:8px">${esc(n)}</h4><b class="amt">${W$(k)}</b><span class="sub">${S$(k)} for ${N} · ${S$(k/N)} each</span><ul>${ul.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
  const mx=Math.max(A,Bk,Ck);const f=$('trFig');f.classList.remove('fig');f.style.minHeight='0';
  f.innerHTML=`<div class="rows">${sc.map(([n,k,t])=>`<div class="brow" style="grid-template-columns:minmax(0,14em) minmax(0,1fr) 7.5em"><span>${esc(n.split(' · ')[1])}</span><div class="bar" style="height:22px"><i style="width:${k/mx*100}%;background:${t==='pt'?'#0f8b8d':'#f08a24'}"></i></div><b style="text-align:right;white-space:nowrap">${S$(k)}</b></div>`).join('')}</div>`;
- $('trTable').innerHTML=`<thead><tr><th>Day</th><th style="text-align:right">Public transport for ${N}</th><th style="text-align:right">Time moving</th><th>Klook / Trip.com option</th><th style="text-align:right">Package for ${N}</th><th>Use</th></tr></thead><tbody>${D.days.map((d,i)=>{const p=PKG[i],alt=p?p.n:(d.pk[0]?d.pk[0].item:'');return `<tr><td><b>${esc(dayLbl(i))}</b><br><span class="sub">${esc(dayCity(d))}</span></td><td class="n">${legK(i)?W$(legK(i)):'–'}</td><td class="n">${legM(i)?Math.floor(legM(i)/60)+'h '+String(legM(i)%60).padStart(2,'0')+'m':'–'}</td><td>${alt?esc(alt):'<span class="sub">Nothing worth booking</span>'}${p?`<br><span class="sub">${esc(p.inc)} · ${esc(p.src)}</span>`:''}</td><td class="n">${p?W$(p.pp*N):'–'}</td><td>${p?`<span class="tag ${p.inPlan||/^Tour/.test(p.v)?'kl':'pt'}">${esc(p.v)}</span>`:`<span class="tag pt">Public transport</span>`}</td></tr>`}).join('')}</tbody>`}
+ $('trTable').innerHTML=`<thead><tr><th>Day</th><th style="text-align:right">Public transport for ${N}</th><th style="text-align:right">Time moving</th><th>Klook / Trip.com option</th><th style="text-align:right">Package for ${N}</th><th>Use</th></tr></thead><tbody>${D.days.map((d,i)=>{const p=PKG[OD(i)],alt=p?p.n:(d.pk[0]?d.pk[0].item:'');return `<tr><td><b>${esc(dayLbl(i))}</b><br><span class="sub">${esc(dayCity(d))}</span></td><td class="n">${legK(i)?W$(legK(i)):'–'}</td><td class="n">${legM(i)?Math.floor(legM(i)/60)+'h '+String(legM(i)%60).padStart(2,'0')+'m':'–'}</td><td>${alt?esc(alt):'<span class="sub">Nothing worth booking</span>'}${p?`<br><span class="sub">${esc(p.inc)} · ${esc(p.src)}</span>`:''}</td><td class="n">${p?W$(p.pp*N):'–'}</td><td>${p?`<span class="tag ${p.inPlan||/^Tour/.test(p.v)?'kl':'pt'}">${esc(p.v)}</span>`:`<span class="tag pt">Public transport</span>`}</td></tr>`}).join('')}</tbody>`}
 
 // ---------- restaurants ----------
 // [name, Chinese name (for map search), dish, NT$ per person, note]
@@ -1006,7 +1064,7 @@ const R={
  TPB3:[['Fu Hang Soy Milk','阜杭豆漿','Thick egg flatbread & soy milk',100,'If you missed it on Day 2 (Sun queue is longer)'],['Mei Er Mei breakfast shop','美而美','Toast, danbing, milk tea',80,''],['Taipei Main Station bakeries','台北車站 麵包店','Pastries & coffee',100,'Near your hotel']],
  TPL2:[['Formosa Chang','鬍鬚張魯肉飯','Braised pork rice chain',100,'Many branches'],['Yongkang Beef Noodles','永康牛肉麵','Braised beef noodles',300,'Dongmen, 1 MRT stop'],['Kao Chi Yongkang','高記 永康','Pan-fried buns, xiao long bao',500,'Dongmen']],
  SLD:[['Shilin Market basement food court','士林市場 地下美食區','Oyster omelette, stinky tofu, noodles',200,'Sit-down tables'],['Ji Guang fried chicken','繼光香香雞','Popcorn chicken',100,''],['Shilin pepper buns & giant sausage','士林 胡椒餅','Pepper buns, big sausage',80,'Street stalls']]};
-const MEALMAP=[[null,'TPL','NXD'],['TPB','SFL','JFD'],['HSRB','ALL','CYD'],['TPB','WLL','XYD'],['HSRB','SML','TCD'],['TPB3','TPL2','SLD'],[null,null,null]];
+const MEALMAP=[[null,'TPL','NXD'],['TPB','SFL','JFD'],['HSRB','ALL','CYD'],['TPB','WLL','XYD'],['HSRB','SML','TCD'],['TPB3','TPL2','SLD'],[null,null,null]];{const m6=MEALMAP.slice();ORD6.forEach((o,p)=>MEALMAP[p]=m6[o])}
 const MEALS=['Breakfast','Lunch','Dinner'];
 let FP=LS.get('foodpick',{});let fdDay=0;
 function mealOpts(di,mi){const d=BASE[di],key=MEALMAP[di][mi];if(!key&&!d.stops.some(s=>s.type===MEALS[mi]))return null;
@@ -1356,7 +1414,7 @@ const kmTxt=k=>k<1?Math.round(k*1000)+' m':k<10?k.toFixed(1)+' km':Math.round(k)
 function locStart(){LOC.err='';if(!navigator.geolocation){LOC.err='This browser can’t share your location.';locUI();return}
  if(LOC.watch!=null)navigator.geolocation.clearWatch(LOC.watch);
  LOC.watch=navigator.geolocation.watchPosition(p=>{const first=!LOC.pos;LOC.pos=[+p.coords.latitude.toFixed(6),+p.coords.longitude.toFixed(6)];LOC.acc=Math.round(p.coords.accuracy||0);LOC.at=Date.now();LOC.err='';LOC.asking=false;locDraw(first&&D.days.some(d=>d.stops.some(x=>x.ll&&hav(LOC.pos,x.ll)<200)));locUI();if(first&&cur>=0)show(cur,sel)},
-  e=>{LOC.asking=false;LOC.err=e.code===1?`You tapped Block (or the device has Location off). Follow the steps below for ${LHELP[BR][0]}, then turn it on again.`:e.code===3?'Still looking for a GPS fix… move near a window or outside.':'Couldn’t get your location right now.';locUI()},{enableHighAccuracy:true,maximumAge:10000,timeout:30000})}
+  e=>{LOC.asking=false;LOC.err=e.code===1?`You tapped Block (or the device has Location off). Allow location for this page in your browser settings, then turn it on again.`:e.code===3?'Still looking for a GPS fix… move near a window or outside.':'Couldn’t get your location right now.';locUI()},{enableHighAccuracy:true,maximumAge:10000,timeout:30000})}
 function locStop(){if(LOC.watch!=null&&navigator.geolocation)navigator.geolocation.clearWatch(LOC.watch);LOC.watch=null;LOC.pos=null;LOC.err='';LOC.centred=false;locDraw();locUI();if(cur>=0)show(cur,sel)}
 function locDraw(centre){REAL.maps.forEach(m=>{if(!m._v4.loc)m._v4.loc=L.layerGroup().addTo(m);const g=m._v4.loc;g.clearLayers();if(!LOC.pos)return;
  if(LOC.acc&&LOC.acc<5000)L.circle(LOC.pos,{radius:LOC.acc,color:'#1a73e8',weight:1,fillColor:'#1a73e8',fillOpacity:.12,interactive:false}).addTo(g);
@@ -1392,13 +1450,13 @@ function locHelp(open){const order=[BR,...Object.keys(LHELP).filter(k=>k!==BR)];
  return `<details class="lochelp"${open?' open':''}><summary>How to allow location on ${esc(LHELP[BR][0])}${BR==='other'?'':' (and other browsers)'}</summary><ul>${order.map((k,i)=>`<li${i?'':' class="me"'}><b>${esc(LHELP[k][0])}${i?'':' — this browser'}</b><br>${esc(LHELP[k][1])}</li>`).join('')}</ul>
  <p class="sub">Phones only allow location on pages opened from a secure web address (https://). A file opened straight from the phone’s storage usually can’t use it — put the v4 folder on a free host such as Netlify Drop or GitHub Pages and open that link on your phone.</p></details>`}
 const _locStart=locStart;
-locStart=async function(){if(!window.isSecureContext){LOC.watch=-1;LOC.err='This page isn’t on a secure address, so the browser won’t share location. Open it from an https:// link (see help below).';locUI();return}
- const st=await permState();LOC.perm=st;if(st==='denied'){LOC.watch=-1;LOC.err=`Location is blocked for this page in ${LHELP[BR][0]}. Follow the steps below to allow it, then turn it on again.`;locUI();return}
+locStart=async function(){if(!window.isSecureContext){LOC.watch=-1;LOC.err='This page isn’t on a secure address, so the browser won’t share location. Open it from an https:// link.';locUI();return}
+ const st=await permState();LOC.perm=st;if(st==='denied'){LOC.watch=-1;LOC.err=`Location is blocked for this page in ${LHELP[BR][0]}. Allow it in your browser settings, then turn it on again.`;locUI();return}
  if(st==='prompt'||st==='unknown'){LOC.asking=true;locUI()}_locStart()};
 const _locStop=locStop;locStop=function(){if(LOC.watch===-1)LOC.watch=null;_locStop()};
 const _locUI=locUI;locUI=function(){_locUI();const bad=LOC.watch!=null&&(LOC.err||!LOC.pos);
  document.querySelectorAll('.locbar').forEach(el=>{if(LOC.asking&&!LOC.pos&&!LOC.err)el.insertAdjacentHTML('beforeend','<span class="locask">Your browser will now ask to use your location — tap <b>Allow</b> (on a phone choose “While using” / “Allow this time”).</span>');
-  if(!LOC.pos)el.insertAdjacentHTML('beforeend',locHelp(bad&&!!LOC.err))})};
+  })};
 try{navigator.permissions&&navigator.permissions.query({name:'geolocation'}).then(p=>{p.onchange=()=>{LOC.perm=p.state;if(p.state==='granted'&&LOC.watch===-1){LOC.watch=null;locStart()}else locUI()}})}catch(e){}
 // ---------- step-by-step public transport (exits, line, live times) ----------
 function legEnds(d,l){const lt=toMin(l.t),st=d.stops.filter(s=>!s.off&&s.ll);let a=null,b=null;
@@ -1550,6 +1608,306 @@ const _openTabTM=openTab;openTab=function(t){_openTabTM(t);if(t==='trip'){if(TM.
 const _applyAllTM=applyAll;applyAll=function(){_applyAllTM();if(curTab==='trip')tmDraw()};
 const _locDrawTM=locDraw;locDraw=function(c){_locDrawTM(c);if(curTab==='trip'&&TM.items.length){tmNear();if(LOC.pos)tmList()}};
 if(!REAL.lib){const t0=setInterval(()=>{if(REAL.lib||REAL.ok===false){clearInterval(t0);if(curTab==='trip')tmDraw()}},500)}
+
+// ===== v6 trip data: Taiwan =====
+const ALT6={
+"0-4":[["228 Peace Park & National Taiwan Museum","National Taiwan Museum",60,[25.0420,121.5150],"MRT Red → NTU Hospital exit 4","Museum closed Mondays"],["Longshan Temple","Longshan Temple Taipei",0,[25.0372,121.4999],"MRT Blue → Longshan Temple exit 1","Best in the evening, free"]],
+"0-5":[["Longshan Temple","Longshan Temple Taipei",0,[25.0372,121.4999],"MRT Blue → Longshan Temple exit 1",""],["Bopiliao Historic Block","Bopiliao Historic Block",0,[25.0365,121.5020],"MRT Blue → Longshan Temple exit 1, walk 5 min","Free, closed Mondays"]],
+"1-2":[["Pingxi Old Street","Pingxi Old Street",0,[25.0257,121.7400],"Pingxi Line → Pingxi","Quieter lantern street"],["Jingtong Old Street","Jingtong Station",0,[25.0233,121.7236],"Pingxi Line → Jingtong (end of line)","Old coal-mining station, bamboo wish tubes"]],
+"1-3":[["Pingxi Old Street (lanterns)","Pingxi Old Street",250,[25.0257,121.7400],"Pingxi Line → Pingxi",""],["Jingtong Old Street","Jingtong Station",0,[25.0233,121.7236],"Pingxi Line → Jingtong",""]],
+"1-5":[["Yanjing Cave Waterfall (Eyeglass Cave)","Eyeglass Cave Waterfall Pingxi",0,[25.0440,121.7790],"Walk 10 min from Shifen Station","Free, no queue"],["Pingxi Crags (Xiaozishan) hike","Xiaozishan Pingxi",0,[25.0272,121.7370],"Pingxi Line → Pingxi, walk 15 min","Steep ladders — skip if wet"]],
+"1-7":[["Gold Museum, Jinguashi","Gold Museum New Taipei",160,[25.1080,121.8570],"Bus 965 / 1062 / 788 one stop past Jiufen","Touch the 220 kg gold bar; closed 1st Monday"],["Golden Waterfall","Golden Waterfall Ruifang",0,[25.1180,121.8610],"Bus 856 or taxi from Jinguashi",""]],
+"1-8":[["Jiufen Teahouse","Jiufen Teahouse",600,[25.1096,121.8443],"Walk from Shuqi Road","Older, quieter tea house"],["Shuqi Road lantern viewpoint (free)","Jiufen Shuqi Road",0,[25.1093,121.8445],"On the steps below A-Mei","Photo from the steps after 17:00"]],
+"2-3":[["Fenqihu Old Street (stop on the way)","Fenqihu Old Street",0,[23.5050,120.6930],"Bus 7329A via Fenqihu","Famous railway bento"],["Chiayi Hinoki Village (skip the mountain)","Hinoki Village Chiayi",0,[23.4850,120.4560],"Walk / taxi from Chiayi TRA","If rain or fog closes the mountain road"]],
+"2-5":[["Zhaoping Park & Ciyun Temple","Zhaoping Station Alishan",0,[23.5130,120.8010],"Walk 15 min from Alishan bus station",""],["Shouzhen Temple","Shouzhen Temple Alishan",0,[23.5100,120.8050],"Walk 5 min from the bus station",""]],
+"2-6":[["Zhaoping Park","Zhaoping Station Alishan",0,[23.5130,120.8010],"Walk from Alishan station",""],["Shouzhen Temple & tea shops","Shouzhen Temple Alishan",0,[23.5100,120.8050],"Walk 5 min",""]],
+"2-9":[["Chiayi Hinoki Village","Hinoki Village Chiayi",0,[23.4850,120.4560],"Walk 15 min from Chiayi TRA","Shops close ~21:00"],["Chiayi Cultural & Creative Park","Chiayi Cultural and Creative Industries Park",0,[23.4790,120.4400],"Behind Chiayi TRA station",""]],
+"3-2":[["Wulai Atayal Museum","Wulai Atayal Museum",0,[24.8650,121.5510],"On Wulai Old Street","Free; closed 1st Monday"],["Neidong Forest (waterfall trail)","Neidong National Forest Recreation Area",160,[24.8320,121.5370],"Taxi ~15 min from Wulai",""]],
+"3-3":[["Wulai Cable Car (Yun Hsien)","Wulai Cable Car",440,[24.8590,121.5470],"Walk from the Log Cart terminus","Check it's running — closes in bad weather"],["Neidong Forest","Neidong National Forest Recreation Area",160,[24.8320,121.5370],"Taxi ~15 min",""]],
+"3-5":[["Beitou Hot Spring Museum + Thermal Valley","Beitou Hot Spring Museum",0,[25.1365,121.5070],"MRT Red → Xinbeitou (back in Taipei)","Public soak at Millennium Hot Spring nearby; museum closed Mondays"],["Skip the soak — Wulai Waterfall viewpoint","Wulai Waterfall",0,[24.8580,121.5470],"Log Cart terminus","Saves ~1 hr"]],
+"3-7":[["Songshan Cultural & Creative Park","Songshan Cultural and Creative Park",0,[25.0440,121.5600],"MRT Blue → Sun Yat-sen Memorial Hall exit 5",""],["Four Four South Village","Four Four South Village",0,[25.0310,121.5620],"MRT Red → Taipei 101 exit 2","Free view of Taipei 101 from below"]],
+"3-8":[["Four Four South Village (free 101 view)","Four Four South Village",0,[25.0310,121.5620],"MRT Red → Taipei 101 exit 2",""],["Xinyi shopping district","Taipei City Hall Xinyi",0,[25.0390,121.5660],"MRT Blue → Taipei City Hall",""]],
+"3-10":[["Linjiang Street (Tonghua) Night Market","Linjiang Street Night Market",300,[25.0303,121.5544],"MRT Red → Xinyi Anhe exit 4","Closer to Taipei 101"],["Ningxia Night Market","Ningxia Night Market",300,[25.0565,121.5153],"MRT Red → Shuanglian exit 1",""]],
+"4-3":[["Sun Moon Lake Ropeway","Sun Moon Lake Ropeway",600,[23.8520,120.9290],"From Ita Thao","Only if the tour gives free time"],["Xiangshan Visitor Center & lakeside cycle path","Xiangshan Visitor Center",0,[23.8710,120.9200],"Tour stop / short walk",""]],
+"4-6":[["Cingjing Skywalk","Cingjing Skywalk",200,[24.0540,121.1600],"Ask the tour guide","Extra ticket"],["Swiss Garden","Cingjing Swiss Garden",200,[24.0490,121.1640],"Short drive from the farm",""]],
+"4-7":[["Cingjing Skywalk","Cingjing Skywalk",200,[24.0540,121.1600],"Ask the tour guide",""],["Swiss Garden","Cingjing Swiss Garden",200,[24.0490,121.1640],"Short drive",""]],
+"5-2":[["Bopiliao Historic Block","Bopiliao Historic Block",0,[25.0365,121.5020],"MRT Blue → Longshan Temple exit 1","Closed Mondays"],["Huashan 1914 Creative Park","Huashan 1914 Creative Park",0,[25.0442,121.5294],"MRT Blue → Zhongxiao Xinsheng exit 1",""]],
+"5-4":[["Beitou Hot Spring area","Beitou Hot Spring Museum",0,[25.1365,121.5070],"MRT Red → Xinbeitou","Museum closed Mondays"],["Shilin Official Residence gardens","Shilin Official Residence",100,[25.0942,121.5300],"MRT Red → Shilin exit 2, walk 10 min",""]],
+"5-6":[["Chia Te Bakery (pineapple cakes)","Chia Te Bakery Taipei",0,[25.0517,121.5626],"MRT Green → Nanjing Sanmin exit 2","Queue moves fast"],["Huashan 1914 Creative Park shops","Huashan 1914 Creative Park",0,[25.0442,121.5294],"MRT Blue → Zhongxiao Xinsheng exit 1",""]]
+};
+const GO6={
+"Outstanding Taipei Main Station hotel":"MRT Red / Blue → Taipei Main Station","Outstanding Taipei":"MRT Red / Blue → Taipei Main Station",
+"Taoyuan Airport MRT Airport Terminal 1 Station":"Airport MRT (purple) — Express train","Liu Shandong Beef Noodles Taipei":"MRT → Taipei Main Station, walk 8 min","Chiang Kai-shek Memorial Hall":"MRT Red / Green → CKS Memorial Hall exit 5","Ay-Chung Flour-Rice Noodle Ximending":"MRT Blue / Green → Ximen exit 6","Ningxia Night Market":"MRT Red → Shuanglian exit 1 (or Zhongshan exit 3)",
+"Fu Hang Soy Milk Taipei":"MRT Blue → Shandao Temple exit 5 (2nd floor of the market)","Ruifang Station":"TRA train from Taipei Main Station","Houtong Cat Village":"TRA to Ruifang, then Pingxi Line one stop to Houtong","Shifen Old Street":"Pingxi Line → Shifen","Shifen Waterfall":"Walk 15–20 min from Shifen Station","Jiufen Old Street":"Bus 965 / 1062 from Taipei, or 788 / 827 from Ruifang","Jiufen Shuqi Road":"Bus 965 / 1062 / 788 → Jiufen Old Street stop","A-Mei Teahouse Jiufen":"Bus to Jiufen Old Street, walk down Shuqi Road","A Gan Yi Taro Ball Jiufen":"Bus to Jiufen Old Street, walk up the steps","Jiufen bus stop 1062":"Bus 1062 to Zhongxiao Fuxing (MRT Blue / Brown)",
+"Taipei Main Station":"MRT Red / Blue → Taipei Main Station","Taipei Main Station HSR":"HSR / MRT → Taipei Main Station","Chiayi HSR Station bus stop":"HSR to Chiayi; bus 7329 at platform 7, exit 2","Alishan National Forest Recreation Area":"Bus 7329 / 7322 to Alishan","Alishan Bus Station":"Bus 7329 / 7322 to Alishan","Alishan Giant Tree Trail":"Walk from Alishan bus station","Alishan Station Forest Railway":"Walk 5 min from Alishan bus station","Pen Shui Turkey Rice Chiayi":"Walk 10 min from Chiayi TRA station","Wenhua Road Night Market Chiayi":"Walk 15 min from Chiayi TRA station","Chiayi HSR Station":"Free shuttle 7211 / 7212 from Chiayi TRA (rear) — show your HSR ticket",
+"breakfast shop near Taipei Main Station":"MRT → Taipei Main Station","Xindian MRT Station":"MRT Green → Xindian (end of line)","Wulai Old Street":"Bus 849 from Xindian MRT to Wulai terminus","Wulai Log Cart":"Walk across the bridge from Wulai Old Street","Taiya Popo Wulai":"On Wulai Old Street","Wulai hot spring":"On Wulai Old Street","Xiangshan MRT Station":"MRT Red → Xiangshan","Elephant Mountain Taipei":"MRT Red → Xiangshan exit 2, walk 10 min to the trailhead","Taipei 101 Observatory":"MRT Red → Taipei 101 / World Trade Center exit 4","Din Tai Fung Taipei 101":"MRT Red → Taipei 101 exit 4 (B1 of the mall)","Raohe Night Market":"MRT Green → Songshan exit 5",
+"Taichung HSR Station":"HSR → Taichung","Shuishe Pier Sun Moon Lake":"Tour van / Nantou bus 6670 from Taichung HSR","Ita Thao Sun Moon Lake":"Boat from Shuishe Pier","Cingjing Farm":"Tour van","Cingjing Farm Green Green Grassland":"Tour van","Cingjing Farm Guanshan Pasture":"Tour van",
+"Yonghe Soy Milk Taipei":"MRT Red / Green → CKS Memorial Hall, walk 5 min","Dihua Street Taipei":"MRT Orange → Daqiaotou exit 1, or Green → Beimen exit 3","Jin Feng Braised Pork Rice Taipei":"MRT Red / Green → CKS Memorial Hall exit 2","National Palace Museum Taipei":"MRT Red → Shilin exit 1, then bus R30 (Red 30), 255, 304 or 815","Shilin Night Market":"MRT Red → Jiantan exit 1","Taipei Main Station underground mall":"MRT → Taipei Main Station (Z / Y exits)","Taipei Main Station Airport MRT A1":"Airport MRT A1 — 5-min walk underground from Taipei Main Station"
+};
+const CLOSED6={"National Palace Museum Taipei":1,"Bopiliao Historic Block":1,"National Taiwan Museum":1,"Beitou Hot Spring Museum":1};
+const BOOK6=[
+{od:-1,t:'Taiwan Arrival Card (TWAC) — do it now',lead:7,abs:'2026-12-01',why:'Free online form, now accepted up to 7 days before you land. Your flight lands 8 Dec, so you can submit today.',url:'https://twac.immigration.gov.tw/',pri:'now'},
+{od:2,t:'HSR Taipei → Chiayi (06:45) and Chiayi → Taipei (evening)',lead:28,at:'00:00 Taiwan time',why:'Already open. The 06:45 train connects with the only good Alishan bus, so book now. Klook / KKday sell a foreigner discount voucher; early-bird fares need your passport number.',url:'https://www.thsrc.com.tw/en',pri:'now'},
+{od:2,t:'Alishan bus 7329 (Chiayi HSR 09:30 → Alishan) + 7322 back',lead:0,why:'Buy online for priority boarding. Since May 2026 there are no reserved seat numbers and FamilyMart no longer sells them — you show a QR code.',url:'https://alishan.welcometw.com/',pri:'now'},
+{od:4,t:'Klook Sun Moon Lake & Cingjing day tour',lead:2,by:true,why:'Most tours close bookings 1–2 days before. Your date is a Saturday (sheep show 14:30 runs on weekends only).',url:'https://www.klook.com/en-SG/',pri:'now'},
+{od:4,t:'HSR Taipei → Taichung (06:30) and back',lead:28,at:'00:00 Taiwan time',why:'Must match the tour pick-up at Taichung HSR. Saturday morning trains fill — book now.',url:'https://www.thsrc.com.tw/en',pri:'now'},
+{od:3,t:'Taipei 101 Observatory',lead:0,why:'Buy online to skip the ticket queue. The entrance moved to the office tower 1F (temporary, since July 2026).',url:'https://www.taipei-101.com.tw/en/observatory',pri:'soon'},
+{od:3,t:'Wulai private hot spring room',lead:0,why:'Walk-in is usually fine on a weekday; call ahead if you want a set time.',url:'https://www.google.com/maps/search/?api=1&query=Wulai+hot+spring',pri:'info'},
+{od:2,t:'Alishan Forest Railway (Shenmu Line short ride)',lead:0,why:'Buy at Alishan station on the day. Online bookings for the main line need instant payment since March 2026.',url:'https://afrch.forest.gov.tw/EN/',pri:'info'},
+{od:5,t:'National Palace Museum ticket',lead:0,why:'Optional online ticket; your visit is a Sunday (closed Mondays).',url:'https://www.npm.gov.tw/en/',pri:'info'},
+{od:0,t:'eSIM + EasyCard',lead:0,why:'eSIM: install before you fly. EasyCard: 7-Eleven in arrivals.',url:'https://www.klook.com/en-SG/',pri:'soon'}
+];
+const ANN6=[
+{d:'2026-06-19',od:-1,lv:'ok',t:'Arrival card can be done 7 days ahead',b:'Taiwan widened the TWAC window from 3 to 7 days before arrival — you can submit it now.',src:'https://www.ivisa.com/news/2026-06-19-tw-taiwan-twac-arrival-card-7-day-submission-window'},
+{d:'2026-05-01',od:2,lv:'warn',t:'Alishan bus: no reserved seats any more',b:'Online tickets now give priority boarding, not a seat number. Arrive at platform 7 early; buses fill from the front of the queue.',src:'https://www.taiwanobsessed.com/alishan-bus-ticket-online/'},
+{d:'2026-10-22',od:2,lv:'warn',t:'Alishan closes in typhoons and heavy rain',b:'The recreation area and railway closed for Typhoon Champi in October. Check the Alishan railway news page the night before — Plan B is Chiayi Hinoki Village.',src:'https://focustaiwan.tw/society/202610220013'},
+{d:'2026-07-01',od:3,lv:'info',t:'Taipei 101 Observatory entrance moved',b:'Tickets and entry are temporarily on the 1st floor of the office tower, not the 5th floor of the mall.',src:'https://www.kkday.com/en/product/8332?cid=6140'},
+{d:'2026-12-05',od:1,lv:'warn',t:'Sky lanterns only in the permitted area',b:'Releasing a lantern on the railway tracks can mean a NT$10,000 fine. Shops will show you the legal release spot at Shifen.',src:'https://news.ltn.com.tw/news/focus/breakingnews/5148262'},
+{d:'2026-12-05',od:4,lv:'ok',t:'Cingjing sheep show is weekends only',b:'14:30 on Saturdays and Sundays; the horse show at 15:45 runs daily. Your Day 5 is a Saturday.',src:'https://www.kkday.com/en-au/product/118262'},
+{d:'2026-12-05',od:5,lv:'info',t:'National Palace Museum closed Mondays',b:'Open 09:00–17:00, last tickets 16:30. Your visit falls on a Sunday.',src:'https://www.taipeitourism.org/?p=2333'}
+];
+const AIR6=[
+{q:'Zhongzheng District, Taipei, Taiwan',in:'2026-12-08',out:'2026-12-13',areas:[['Taipei Main Station / Zhongzheng','Same as your hotel — HSR, TRA and Airport MRT on the doorstep'],['Ximending','Lively, 1 MRT stop away'],['Zhongshan','Quieter, cafes, Red line to Taipei 101 and Shilin']]}
+];
+const AIRNOTE6='In Taiwan most short-stay apartment rentals are not legal unless licensed as a homestay or hotel — pick listings that show a licence number, or "hotel / B&B" type, so you are not cancelled on arrival.';
+const NEWS6=[['Taiwan Tourism notices','https://eng.taiwan.net.tw/'],['Alishan Forest Railway news','https://afrch.forest.gov.tw/EN/news'],['Central Weather Administration (typhoons)','https://www.cwa.gov.tw/eng/'],['THSR announcements','https://www.thsrc.com.tw/en'],['Taipei Metro news','https://english.metro.taipei/']];
+const ARRIVE6={
+"Taoyuan Airport MRT Airport Terminal 1 Station":["7-Eleven in arrivals: buy EasyCard and top up NT$500","Take the purple Express train (not Commuter) to A1 Taipei Main Station, ~38 min","eSIM: switch on before leaving the arrivals hall"],
+"Chiang Kai-shek Memorial Hall":["Changing of the guard every hour on the hour, 09:00–17:00, inside the main hall (top floor)","Walk through Liberty Square gate for the classic photo","Free entry"],
+"Ay-Chung Flour-Rice Noodle Ximending":["Standing only — order at the window, eat on the street","Small bowl is plenty; add chili and garlic at the counter"],
+"Ningxia Night Market":["Walk the single lane from the north end (Minsheng W Rd)","Liu Yu Zi taro balls and the oyster omelette stalls have the longest queues — worth it","Bring cash"],
+"Houtong Cat Village":["Cross the footbridge from the station to the cat side","Don't feed or pick up the cats","Coal mine park on the other side of the station"],
+"Shifen Old Street":["Lantern shops write your wishes — 4 colours ~NT$250","Release only where the shop tells you (not on the tracks — fines)","Trains pass through the street — step back when the bell rings"],
+"Shifen Waterfall":["Free; follow signs from the station along the river (15–20 min)","Suspension bridge photo spot on the way"],
+"Jiufen Shuqi Road":["The famous red-lantern steps are at the crossing with Jiufen Old Street","Go down the steps before 17:00 to beat the crowds, come back up after the lanterns light","Very crowded on weekends — hold bags in front"],
+"A-Mei Teahouse Jiufen":["Order the tea set (per person + water fee); they show you how to brew","Ask for a balcony seat facing the sea"],
+"Alishan National Forest Recreation Area":["Pay entry at the gate when the bus arrives (NT$300 pp for non-locals, cash/card)","Toilets and food at the bus station plaza","Fog rolls in after 14:00 — do the trail first"],
+"Alishan Giant Tree Trail":["Start from Shenmu Station, walk the loop clockwise","Sister Ponds and Xianglin Sacred Tree are on the same 2-hr loop","Wear a warm jacket — 5–10°C in December"],
+"Alishan Station Forest Railway":["Buy Shenmu Line tickets at the station window","Check the time of your 7322 bus back before you board"],
+"Wenhua Road Night Market Chiayi":["Starts near the fountain roundabout","Try turkey rice (again!) and fried Taiwanese tempura"],
+"Wulai Old Street":["Bamboo-tube rice and wild boar sausage at the first stalls","Hot spring stones and river view from the bridge"],
+"Wulai Log Cart":["Ticket booth on the far side of the bridge","Ride to the waterfall terminus, walk back along the road if the queue is long"],
+"Wulai hot spring":["Rooms are rented by the hour — bring your own towel or rent one","Shower before getting in; no swimsuits in private rooms"],
+"Elephant Mountain Taipei":["Trailhead is 10 min from Xiangshan exit 2","20–30 min of steep steps — the 'six giant rocks' viewpoint is near the top","Arrive by 16:45 for sunset"],
+"Taipei 101 Observatory":["Entrance is temporarily at the office tower 1F","Look for the giant wind damper on 87–88F","Sunset slots are busiest"],
+"Raohe Night Market":["Enter at the Ciyou Temple gate — Fuzhou pepper bun queue is right there","Walk the market loop and come back out the same gate"],
+"Shuishe Pier Sun Moon Lake":["Your guide hands out boat tickets","Sit outside on the upper deck"],
+"Cingjing Farm Green Green Grassland":["Sheep show 14:30 weekends at the grassland stage — get a spot early","Hand-feed the sheep (feed sold at the entrance)"],
+"Cingjing Farm Guanshan Pasture":["Horse show 15:45 daily","Warm jacket — 10°C or colder in December"],
+"Dihua Street Taipei":["Walk north from Nanjing W Rd; Xiahai City God Temple is on the left","Dried fruit and tea shops give free tastings"],
+"National Palace Museum Taipei":["Lockers at the entrance (big bags not allowed)","Go straight to the 3rd floor for the Jadeite Cabbage and Meat-shaped Stone — they may be on loan, check the board","Free audio guide app"],
+"Shilin Night Market":["The food court is in the basement of the market building; Hot-Star chicken is on Wenlin Rd","Bring cash"],
+"Taipei Main Station underground mall":["Pineapple cakes: Chia Te and SunnyHills outlets on the Y and Z mall levels","Tax refund desk for purchases over NT$2,000"],
+"_":[]
+};
+const ARRIVE_T6={Breakfast:["Order at the counter by pointing — most places have picture menus","Soy milk: 'tian' = sweet, 'xian' = savoury"],Lunch:["Many small places are cash only","Free soup / tea is often self-serve"],Dinner:["Popular places: take a number at the door","Night markets: eat as you walk, bins are rare"],Cafe:["Some tea houses charge a water fee per person"],Night:["Bring small cash","Check the last MRT (about midnight)"],Sight:["Check the board for last entry and closing time","Toilets are usually near the ticket gate"]};
+
+
+// =====================================================================
+// v6: back-to-hotel route, place swap drop-downs, move days (undo/reset),
+//     bus / line numbers, "when you get there" tips, Book early, Announcements, Airbnb
+// =====================================================================
+const esc6=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let SP6=LS.get('placepick',{});
+const altKey6=(di,s)=>s&&s.oi!=null&&!s.cid&&!s.home?`${OD(di)}-${s.oi}`:null;
+const DUR6={Night:90,Dinner:75,Lunch:60,Breakfast:45,Cafe:60,Sight:90};
+const MEAL6=['Breakfast','Lunch','Dinner'];
+
+// ---------- place swaps (sights) ----------
+const _applyPicks6=applyPicks;
+applyPicks=function(d,di){_applyPicks6(d,di);
+ d.stops.forEach(s=>{const key=altKey6(di,s);if(!key||s.off)return;const k=+SP6[key]||0,a=(ALT6[key]||[])[k-1];if(!k||!a)return;
+  const nk=scale(a[2]||0);d.cost+=nk-s.krw;
+  const g=GEO[a[1]];const ll=a[3]||(Array.isArray(g)?g:null);if(!ll)geocode(a[1],CFG.ctry);
+  Object.assign(s,{what:a[0],place:a[1],krw:nk,notes:(a[5]?a[5]+' · ':'')+'Your pick (swapped from the plan)',hours:'',ll:ll||s.ll,pick:true,swap:true,go:a[4]||''})})};
+
+// ---------- back to the hotel at the end of every day ----------
+function hotelLL6(d,days){if(!d.hotel||d.hotel==='-')return null;if(d.hotelLL)return d.hotelLL;
+ for(const x of days)for(const s of x.stops)if(s.ll&&s.type==='Hotel'&&sameName(s.place,d.hotel))return s.ll;
+ for(const x of days)for(const s of x.stops)if(s.ll&&sameName(s.place,d.hotel))return s.ll;
+ const g=GEO[d.hotel];if(Array.isArray(g))return g;geocode(d.hotel,CFG.ctry);return null}
+function addHome6(d,days){if(!d.hotel||d.hotel==='-')return;const act=d.stops.filter(s=>!s.off);const last=act[act.length-1];
+ if(!last||last.type==='Hotel'||last.type==='Flight'||sameName(last.place,d.hotel))return;
+ const hLL=hotelLL6(d,days);const lastLL=[...act].reverse().find(s=>s.ll);const fromLL=last.ll||(lastLL&&lastLL.ll);
+ const isMove=last.type==='Transport';let dep=toMin(last.t)+(isMove?0:(DUR6[last.type]||60));
+ let mode='',min=0,fare=0,how='',tip='',planned=null;
+ const pl=d.legs.filter(l=>toMin(l.t)>=toMin(last.t)-5&&(+l.min||0)>=30&&!/^walk/i.test(l.mode)).pop();
+ if(pl||isMove){const l=pl||null;planned=l;dep=l?Math.max(toMin(l.t),toMin(last.t)):dep;
+  const toH=l&&(/hotel/i.test(l.to)||sameName(String(l.to),d.hotel));min=l?(+l.min||0)+(toH?5:15):60;mode=l?l.mode:'As planned';how=l?l.how||l.mode:last.what;fare=0;tip='Uses the '+(l?l.mode:'transport')+' already in your plan'+(toH?'.':', then ~15 min to the hotel.')}
+ else if(fromLL&&hLL){const o=hopEst({ll:fromLL},{ll:hLL},null);const late=dep>=23*60;
+  if(o.walk&&o.walk<=15){mode='Walk';min=o.walk;how='Walk back to the hotel'}
+  else if(o.pt&&!late&&o.pt.min<=o.taxiMin*2.2){mode='Bus / subway';min=o.pt.min;fare=CFG.cc==='kr'?1550:30;how=GO6[d.hotel]||'Public transport'}
+  else{mode='Taxi';min=o.taxiMin;fare=Math.round(o.taxiFare/Math.min(Math.max(N,1),4));how=CFG.cc==='kr'?'Kakao T or a street taxi':'Uber / 55688 or a street taxi';if(late)tip='Late — public transport may have stopped, so taxi.'}}
+ else{mode='Check live route';min=30;how=GO6[d.hotel]||''}
+ const arr=dep+min;
+ d.stops.push({t:fmtT(arr),type:'Hotel',what:'Back to hotel · '+d.hotel,place:d.hotel,city:last.city,krw:0,notes:`Leave ${last.place} about ${fmtT(dep)} · ${mode}${min?' ~'+min+' min':''}${tip?' · '+tip:''}`,hours:'',ll:hLL,home:true,go:how});
+ if(!planned&&!isMove&&mode!=='Check live route')d.legs.push({t:fmtT(dep),fr:last.place,to:d.hotel,mode,how,min,fare,pay:mode==='Taxi'?'Card / app':mode==='Walk'?'-':(CFG.cc==='kr'?'T-money':'EasyCard'),tip:tip||'Estimated — check the live route before you leave.',home:true})}
+const _bd6=buildDays;
+buildDays=function(w){const days=_bd6(w);if(w)days.forEach(d=>addHome6(d,days));return days};
+// the old "back to the hotel" card is now a real stop with its own route
+homeCard=function(){return ''};
+const _homeInfo6=homeInfo;
+homeInfo=function(d){if(!d)return null;const h=d.stops.find(s=>s.home);if(h){const act=d.stops.filter(s=>!s.off&&!s.home&&s.type!=='Flight'&&s.type!=='Transport');const last=act[act.length-1];return last?{last,hLL:h.ll,legs:d.legs.filter(l=>l.home)}:null}return _homeInfo6(d)};
+pushFrom=function(v){if(cur<0)return;const d=D.days[cur],ed=edDay(cur),inp=$('pfT');const from=inp&&inp.value?toMin(inp.value):0;
+ const st=d.stops.find(s=>!s.cid&&!s.home&&s.oi!=null&&toMin(s.t)>=from);let n=0;
+ if(st){ed.sh[st.oi]=(+ed.sh[st.oi]||0)+v;n=d.stops.filter(s=>!s.cid&&!s.home&&toMin(s.t)>=toMin(st.t)).length}
+ ed.add.forEach(a=>{if(toMin(a.t)>=from){a.t=fmtT(Math.max(0,toMin(a.t)+v));n++}});
+ if(!n){flash(`Nothing planned after ${hhmm(from)} to move.`);return}
+ saveED();applyAll();flash(`${n} stop${n>1?'s':''} from ${hhmm(from)} moved ${v>0?'+':''}${v} min. Earlier stops unchanged.`)};
+
+// ---------- bus / line numbers between stops ----------
+function goFor6(d,s){if(!s)return '';if(s.home)return s.go||GO6[d.hotel]||'';if(s.go)return s.go;return GO6[s.place]||''}
+function exactLink6(a,b){if(CFG.cc==='kr'&&a.ll&&b.ll)return ['Exact bus / subway number (KakaoMap)',`https://map.kakao.com/link/by/publictransit/${enc(a.place)},${a.ll[0]},${a.ll[1]}/${enc(b.place)},${b.ll[0]},${b.ll[1]}`];
+ return ['Exact bus / MRT number (Google Maps)',gDir(a.ll?llS(a.ll):a.place+', '+CFG.ctry,b.ll?llS(b.ll):b.place+', '+CFG.ctry,'transit')]}
+const _hopHTML6=hopHTML;
+hopHTML=function(d,a,b){let h=_hopHTML6(d,a,b);const leg=legBetween(d,a,b);
+ const plan=!b.swap&&!b.home&&leg&&!/^(walk|taxi)$/i.test(String(leg.mode).trim())&&leg.how?leg.how:'';const go=goFor6(d,b);const ex=exactLink6(a,b);
+ const line=plan||go?`<div class="hopg"><b>Take:</b> ${markX(plan||go)}${plan&&go&&!plan.includes(go)?`<br><span class="sub">Nearest stop: ${markX(go)}</span>`:''}</div>`:`<div class="hopg"><b>Bus number:</b> <a href="${esc6(ex[1])}" target="_blank" rel="noopener">${esc6(ex[0])}</a></div>`;
+ return h.replace('<div class="hopk">',line+'<div class="hopk">').replace(/(<div class="hopk">)/,`$1<a href="${esc6(ex[1])}" target="_blank" rel="noopener">${esc6(ex[0].replace('Exact ','Exact '))}</a>`)};
+
+// ---------- "when you get there" tips ----------
+function arriveTips6(s){if(!s||s.home)return null;const t=(ARRIVE6[s.place]||[]).filter(Boolean);if(t.length)return t;return ARRIVE_T6[s.type]||null}
+function arriveHTML6(s,open){const t=arriveTips6(s);if(!t)return '';
+ return `<details class="arr6"${open?' open':''}><summary><span class="pl6" aria-hidden="true"></span>When you get there</summary><ul>${t.map(x=>`<li>${esc6(x)}</li>`).join('')}</ul></details>`}
+
+// ---------- swap drop-down ----------
+function swapOpts6(di,s){if(!s||s.home||s.cid)return null;
+ if(MEAL6.includes(s.type)){const mi=MEAL6.indexOf(s.type);const o=mealOpts(di,mi);if(!o||o.length<2)return null;
+  const pi=pickOf(di,mi);return {kind:'meal',mi,sel:pi,opts:o.map((r,k)=>[k,(k?'':'Plan: ')+r.n+(r.p?` · ${MON(r.p*N)} for ${N}`:'')]).concat([[-1,'Skip this meal']])}}
+ const key=altKey6(di,s);const al=key&&ALT6[key];if(!al)return null;const base=D0.days[di].stops[s.oi];
+ return {kind:'place',key,sel:s.off?'off':(+SP6[key]||0),opts:[[0,'Plan: '+base.what]].concat(al.map((a,k)=>[k+1,a[0]+(a[2]?` · ${MON(scale(a[2]))}`:' · free')])).concat([['off','Take this stop out']])}}
+function swapHTML6(di,k){const s=D.days[di].stops[k];const o=swapOpts6(di,s);
+ const go=goFor6(D.days[di],s);
+ return `<div class="swap6" data-k="${k}">${o&&!RO?`<label><span>Change this stop</span><select data-sw="${o.kind}" data-mi="${o.mi??''}" data-key="${esc6(o.key||'')}">${o.opts.map(([v,l])=>`<option value="${v}"${String(v)===String(o.sel)?' selected':''}>${esc6(l)}</option>`).join('')}</select></label>`:''}
+ ${go&&!s.home?`<div class="sub go6"><b>Getting here:</b> ${markX(go)}</div>`:''}${arriveHTML6(s,false)}</div>`}
+function placeSwap6(k){const list=$('list');list.querySelectorAll('.swap6').forEach(x=>x.remove());if(cur<0)return;const b=list.querySelector(`.stop[data-s="${k}"]`);if(!b)return;b.insertAdjacentHTML('afterend',swapHTML6(cur,k))}
+$('list').addEventListener('change',e=>{const sel=e.target.closest('select[data-sw]');if(!sel||cur<0)return;const d=D.days[cur],k=+sel.closest('.swap6').dataset.k,s=d.stops[k];const keep=s.oi;
+ if(sel.dataset.sw==='meal'){const mi=+sel.dataset.mi,v=+sel.value;const key=cur+'-'+mi;if(v===0)delete FP[key];else FP[key]=v;LS.set('foodpick',FP)}
+ else{const key=sel.dataset.key,v=sel.value,ed=edDay(cur),j=ed.off.indexOf(keep);
+  if(v==='off'){if(j<0)ed.off.push(keep)}else{if(j>=0)ed.off.splice(j,1);if(+v)SP6[key]=+v;else delete SP6[key]}LS.set('placepick',SP6);saveED()}
+ applyAll();const nk=D.days[cur].stops.findIndex(x=>x.oi===keep&&!x.cid);if(nk>=0)pick(nk);flash('Stop changed — map, route and costs updated.')});
+$('list').addEventListener('click',e=>{if(e.target.closest('.swap6'))e.stopPropagation()},true);
+
+// ---------- move days (with undo / back to original) ----------
+const ORDHIST6=()=>LS.get('orderhist',[]);
+function setOrder6(newOrd,push){const old=ORD6.slice();if(old.join()===newOrd.join())return;
+ const mapPos=p=>newOrd.indexOf(old[p]);
+ const ed=JSON.parse(localStorage.getItem(TRIP.key+'edits')||'{}')||{},ned={};Object.keys(ed).forEach(p=>{const np=mapPos(+p);if(np>=0)ned[np]=ed[p]});
+ const fp=LS.get('foodpick',{}),nfp={};Object.keys(fp).forEach(k=>{const [p,m]=k.split('-');nfp[mapPos(+p)+'-'+m]=fp[k]});
+ const od=LS.get('orders',{}),nod={};Object.keys(od).forEach(k=>{const a=k.split('-');a[0]=mapPos(+a[0]);nod[a.join('-')]=od[k]});
+ try{localStorage.setItem(TRIP.key+'edits',JSON.stringify(ned))}catch(e){}LS.set('foodpick',nfp);LS.set('orders',nod);
+ if(push){const h=ORDHIST6();h.push(old);while(h.length>30)h.shift();LS.set('orderhist',h)}
+ LS.set('order',newOrd);return true}
+function moveDay6(from,to){if(from===to)return;const o=ORD6.slice();const [x]=o.splice(from,1);o.splice(to,0,x);if(setOrder6(o,true)){sessionStorage.setItem(TRIP.key+'flash6',`Moved: Day ${from+1} is now Day ${to+1}. Tap Undo to change it back.`);location.hash='day-'+(to+1);location.reload()}}
+function undo6(){const h=ORDHIST6();if(!h.length)return;const prev=h.pop();LS.set('orderhist',h);setOrder6(prev,false);sessionStorage.setItem(TRIP.key+'flash6','Undone — back to your previous day order.');location.reload()}
+function reset6(){const id=ORD6.map((_,i)=>i);if(setOrder6(id,true)){sessionStorage.setItem(TRIP.key+'flash6','Back to the original day order. Undo brings your changes back.');location.hash='route';location.reload()}}
+function warn6(){const w=[];D.days.forEach((d,p)=>{if(d.od===p)return;const o=DATES6[p];
+  if(D0.days[p].stops.some(s=>s.type==='Flight'))w.push(`Day ${p+1} (${fmtDate(o.date)}) has a flight that is booked for ${fmtDate(DATES6[d.od].date)} — change the ticket or move the day back.`);
+  if((o.city||'')!==(DATES6[d.od].city||'')&&o.city&&DATES6[d.od].city)w.push(`Day ${p+1} is now a ${DATES6[d.od].city} day, but on ${fmtDate(o.date)} your booked hotel is in ${o.city}.`);
+  D0.days[p].stops.forEach(s=>{const c=CLOSED6[s.place];if(c!=null&&new Date(o.date+'T12:00:00').getDay()===c)w.push(`${s.place.replace(/ (Seoul|Taipei)$/,'')} is closed on ${o.dow}s — Day ${p+1} lands on a ${o.dow}.`)})});return w}
+function ordUI6(){if(RO)return '';const moved=ORD6.some((o,i)=>o!==i),h=ORDHIST6().length,w=warn6();
+ const opts=sel=>D.days.map((x,j)=>`<option value="${j}"${j===sel?' selected':''}>Day ${j+1} · ${esc6(fmtDate(x.date))}</option>`).join('');
+ return `<details class="ord6 card"${moved?' open':''}><summary><b>Change the order of days</b>${moved?' <span class="pill">changed</span>':''}</summary>
+ <p class="sub" style="margin:6px 0">Move a whole day to another date — everything on it moves together and the dates stay in place. Your time changes, swaps and meal picks move with the day.</p>
+ <div class="ordbar">${h?'<button type="button" class="bt alt sm" data-o6="undo">↶ Undo last move</button>':''}${moved?'<button type="button" class="bt alt sm" data-o6="reset">Back to original order</button>':''}</div>
+ ${w.length?`<ul class="ordw">${w.map(x=>`<li>${esc6(x)}</li>`).join('')}</ul>`:''}
+ <ol class="ordl">${D.days.map((x,i)=>`<li><span class="dot" style="background:${(typeof CITY!=='undefined'&&CITY[dayCity(x)])||'#7b8aa3'}"></span><span class="ordt"><b>Day ${i+1}</b> ${esc6(x.dow)} ${esc6(fmtDate(x.date))} · ${esc6(dayCity(x))}${x.od!==i?` <span class="pill">was Day ${x.od+1}</span>`:''}<small>${esc6(x.plan)}</small></span>
+  <span class="ordc"><button type="button" class="bt alt sm" data-o6="up" data-i="${i}" ${i?'':'disabled'} aria-label="Move day ${i+1} earlier">▲</button><button type="button" class="bt alt sm" data-o6="dn" data-i="${i}" ${i<D.days.length-1?'':'disabled'} aria-label="Move day ${i+1} later">▼</button>
+  <label class="sub">Move to <select data-o6="to" data-i="${i}">${opts(i)}</select></label></span></li>`).join('')}</ol></details>`}
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-o6]');if(!b)return;const a=b.dataset.o6,i=+b.dataset.i;
+ if(a==='undo')undo6();if(a==='reset')reset6();if(a==='up')moveDay6(i,i-1);if(a==='dn')moveDay6(i,i+1)});
+document.addEventListener('change',e=>{const s=e.target.closest('select[data-o6="to"]');if(s)moveDay6(+s.dataset.i,+s.value)});
+$('days').insertAdjacentHTML('afterend','<div id="ord6"></div>');
+
+// ---------- day tools: quick move for the open day ----------
+const _dayTools6=dayTools;
+dayTools=function(i){const h=_dayTools6(i);if(RO||!h)return h;const opts=D.days.map((x,j)=>`<option value="${j}"${j===i?' selected':''}>Day ${j+1} · ${esc6(fmtDate(x.date))}</option>`).join('');
+ return h.replace('<div class="tools">',`<div class="tools"><div class="trow"><b>Move this whole day</b> to <select data-o6="to" data-i="${i}" style="min-height:36px">${opts}</select>${ORDHIST6().length?'<button type="button" class="bt alt sm" data-o6="undo">↶ Undo</button>':''}</div>`)};
+
+// ---------- show / pick / detail ----------
+const _show6=show;
+show=function(i,s){_show6(i,s);$('ord6').innerHTML=ordUI6();if(cur<0)return;const d=D.days[cur];
+ $('list').querySelectorAll('.stop[data-s]').forEach(b=>{const st=d.stops[+b.dataset.s];if(!st)return;const span=b.querySelector(':scope > div > span');
+  if(st.swap||st.pick&&!st.manual){const im=b.querySelector('img');if(im)im.replaceWith(document.createElement('i'))}
+  if(st.home){b.classList.add('home6');if(span)span.innerHTML=`Back to hotel · ${esc6(st.notes)}`}
+  const o=swapOpts6(cur,st);if(o&&span&&!RO)span.insertAdjacentHTML('beforeend',` · <em class="sw6">⇄ ${o.opts.length-2} other option${o.opts.length>3?'s':''}</em>`);
+  const c=CLOSED6[st.place];if(c!=null&&new Date(d.date+'T12:00:00').getDay()===c&&span)span.insertAdjacentHTML('beforeend',`<small class="hwarn">Closed on ${esc6(d.dow)}s — swap or move this day</small>`)});
+ placeSwap6(sel)};
+const _pick6=pick;
+pick=function(k){_pick6(k);placeSwap6(k)};
+const _rd6=renderDetail;
+renderDetail=function(){_rd6();if(cur<0)return;const el=$('detail'),d=D.days[cur],s=d.stops[sel];if(!s)return;
+ if(s.home){el.querySelector('.adj')?.remove();el.querySelector('.fixloc')?.remove()}
+ if((s.swap||s.pick&&!s.manual)&&el.querySelector('.photo img')){el.querySelector('.photo').innerHTML=scene(TYPE[s.type]||'Sight',(typeof CITY!=='undefined'&&CITY[dayCity(d)])||'#0a7ea8')+`<div>${esc6(s.place)}</div>`;el.querySelector('.credit')?.remove()}
+ const o=swapOpts6(cur,s),go=goFor6(d,s);const facts=el.querySelector('.facts');
+ if(facts){facts.insertAdjacentHTML('afterend',`${o&&!RO?`<div class="swap6 dsw"><label><span>Change this stop</span><select data-swd="${o.kind}" data-mi="${o.mi??''}" data-key="${esc6(o.key||'')}">${o.opts.map(([v,l])=>`<option value="${v}"${String(v)===String(o.sel)?' selected':''}>${esc6(l)}</option>`).join('')}</select></label></div>`:''}${go?`<div class="go6 sub"><b>${s.home?'Way back':'Getting here'}:</b> ${markX(go)}</div>`:''}${arriveHTML6(s,false)}`)}};
+$('detail').addEventListener('change',e=>{const se=e.target.closest('select[data-swd]');if(!se||cur<0)return;const d=D.days[cur],s=d.stops[sel],keep=s.oi;
+ if(se.dataset.swd==='meal'){const mi=+se.dataset.mi,v=+se.value,key=cur+'-'+mi;if(v===0)delete FP[key];else FP[key]=v;LS.set('foodpick',FP)}
+ else{const key=se.dataset.key,v=se.value,ed=edDay(cur),j=ed.off.indexOf(keep);if(v==='off'){if(j<0)ed.off.push(keep)}else{if(j>=0)ed.off.splice(j,1);if(+v)SP6[key]=+v;else delete SP6[key]}LS.set('placepick',SP6);saveED()}
+ applyAll();const nk=D.days[cur].stops.findIndex(x=>x.oi===keep&&!x.cid);if(nk>=0)pick(nk);flash('Stop changed — map, route and costs updated.')});
+
+// ---------- Book early tab ----------
+const TODAY6=(()=>{const t=new Date();t.setHours(0,0,0,0);return t})();
+const dOf6=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const fmtD6=dt=>dt.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+function renderBook6(){const el=$('bookWrap');if(!el)return;
+ const rows=BOOK6.map(b=>{let day=null,date=null,open=null;if(b.od>=0){day=POS(b.od);date=dOf6(D.days[day].date)}
+  let byD=null;if(b.by&&date){byD=new Date(date);byD.setDate(byD.getDate()-b.lead)}
+  if(b.abs)open=dOf6(b.abs);else if(date&&b.lead>0&&!b.by){open=new Date(date);open.setDate(open.getDate()-b.lead)}
+  const days=open?Math.round((open-TODAY6)/864e5):0;const past=date&&date<TODAY6;
+  let st,cls;if(b.pri==='info'){st='No booking needed';cls='ok'}else if(past){st='Done / past';cls='ok'}else if(!open||days<=0){st='Book now';cls='bad'}else if(days<=14){st=`Opens in ${days} day${days>1?'s':''}`;cls='warn'}else{st=b.pri==='later'?`Buy from ${fmtD6(open)}`:`Opens ${b.approx?'≈ ':''}${fmtD6(open)}`;cls='mid'}
+  if(byD&&cls==='bad')st='Book now · by '+byD.toLocaleDateString('en-GB',{day:'numeric',month:'short'});return {b,day,date,open,days,st,cls,sort:(cls==='bad'?0:cls==='warn'?1:cls==='mid'?2:3)*1e6+(open?open-TODAY6:0)/864e5}}).sort((x,y)=>x.sort-y.sort);
+ const now=rows.filter(r=>r.cls==='bad').length;
+ el.innerHTML=`<div class="tiles">${[['Book now',now,'tickets open today'],['Opening soon',rows.filter(r=>r.cls==='warn').length,'within 2 weeks'],['Later',rows.filter(r=>r.cls==='mid').length,'set a reminder'],['No booking',rows.filter(r=>r.cls==='ok').length,'buy on the day']].map(([a,b,c])=>`<div class="tile"><small>${a}</small><b>${b}</b><span>${c}</span></div>`).join('')}</div>
+ <div class="bk6">${rows.map(r=>`<div class="bkr ${r.cls}"><div class="bks"><span>${esc6(r.st)}</span>${r.open&&r.cls!=='ok'?`<small>${r.days>0?'sales open':'opened'} ${r.b.approx?'about ':''}${esc6(fmtD6(r.open))}${r.b.at?' · '+esc6(r.b.at):''}</small>`:''}</div>
+  <div class="bkm"><h4>${esc6(r.b.t)}</h4><p class="sub">${r.day!=null?`For <a href="#day-${r.day+1}">Day ${r.day+1} · ${esc6(fmtD6(r.date))}</a>${r.day!==r.b.od?' (moved)':''} · `:''}${esc6(r.b.why)}</p></div>
+  <a class="bt sm" href="${esc6(r.b.url)}" target="_blank" rel="noopener">Book / check</a></div>`).join('')}</div>
+ <p class="sub">Dates follow your day order — if you move a day, its ticket dates move too. Booking windows checked 5 Dec 2026; sites can change them.</p>`}
+
+// ---------- Announcements tab ----------
+let MYANN6=LS.get('ann',[]);
+function renderAnn6(){const el=$('annWrap');if(!el)return;
+ const lv={warn:['Heads-up','bad'],info:['Info','mid'],ok:['Good news','ok']};
+ const items=ANN6.map(a=>({...a,day:a.od>=0?POS(a.od):-1})).sort((a,b)=>(a.lv==='warn'?0:1)-(b.lv==='warn'?0:1)||b.d.localeCompare(a.d));
+ const places=[...new Set(D0.days.flatMap(d=>d.stops.filter(s=>['Sight','Night','Cafe'].includes(s.type)).map(s=>s.place)))];
+ el.innerHTML=`<div class="ann6">${items.map(a=>`<div class="annr ${lv[a.lv][1]}"><span class="tag">${lv[a.lv][0]}</span><div><h4>${esc6(a.t)}</h4><p>${esc6(a.b)}</p><p class="sub">${a.day>=0?`Affects <a href="#day-${a.day+1}">Day ${a.day+1} · ${esc6(fmtDate(D.days[a.day].date))}</a> · `:'Whole trip · '}Source: <a href="${esc6(a.src)}" target="_blank" rel="noopener">${esc6(a.src.replace(/^https?:\/\/(www\.)?/,'').split('/')[0])}</a> · ${esc6(dOf6(a.d).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}))}</p></div></div>`).join('')}
+ ${MYANN6.map((a,i)=>`<div class="annr mine"><span class="tag">Your note</span><div><h4>${esc6(a.t)}</h4><p class="sub">Added ${esc6(fmtDate(a.d))}${a.day>=0?` · Day ${a.day+1}`:''}</p></div>${RO?'':`<button type="button" class="bt alt sm" data-annx="${i}">Remove</button>`}</div>`).join('')}</div>
+ ${RO?'':`<form class="ctl card" id="annF" style="margin-top:14px"><label style="flex:1 1 18em">Add your own note (e.g. a closure you heard about)<input type="text" id="annT" required></label><label>Day<select id="annD"><option value="-1">Whole trip</option>${D.days.map((d,i)=>`<option value="${i}">Day ${i+1} · ${esc6(fmtDate(d.date))}</option>`).join('')}</select></label><button class="bt sm" type="submit">Add</button></form>`}
+ <div class="card" style="margin-top:14px"><h3 style="margin-top:0">Check the latest news</h3><p class="sub">This page can't fetch news by itself. Last checked: 5 Dec 2026. Tap a place to search the news for closures or maintenance, or open the official notice pages.</p>
+ <div class="btns">${NEWS6.map(([l,u])=>`<a class="alt" href="${esc6(u)}" target="_blank" rel="noopener">${esc6(l)}</a>`).join('')}</div>
+ <details style="margin-top:10px"><summary>＋ News search for every place on your route (${places.length})</summary><div class="newsl">${places.map(p=>`<a href="https://news.google.com/search?q=${enc('"'+p.replace(/ (Jeju|Busan|Seoul|Taipei|Chiayi)$/,'')+'" closed OR maintenance OR suspended')}" target="_blank" rel="noopener">${esc6(p)}</a>`).join('')}</div></details></div>`}
+document.addEventListener('submit',e=>{if(e.target.id!=='annF')return;e.preventDefault();const t=$('annT').value.trim();if(!t)return;MYANN6.unshift({t,day:+$('annD').value,d:new Date().toISOString().slice(0,10)});LS.set('ann',MYANN6);renderAnn6()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-annx]');if(!b)return;MYANN6.splice(+b.dataset.annx,1);LS.set('ann',MYANN6);renderAnn6()});
+
+// ---------- Airbnb options on the Hotels tab ----------
+const _renderHotels6=renderHotels;
+renderHotels=function(){_renderHotels6();$('htWrap').querySelectorAll('.hcity').forEach((el,ci)=>{const a=AIR6[ci];if(!a)return;
+ const u=(rt,area)=>`https://www.airbnb.com/s/${enc(area?area+', '+a.q:a.q)}/homes?checkin=${a.in}&checkout=${a.out}&adults=${N}${rt?'&room_types%5B%5D='+enc(rt):''}`;
+ el.insertAdjacentHTML('beforeend',`<details class="air6 card"><summary><b>Airbnb options</b> <span class="sub">· ${esc6(fmtDate(a.in))} – ${esc6(fmtDate(a.out))} · ${N} guest${N>1?'s':''}</span></summary>
+ <div class="btns" style="margin:8px 0"><a href="${esc6(u('Entire home/apt'))}" target="_blank" rel="noopener">Whole apartments</a><a class="alt" href="${esc6(u('Private room'))}" target="_blank" rel="noopener">Private rooms (cheaper)</a></div>
+ <ul class="airl">${a.areas.map(([n,w])=>`<li><a href="${esc6(u('',n.split(' / ')[0]))}" target="_blank" rel="noopener"><b>${esc6(n)}</b></a> — ${esc6(w)}</li>`).join('')}</ul>
+ <p class="sub" style="margin:4px 0 0">Prices change daily — the links open live prices for your dates and group. ${esc6(AIRNOTE6)} Booked one? Enter it under “Staying somewhere else?” below and the route, maps and way back each night use it.</p></details>`)})};
+renderHotels();
+const _openTab6=openTab;openTab=function(t){_openTab6(t);if(t==='book')renderBook6();if(t==='news')renderAnn6()};
+renderBook6();renderAnn6();
+try{const f=sessionStorage.getItem(TRIP.key+'flash6');if(f){sessionStorage.removeItem(TRIP.key+'flash6');setTimeout(()=>flash(f),400)}}catch(e){}
+
+// ---------- stickers / icons on every stop ----------
+const ICK6=[[/night market|야시장|夜市/i,'🏮'],[/fish market|jagalchi|noryangjin|seafood|hoe\b|clam|eel|galchi|oyster/i,'🦀'],[/bbq|black pork|samgyeop|galbi|beef|bulgogi|grill|boar|pork belly|chicken wing/i,'🍖'],[/fried chicken|chimaek|hot-star|chicken/i,'🍗'],[/noodle|guksu|kalguksu|milmyeon|naengmyeon|ramen|beef noodle|dakhanmari/i,'🍜'],[/soup|haejang|gukbap|samgyetang|bokguk|jjigae|stew/i,'🥣'],[/dumpling|xiao long bao|din tai fung|kyoja/i,'🥟'],[/toast|bakery|bread|bun|hotteok|danbing|pineapple cake/i,'🥐'],[/taro|tea set|teahouse|green tea|soy milk/i,'🍵'],[/cafe|coffee/i,'☕'],[/market|shopping|olive young|daiso|dept|department|mall|souvenir|pop-up/i,'🛍️'],[/temple|grotto|shrine|bongeunsa|yonggungsa|bulguksa/i,'⛩️'],[/palace|hanok|wolji|tomb|memorial hall|museum|folk/i,'🏯'],[/waterfall/i,'💦'],[/beach|coast|sea|cliff|rock|skywalk|lighthouse|pier|lake|island|river|cruise|stream/i,'🌊'],[/hallasan|mountain|peak|ilchulbong|oreum|trail|hike|forest|tree|alishan/i,'⛰️'],[/garden|park|camellia|flower|grassland|farm|sheep/i,'🌸'],[/lantern/i,'🏮'],[/cat village/i,'🐱'],[/tower|observatory|seoul sky|101|n seoul/i,'🗼'],[/hot spring/i,'♨️'],[/cable car|capsule|log cart|gondola/i,'🚡'],[/busking|walking street|night view|lights|ddp/i,'✨'],[/library|book/i,'📚'],[/street|village|alley|old street|-gil|dong\b/i,'🏘️']];
+const TYK6={Hotel:'🏨',Flight:'✈️',Breakfast:'🍳',Lunch:'🍱',Dinner:'🍽️',Cafe:'☕',Night:'🌙',Sight:'📍'};
+function icon6(s){if(!s)return '📍';if(s.home)return '🛏️';if(s.type==='Flight')return '✈️';if(s.type==='Hotel')return '🏨';
+ if(s.type==='Transport'){const w=s.what||'';return /KTX|HSR|ITX|train|AREX|TRA|Pingxi|MRT/i.test(w)?'🚄':/bus|shuttle|7329|7322|849|1062/i.test(w)?'🚌':/car|drive|tour/i.test(w)?'🚐':/ferry|boat/i.test(w)?'⛴️':'🧳'}
+ const txt=(s.what||'')+' '+(s.place||'');for(const [re,ic] of ICK6)if(re.test(txt))return ic;return TYK6[s.type]||'📍'}
+const _show6i=show;
+show=function(i,s){_show6i(i,s);
+ if(cur<0){$('list').querySelectorAll('.stop[data-d] b').forEach(b=>{if(!b.querySelector('.stk6'))b.insertAdjacentHTML('afterbegin','<span class="stk6" aria-hidden="true">📅</span>')});return}
+ const d=D.days[cur];$('list').querySelectorAll('.stop[data-s]').forEach(b=>{const st=d.stops[+b.dataset.s];const t=b.querySelector(':scope > div > b');if(t&&st&&!t.querySelector('.stk6'))t.insertAdjacentHTML('afterbegin',`<span class="stk6 t-${esc6((st.type||'').toLowerCase())}${st.home?' t-home':''}" aria-hidden="true">${icon6(st)}</span>`)});
+ $('list').querySelectorAll('.hopt').forEach(o=>{const b=o.querySelector('b');if(!b||b.dataset.ic)return;b.dataset.ic=1;const t=b.textContent;b.insertAdjacentText('afterbegin',/^taxi/i.test(t)?'🚕 ':/^walk/i.test(t)?'🚶 ':/KTX|HSR|ITX|train|AREX|TRA|MRT/i.test(t)?'🚄 ':'🚌 ')})};
+const _rd6i=renderDetail;
+renderDetail=function(){_rd6i();if(cur<0)return;const s=D.days[cur].stops[sel],h=$('detail').querySelector('h3');if(h&&s&&!h.querySelector('.stk6'))h.insertAdjacentHTML('afterbegin',`<span class="stk6" aria-hidden="true">${icon6(s)}</span>`)};
+const _tmIconHtml6=tmIconHtml;
+tmIconHtml=function(o){return _tmIconHtml6(o)+`<span class="stk6 sm" aria-hidden="true">${o.kind==='hotel'?'🏨':icon6(o.s||{type:o.type,what:o.what,place:o.place})}</span>`};
+window.V6={D:()=>D,ord:()=>ORD6.join(','),warn:()=>warn6(),hist:()=>ORDHIST6().length,opts:(i,k)=>!!swapOpts6(i,D.days[i].stops[k]),cur:()=>cur,sel:()=>sel,tab:()=>curTab};
 
 applyAll();
 const h=location.hash.match(/^#day-(\d+)$/);
