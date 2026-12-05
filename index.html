@@ -40,6 +40,66 @@ body{background:light-dark(linear-gradient(180deg,#f0fbf7 0%,#eef7ff 55%,#fff8f2
 .shmap iframe{width:100%;height:380px;border:0;border-radius:12px;display:block;background:var(--panel)}
 .xl td a{font-size:13px}.xl td button[data-mp]{color:var(--blue)}
 </style>
+<style>
+/* v4 add-ons */
+.mapbox.real svg,.mapw.real>svg,.mapw.real .mz{visibility:hidden}
+.lmapw{position:absolute;inset:0;z-index:2}.lmap{position:absolute;inset:0;background:var(--panel)}
+.mapbox.real .maplab{z-index:500}
+.lsw{position:absolute;top:10px;right:10px;z-index:600;display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+.lsw button{border:0;background:var(--bg);color:var(--ink);min-height:36px;padding:0 12px;font:600 13px "Noto Sans",sans-serif;cursor:pointer}
+.lsw button[aria-pressed=true]{background:var(--blue);color:#fff}
+.lpinw{background:none;border:0}.lpin{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;color:#fff;font:700 12px "Gothic A1",sans-serif;border:2px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.45)}
+.lpin.big{width:34px;height:34px;font-size:14px}
+.leaflet-container{font:13px "Noto Sans",sans-serif}
+.hwarn{display:block;color:var(--red);font-weight:600;font-size:12px;margin-top:2px}
+.stop.nextup{border-color:#c79a1e;box-shadow:0 0 0 2px #c79a1e inset}.nx{display:block;font-size:11px;color:#c79a1e;font-weight:700}
+.hs{display:block;font:600 12px "Noto Sans",sans-serif;margin-top:3px}.hs.ok{color:#2e8b57}.hs.warn{color:#c79a1e}.hs.bad{color:var(--red)}
+.home{border:2px dashed #c79a1e;border-radius:12px;padding:12px 14px;margin-top:4px;background:var(--bg)}
+.home h4{margin:0 0 4px;font:700 16px "Gothic A1",sans-serif}.home p{margin:0;font-size:14px}
+.lvl{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.lvl a,.lvbar a,td.lv a{display:inline-flex;align-items:center;min-height:34px;padding:0 10px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--blue);font:600 13px "Noto Sans",sans-serif;text-decoration:none}
+td.lv a{margin:0 4px 4px 0;min-height:30px;font-size:12px}
+.lvbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:12px}.lvbar b{margin-right:6px;font-size:14px}
+.fixloc{margin-top:10px;font-size:14px}.fixloc summary{cursor:pointer;color:var(--blue);font-weight:600}
+.hloc{margin-top:12px}.hloc summary{cursor:pointer;color:var(--blue);font-weight:600}
+#v4flash{position:fixed;left:50%;bottom:20px;transform:translate(-50%,20px);opacity:0;z-index:120;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;max-width:min(92vw,520px);text-align:center;pointer-events:none;transition:opacity .2s,transform .2s}
+#v4flash.on{opacity:1;transform:translate(-50%,0)}
+body.ro #dayTools,body.ro .adj,body.ro .fixloc,body.ro .hloc,body.ro #bForm,body.ro #shForm,body.ro .yn,body.ro #ckWrap form,body.ro #fdBudget,body.ro #fdReset,body.ro #bPasteBtn,body.ro #bCopy,body.ro #bTable button,body.ro #shTable button[data-d]{display:none!important}
+.au-sh{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}.au-sh summary{cursor:pointer;color:var(--blue);font-weight:600;font-size:14px}
+.vst{font-weight:700;margin:0 0 6px;padding:8px 12px;border-radius:10px;background:var(--panel)}.vst.now{background:#2e8b57;color:#fff}.vst.wait{border-left:4px solid #c79a1e}
+.vsteps{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:10px;font-size:15px}.vsteps span{color:var(--mute);font-size:14px}
+.locbar{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);font-size:14px}
+.locbar a{display:inline-flex;align-items:center;min-height:34px;padding:0 10px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--blue);font:600 13px "Noto Sans",sans-serif;text-decoration:none}
+.medot{display:block;width:18px;height:18px;border-radius:50%;background:#1a73e8;border:3px solid #fff;box-shadow:0 0 0 2px rgba(26,115,232,.35),0 1px 4px rgba(0,0,0,.4);animation:mepulse 2s infinite}
+@keyframes mepulse{0%{box-shadow:0 0 0 0 rgba(26,115,232,.5)}70%{box-shadow:0 0 0 12px rgba(26,115,232,0)}100%{box-shadow:0 0 0 0 rgba(26,115,232,0)}}
+.stop .pp{display:block;font-weight:600;color:var(--blue)}
+.locask{flex-basis:100%;background:#1a73e8;color:#fff;border-radius:10px;padding:8px 12px;font-size:14px}
+.lochelp{flex-basis:100%;font-size:14px}.lochelp summary{cursor:pointer;color:var(--blue);font-weight:600;min-height:32px;display:flex;align-items:center}
+.lochelp ul{margin:6px 0;padding-left:18px;display:flex;flex-direction:column;gap:6px}.lochelp li.me{background:var(--panel);border-radius:8px;padding:6px 8px;list-style:none;margin-left:-18px}
+.lsteps{margin-top:6px;font-size:14px}.lsteps summary{cursor:pointer;color:var(--blue);font-weight:600;min-height:32px;display:flex;align-items:center}
+.lstep{margin:6px 0 4px;padding-left:20px;display:flex;flex-direction:column;gap:6px;line-height:1.45}
+mark.exit{background:#ffd54a;color:#1b1b1b;border-radius:5px;padding:0 5px;font-weight:700;white-space:nowrap}
+.lnb{background:var(--blue);color:#fff;border-radius:5px;padding:0 5px;font-weight:700;white-space:nowrap}
+.stop .num{color:#fff!important}
+.hop{margin:-2px 0 -2px 40px;padding:6px 10px 8px;border-left:3px dotted var(--line);font-size:13px;color:var(--mute)}
+.hopl{font-size:12px;margin-bottom:4px}.hopo{display:flex;flex-wrap:wrap;gap:6px}
+.hopt{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--ink);white-space:nowrap}.hopt i{color:var(--mute);font-style:normal}
+.hopt.best{border-color:#2e8b57;box-shadow:inset 0 0 0 1px #2e8b57}.hopt.best b::after{content:' · fastest';color:#2e8b57;font-weight:600}
+.hopk{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:5px}.hopk a{font-weight:600;font-size:12px}
+.hopd{margin:0 0 12px}.hopd .hop{margin:6px 0 0;border-left:0;padding:8px 0 0}
+.apps{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.app{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--bg);display:flex;flex-direction:column;gap:6px}.app.got{border-color:#2e8b57}
+.app p{margin:0;font-size:14px}.app .btns{margin-top:auto}.app .btns a{min-height:40px;font-size:13px;padding:0 12px}
+.apph{display:flex;gap:10px;align-items:center}.appi{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:#fff;font:800 16px "Gothic A1",sans-serif}
+.menu{margin-top:4px;font-size:14px;grid-column:1/-1}.menu summary{cursor:pointer;color:var(--blue);font-weight:600;min-height:34px;display:flex;align-items:center}
+.mrows{display:flex;flex-direction:column;gap:4px;margin-top:4px}.mrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:6px 8px;border-radius:10px;background:var(--panel)}
+.mrow.on{box-shadow:inset 3px 0 0 var(--blue)}.mko{color:var(--mute);font-size:13px}
+.qty{display:flex;align-items:center;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg)}.qty button{border:0;background:none;color:var(--ink);width:38px;height:38px;font:700 18px sans-serif;cursor:pointer}.qty span{min-width:24px;text-align:center;font-weight:700}
+.mtot{margin-top:8px;padding:8px 10px;border-radius:10px;background:light-dark(#eef4ff,#13264a)}
+.mchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.mchips .hopt{white-space:normal}
+.bigord{font-size:clamp(30px,7vw,60px);line-height:1.35}
+body.ro .qty,body.ro [data-muse],body.ro [data-mclr]{pointer-events:none;opacity:.6}
+</style>
 </head><body>
 
 <style>
@@ -148,7 +208,7 @@ td.n{text-align:right;white-space:nowrap}
 <section><h3>Getting around by public transport</h3><div id="legs"></div></section>
 <section><h3>Klook & Trip.com for this day</h3><div id="pks"></div></section>
 </div>
-<p class="note">Prices and fares are estimates gathered in Dec 2026 and change often — confirm at checkout. Costs follow the number of travellers set on the Budget tab (fares per person, shared costs scaled from the 2-person plan), so treat them as guides. Map positions are approximate. Photos from Wikimedia Commons, credited under each photo with its licence; stops without one show a drawing.</p>
+<p class="note"><b>v4:</b> photo maps, live transit links, opening hours, read-only sharing. Prices and fares are estimates gathered in Dec 2026 and change often — confirm at checkout. Costs follow the number of travellers set on the Budget tab (fares per person, shared costs scaled from the 2-person plan), so treat them as guides. Map positions are approximate. Photos from Wikimedia Commons, credited under each photo with its licence; stops without one show a drawing.</p>
 </div></main>
 </div>
 <style>
@@ -290,6 +350,18 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,.bt:focus-visibl
 </div></section>
 <div class="big" id="bigPh" hidden role="dialog" aria-modal="true" aria-label="Phrase"><div class="k" id="bigK"></div><div class="e" id="bigE"></div><button class="bt" type="button" id="bigX">Close</button></div>
 
+<!-- VISA -->
+<section class="tabp band" id="tab-visa" hidden><div class="wrap">
+<div class="ph"><h2>Visa &amp; entry: what you need before you fly</h2><p>For Singapore passport holders on this trip — what's needed, when to submit the arrival card, and a tick box for each traveller.</p></div>
+<div id="visaWrap"></div>
+</div></section>
+
+<!-- APPS -->
+<section class="tabp band" id="tab-apps" hidden><div class="wrap">
+<div class="ph"><h2>Apps to download before you fly</h2><p>The apps that make this trip easier, with download links for iPhone and Android. Must-haves first in each group; tick each one once it's installed.</p></div>
+<div id="appsWrap"></div>
+</div></section>
+
 <!-- BUDGET -->
 <section class="tabp band" id="tab-budget" hidden><div class="wrap">
 <div class="ph"><h2 id="bTitle">Budget for 3</h2><p>Plan figures come from your day-by-day plan, scaled to the number of travellers you pick (1–10). Set your hotel and flight totals, then log every expense in NT$ or S$ as you go — the charts update straight away and the settle-up splits everything between everyone. Everything is saved in this browser only; use “Copy backup” to keep a copy.</p></div>
@@ -312,7 +384,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,.bt:focus-visibl
 <form id="bForm" class="ctl" style="margin-top:0">
 <label>Day<select id="fDay"></select></label>
 <label>Category<select id="fCat"></select></label>
-<label style="flex:1 1 14em">What<input id="fWhat" type="text" placeholder="e.g. Din Tai Fung dinner" required></label>
+<label style="flex:1 1 14em">What (optional)<input id="fWhat" type="text" placeholder="e.g. Din Tai Fung dinner"></label>
 <label>Amount<input id="fAmt" type="number" min="0" step="any" style="width:8em" required></label>
 <label>Currency<select id="fCur"><option value="TWD">NT$</option><option value="SGD">S$</option></select></label>
 <label>Paid by<select id="fWho"></select></label>
@@ -386,6 +458,27 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,.bt:focus-visibl
 
 <script>const TRIP={base:'ttrip-',defN:3,rnd:10,cur:'NT$',step:100,rateMin:10,roomCap:3,country:'Taiwan'};</script>
 <script>
+// v4: read-only shared plans — opens #share-… links, and the "Open a shared plan" box on the sign-in screen
+(function(){const B=TRIP.base,F=B+'ro';
+const ub=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u};
+async function decode(code){code=String(code||'').trim();const m=code.match(/#share-([A-Za-z0-9_-]+)/);if(m)code=m[1];
+ const t=code[0],u=ub(code.slice(1));let json;
+ if(t==='z'){const s=new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'));json=await new Response(s).text()}else if(t==='j')json=new TextDecoder().decode(u);else throw 0;
+ const o=JSON.parse(json);if(!o||!o.d)throw 0;return o}
+window.tripOpenShare=async function(code){const o=await decode(code);const P=B+'__shared:';const rm=[];
+ for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith(P))rm.push(k)}rm.forEach(k=>localStorage.removeItem(k));
+ Object.entries(o.d).forEach(([k,v])=>{if(k==='__geo'){try{const g=JSON.parse(localStorage.getItem(B+'geo')||'{}');Object.assign(g,JSON.parse(v));localStorage.setItem(B+'geo',JSON.stringify(g))}catch(e){}}else localStorage.setItem(P+k,v)});
+ localStorage.setItem(B+'__sharedmeta',JSON.stringify({by:o.by,at:o.at}));sessionStorage.setItem(F,'1');
+ try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}location.reload()};
+try{if(location.hash.startsWith('#share-')){window.TRIP_RO=true;window.tripOpenShare(location.hash).catch(()=>{try{sessionStorage.removeItem(F)}catch(e){}document.addEventListener('DOMContentLoaded',()=>{document.body.insertAdjacentHTML('afterbegin','<p style="background:#f2545b;color:#fff;margin:0;padding:10px 16px">That share link is incomplete or broken — ask for a new one.</p>')})})}
+ else if(sessionStorage.getItem(F)==='1')window.TRIP_RO=true}catch(e){}
+document.addEventListener('DOMContentLoaded',()=>setTimeout(()=>{const f=document.getElementById('auF');if(!f)return;
+ f.insertAdjacentHTML('beforeend',`<details class="au-sh"><summary>Open a shared plan (read-only)</summary><p style="margin:8px 0">Paste the link or code you were sent.</p><textarea id="auSC" rows="3" style="width:100%"></textarea><div class="au-err" id="auSE"></div><button class="bt alt" type="button" id="auSG" style="width:100%">Open read-only</button></details>`);
+ document.getElementById('auSG').onclick=()=>window.tripOpenShare(document.getElementById('auSC').value).catch(()=>{document.getElementById('auSE').textContent='That code doesn’t look complete — copy it again.'})},0));
+})();
+</script>
+
+<script>
 // ===== Accounts: login / register, data kept separate per user (stored in this browser only) =====
 (function(){
 const AK='tripAccounts',SK='tripSession',VK='tripActAs';
@@ -395,6 +488,9 @@ async function hash(pw,salt){const t=salt+'|'+pw;try{const b=await crypto.subtle
 const salt=()=>Math.random().toString(36).slice(2,10);
 const acc=()=>ls.get(AK,{users:{}});
 async function seed(){const A=acc();if(!A.users.superadmin){const s=salt();A.users.superadmin={h:await hash('123456',s),s,role:'admin',created:Date.now(),last:0};ls.set(AK,A)}}
+if(window.TRIP_RO){let meta={};try{meta=JSON.parse(localStorage.getItem(TRIP.base+'__sharedmeta')||'{}')}catch(e){}window.TRIP_USER='__shared';window.TRIP_ME=meta.by||'shared';window.TRIP_ADMIN=false;TRIP.key=TRIP.base+'__shared:';
+ const st0=document.createElement('style');st0.textContent='.au-view{background:#c79a1e;color:#fff;text-align:center;padding:8px 16px;font-size:14px}.au-view button{margin-left:10px;min-height:30px;border-radius:999px;border:0;padding:0 12px;cursor:pointer;font-weight:600}';document.head.appendChild(st0);
+ document.addEventListener('DOMContentLoaded',()=>{document.body.classList.add('ro');const v=document.createElement('div');v.className='au-view';v.innerHTML=`Read-only copy of <b>${esc(meta.by||'superadmin')}</b>'s plan${meta.at?' · shared '+new Date(meta.at).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):''} — you can look but not change anything.<button type="button" id="roX">Leave read-only view</button>`;document.querySelector('.top').before(v);document.getElementById('roX').onclick=()=>{try{sessionStorage.removeItem(TRIP.base+'ro')}catch(e){}location.reload()}});return}
 const me=ls.get(SK,null),A0=acc();
 const valid=me&&A0.users[me];
 let view=null;try{view=sessionStorage.getItem(VK)}catch(e){}
@@ -420,13 +516,12 @@ function gate(){
  <div class="au-tabs"><button type="button" data-m="in" aria-pressed="true">Log in</button><button type="button" data-m="up" aria-pressed="false">Register</button></div>
  <label>Username<input id="auU" type="text" required autocomplete="username" pattern="[A-Za-z0-9_.\\-]{3,30}" title="3-30 letters, numbers, _ . -"></label>
  <label>Password<input id="auP" type="password" required autocomplete="current-password" minlength="4"></label>
- <label id="auP2w" hidden>Confirm password<input id="auP2" type="password" autocomplete="new-password"></label>
  <div class="au-err" id="auE" role="alert"></div><button class="bt" type="submit" id="auGo" style="width:100%">Log in</button>
  <p style="margin:12px 0 0;font-size:12px">Accounts and plans are stored in this browser on this device only.</p></form>`;
  document.body.appendChild(ov);let mode='in';const $=id=>document.getElementById(id);
- ov.querySelector('.au-tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;ov.querySelectorAll('.au-tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('auP2w').hidden=mode!=='up';$('auGo').textContent=mode==='up'?'Create account':'Log in';$('auP').autocomplete=mode==='up'?'new-password':'current-password';$('auE').textContent=''});
+ ov.querySelector('.au-tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;ov.querySelectorAll('.au-tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('auGo').textContent=mode==='up'?'Create account':'Log in';$('auP').autocomplete=mode==='up'?'new-password':'current-password';$('auE').textContent=''});
  $('auF').addEventListener('submit',async e=>{e.preventDefault();await seed();const u=$('auU').value.trim(),p=$('auP').value,A=acc(),key=Object.keys(A.users).find(k=>k.toLowerCase()===u.toLowerCase());
-  if(mode==='up'){if(key){$('auE').textContent='That username is taken.';return}if(p!==$('auP2').value){$('auE').textContent='Passwords don\'t match.';return}
+  if(mode==='up'){if(key){$('auE').textContent='That username is taken.';return}
    const s=salt();A.users[u]={h:await hash(p,s),s,role:'user',created:Date.now(),last:Date.now()};ls.set(AK,A);ls.set(SK,u);location.reload();return}
   if(!key||A.users[key].h!==await hash(p,A.users[key].s)){$('auE').textContent='Wrong username or password.';return}
   A.users[key].last=Date.now();ls.set(AK,A);ls.set(SK,key);try{sessionStorage.removeItem(VK)}catch(e){}location.reload()});
@@ -522,7 +617,7 @@ const ND=D.days.length;
 let cur=-1,sel=0;
 let tripCost=0;
 function renderKPIs(){const pt=D.days.reduce((a,d)=>a+d.legs.reduce((b,l)=>b+l.fare*N,0),0),sn=D.days.reduce((a,d)=>a+d.stops.filter(s=>s.ll&&!s.off).length,0);tripCost=D.days.reduce((a,d)=>a+d.cost,0);
- document.getElementById('kpis').innerHTML=[[ND,'days incl. night flight'],[N,N>1?'travellers':'traveller'],[1,'base: Taipei Main Station, 5 nights'],[sn,'mapped stops'],[sgd(pt),`public transport for ${N} (est.)`],[sgd(tripCost),`plan total for ${N} (est.)`]].map(([b,s])=>`<div class="kpi"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('')}
+ document.getElementById('kpis').innerHTML=[[ND,'days incl. night flight'],[N,N>1?'travellers':'traveller'],[1,'base: Taipei Main Station, 5 nights'],[sn,'mapped stops'],[sgd(pt),`public transport for ${N} (est.)${N>1?' · '+sgd(pt/N)+' per person':''}`],[sgd(tripCost),`plan total for ${N} (est.)${N>1?' · '+sgd(tripCost/N)+' per person':''}`]].map(([b,s])=>`<div class="kpi"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('')}
 renderKPIs();
 const dayCity=d=>d.area;
 const dayBtns=[{label:'Whole trip',sub:'Route overview',c:'#0a7ea8'}].concat(D.days.map((d,i)=>({label:`Day ${i+1} · ${fmtDate(d.date)}`,sub:`${d.dow} · ${dayCity(d)}`,c:CITY[dayCity(d)]})));
@@ -574,8 +669,8 @@ function show(i,s){cur=i;sel=s;
   list.innerHTML=D.days.map((d,k)=>`<button class="stop" type="button" data-d="${k}"><span class="num" style="background:${CITY[dayCity(d)]}">${k+1}</span><time>${esc(fmtDate(d.date))}</time><div><b>${esc(d.plan)}</b><span>${esc(d.dow)} · sleep in ${esc(d.city)} · ${esc(d.hotel)}</span></div></button>`).join('');
  }else{
   const d=D.days[i],c=CITY[dayCity(d)];
-  h.innerHTML=`<h2>Day ${i+1} · ${esc(d.dow)} ${esc(fmtDate(d.date))} · ${esc(dayCity(d))}</h2><p>${esc(d.plan)}</p><div class="chips"><span class="chip">Sleep: ${esc(d.hotel)}</span><span class="chip">Weather: ${esc(d.weather||'–')}</span><span class="chip">Wear: ${esc(d.wear||'–')}</span>${d.planB?`<span class="chip">Rain plan: ${esc(d.planB)}</span>`:''}<span class="chip">Day cost for ${N}: ${MON(d.cost)} (${sgd(d.cost)})</span></div>`;
-  list.innerHTML=d.stops.map((s,k)=>`<button class="stop${s.off?' off':''}" type="button" data-s="${k}" aria-current="${k===sel}"><span class="num" style="background:${s.off?'#9aa5b1':s.ll?c:'#7b8aa3'}">${k+1}</span><time>${esc(s.t)}${s.sh?`<small class="shf">${s.sh>0?'+':''}${s.sh} min</small>`:''}</time><div><b>${esc(s.what)}</b><span>${s.off?(s.skipMeal?'Skipped meal':'Taken out')+' · tap to put back':esc(TYPE[s.type]||s.type)+(s.krw?` · ${MON(s.krw)} for ${N}`:'')}${s.pick?' · <em class="pk2">your pick</em>':''}${s.cid?' · <em class="pk2">added by you</em>':''}</span></div>${s.oi!=null&&PH[pcode(i,s.oi)]?`<img src="photos/${pcode(i,s.oi)}.jpg" alt="" loading="lazy">`:'<i></i>'}</button>`).join('');
+  h.innerHTML=`<h2>Day ${i+1} · ${esc(d.dow)} ${esc(fmtDate(d.date))} · ${esc(dayCity(d))}</h2><p>${esc(d.plan)}</p><div class="chips"><span class="chip">Sleep: ${esc(d.hotel)}</span><span class="chip">Weather: ${esc(d.weather||'–')}</span><span class="chip">Wear: ${esc(d.wear||'–')}</span>${d.planB?`<span class="chip">Rain plan: ${esc(d.planB)}</span>`:''}<span class="chip">Day cost for ${N}: ${MON(d.cost)} (${sgd(d.cost)})${N>1?` · <b>per person ${MON(d.cost/N)} (${sgd(d.cost/N)})</b>`:''}</span></div>`;
+  list.innerHTML=d.stops.map((s,k)=>`<button class="stop${s.off?' off':''}" type="button" data-s="${k}" aria-current="${k===sel}"><span class="num" style="background:${s.off?'#9aa5b1':s.ll?c:'#7b8aa3'}">${k+1}</span><time>${esc(s.t)}${s.sh?`<small class="shf">${s.sh>0?'+':''}${s.sh} min</small>`:''}</time><div><b>${esc(s.what)}</b><span>${s.off?(s.skipMeal?'Skipped meal':'Taken out')+' · tap to put back':esc(TYPE[s.type]||s.type)+(s.krw?` · ${MON(s.krw)} · ${sgd(s.krw)} for ${N}${N>1?` <b class="pp">${MON(s.krw/N)} · ${sgd(s.krw/N)} per person</b>`:''}`:'')}${s.pick?' · <em class="pk2">your pick</em>':''}${s.cid?' · <em class="pk2">added by you</em>':''}</span></div>${s.oi!=null&&PH[pcode(i,s.oi)]?`<img src="photos/${pcode(i,s.oi)}.jpg" alt="" loading="lazy">`:'<i></i>'}</button>`).join('');
  }
  drawMap();renderDetail();renderLegs();renderPk();
 }
@@ -602,9 +697,9 @@ function renderDetail(){
  const pc=pcode(cur,s.oi??-1),ph=s.oi!=null&&PH[pc];
  el.innerHTML=`<div><div class="photo">${ph?`<img src="photos/${pc}.jpg" alt="${esc(s.place)}">`:scene(TYPE[s.type]||'Sight',c)}<div>${esc(s.place)}</div></div>${ph?`<div class="credit">Photo: ${esc(ph.a)} · <a href="${esc(ph.u)}" target="_blank" rel="noopener">${esc(ph.l)}</a> · Wikimedia Commons</div>`:''}</div>
  <div><h3>${sel+1}. ${esc(s.what)}</h3>
- <div class="facts"><div class="fact"><small>Time</small><b>${esc(s.t)}</b></div><div class="fact"><small>Type</small><b>${esc(s.type)}</b></div><div class="fact"><small>Cost for ${N}</small><b>${s.krw?MON(s.krw)+' · '+sgd(s.krw):'Free / included'}</b></div><div class="fact"><small>Opening hours</small><b>${esc(s.hours||'Check Google Maps')}</b></div></div>
+ <div class="facts"><div class="fact"><small>Time</small><b>${esc(s.t)}</b></div><div class="fact"><small>Type</small><b>${esc(s.type)}</b></div><div class="fact"><small>Cost for ${N}</small><b>${s.krw?MON(s.krw)+' · '+sgd(s.krw)+(N>1?`<span class="hs ok">Per person: ${MON(s.krw/N)} · ${sgd(s.krw/N)}</span>`:''):'Free / included'}</b></div><div class="fact"><small>Opening hours</small><b>${esc(s.hours||'Check Google Maps')}</b></div></div>
  ${adjBox(s)}${s.notes?`<p style="margin:0">${esc(s.notes)}</p>`:''}
- ${l?`<div class="leg"><b>Getting there (${esc(l.t)}):</b> ${esc(l.mode)} — ${esc(l.how)} · ~${l.min} min · ${l.fare?'NT$'+krw(l.fare)+' pp':'free'}${l.tip?`<br><span style="color:var(--mute);font-size:14px">${esc(l.tip)}</span>`:''}</div>`:''}
+ ${l?`<div class="leg"><b>Getting there (${esc(l.t)}):</b> ${esc(l.mode)} — ${esc(l.how)} · ~${l.min} min · ${l.fare?'NT$'+krw(l.fare)+' ('+sgd(l.fare)+') pp':'free'}${l.tip?`<br><span style="color:var(--mute);font-size:14px">${esc(l.tip)}</span>`:''}</div>`:''}
  <div class="btns"><a href="https://www.google.com/search?tbm=isch&q=${q}" target="_blank" rel="noopener">See photos</a><a class="alt" href="https://www.google.com/maps/search/?api=1&query=${q}" target="_blank" rel="noopener">Google Maps</a></div></div>`;
 }
 function renderLegs(){
@@ -630,7 +725,7 @@ function dayTools(i){const e=ED[i]||{};const changed=(e.add||[]).length||(e.off|
 function adjBox(s){const tv=toMin(s.t)>=1440?fmtT(toMin(s.t)-1440).slice(0,5):s.t.slice(0,5);
  return `<div class="adj"><div class="ctl" style="margin:0;align-items:end"><label>${s.cid?'Time':'New time — later stops move too'}<input type="time" id="ajT" value="${tv}"></label><button class="bt sm" type="button" data-aj="move">Move</button>${s.cid?'<button class="bt alt sm" type="button" data-aj="del">Delete my stop</button>':`<button class="bt alt sm" type="button" data-aj="off">${s.off?'Put back in':'Take out'}</button>`}</div>${s.sh?`<div class="sub" style="margin-top:6px">Moved ${s.sh>0?'+':''}${s.sh} min from the original plan.</div>`:''}${s.off?`<div class="sub" style="margin-top:6px;color:var(--red)">${s.skipMeal?'You said No to this meal on the Restaurants tab.':'Taken out of your day — not counted in costs or on the map.'}</div>`:''}</div>`}
 document.getElementById('dayTools').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||cur<0)return;
- if(b.dataset.push){const ed=edDay(cur);ed.sh[0]=(+ed.sh[0]||0)+(+b.dataset.push);saveED();applyAll()}
+ if(b.dataset.push){pushFrom(+b.dataset.push)}
  if(b.dataset.reset){delete ED[cur];saveED();applyAll()}});
 document.getElementById('dayTools').addEventListener('submit',e=>{e.preventDefault();if(cur<0)return;const w=document.getElementById('adW').value.trim();if(!w)return;const ed=edDay(cur);
  ed.add.push({id:'c'+Date.now(),t:document.getElementById('adT').value||'12:00',what:w,type:document.getElementById('adY').value,krw:+document.getElementById('adK').value||0});saveED();applyAll()});
@@ -647,7 +742,7 @@ const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim
 const dayLbl=i=>`Day ${i+1} · ${fmtDate(D.days[i].date)}`;
 
 // ---------- tabs ----------
-const TABS=[['route','Route & days'],['budget','Budget'],['food','Restaurants'],['hotels','Hotels'],['checklist','Checklists'],['careful','Be careful'],['shopping','Shopping list'],['weather','Weather'],['map','Map'],['transport','Transport vs Klook'],['sos','Emergency']];
+const TABS=[['route','Route & days'],['budget','Budget'],['food','Restaurants'],['hotels','Hotels'],['checklist','Checklists'],['careful','Be careful'],['shopping','Shopping list'],['weather','Weather'],['map','Map'],['transport','Transport vs Klook'],['visa','Visa & entry'],['apps','Apps'],['sos','Emergency']];
 const tabBar=$('tabs');
 tabBar.innerHTML=TABS.map(([k,l])=>`<button type="button" role="tab" data-t="${k}" aria-selected="false">${l}</button>`).join('');
 let curTab='route';
@@ -697,7 +792,7 @@ $('bCount').addEventListener('change',e=>{const n=Math.max(1,Math.min(10,+e.targ
  while(B.names.length<n)B.names.push(`Traveller ${B.names.length+1}`);B.names.length=n;
  B.exp.forEach(x=>{if(x.who!==SPLIT&&x.who>=n)x.who=SPLIT});saveB();location.reload()});
 $('bForm').addEventListener('submit',e=>{e.preventDefault();const amt=+$('fAmt').value;if(!(amt>0))return;
- B.exp.unshift({id:Date.now(),day:+$('fDay').value,cat:$('fCat').value,what:$('fWhat').value.trim(),amt,cur:$('fCur').value,who:+$('fWho').value});
+ B.exp.unshift({id:Date.now(),day:+$('fDay').value,cat:$('fCat').value,what:$('fWhat').value.trim()||CN[$('fCat').value]||'Expense',amt,cur:$('fCur').value,who:+$('fWho').value});
  saveB();$('fWhat').value='';$('fAmt').value='';$('fWhat').focus();renderBudget()});
 $('bTable').addEventListener('click',e=>{const b=e.target.closest('button[data-x]');if(!b)return;B.exp=B.exp.filter(x=>x.id!==+b.dataset.x);saveB();renderBudget()});
 $('bBreak').addEventListener('change',e=>{const i=e.target.closest('input[data-c]');if(!i)return;const v=i.value.trim();B.cats[i.dataset.c]=(i.dataset.c==='shop'&&v==='')?null:Math.max(0,+v||0);saveB();renderBudget()});
@@ -926,7 +1021,7 @@ const HT=[['Taipei Main Station','8 – 13 Dec · 5 nights','Taipei',[
 const HBK=n=>bk(n).concat([['Location',`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(n+' Taipei')}`]]);
 const bk=n=>[['Booking.com',`https://www.booking.com/searchresults.html?ss=${encodeURIComponent(n+' Taipei')}&group_adults=3`],['Google Hotels',`https://www.google.com/travel/search?q=${encodeURIComponent(n+' Taipei')}`]];
 let HP=LS.get('hotelpick',{});
-function renderHotels(){const rooms=Math.ceil(N/TRIP.roomCap);$('htWrap').innerHTML=HT.map(([city,when,c,hs],ci)=>{const pk=HP[ci]||0;return `<div class="hcity"><h3><span class="dot" style="background:${CITY[c]}"></span>${esc(city)} <span class="sub" style="font-family:inherit;font-weight:400">· ${esc(when)} · staying at <b>${esc(hs[pk][0])}</b></span></h3><div class="g4">${hs.map((h,k)=>{const on=k===pk;return `<div class="hcard${on?' cur':''}"><div style="display:flex;justify-content:space-between;gap:8px;align-items:start"><h4>${esc(h[0])}</h4><div class="yn" role="group" aria-label="Pick ${esc(h[0])}"><button type="button" class="y" data-hc="${ci}" data-hk="${k}" aria-pressed="${on}">Yes</button><button type="button" class="n" data-hc="${ci}" data-hk="0" data-of="${k}" aria-pressed="${!on}">No</button></div></div><span class="sub">${esc(h[1])}</span><p style="margin:0;font-size:14px">${esc(h[2])}</p>${h[3]?`<span class="price">~${W$(h[3][0])}–${krw(h[3][1])} / room / night</span><span class="sub">${rooms} room${rooms>1?'s':''} for ${N} (${TRIP.roomCap} per room) ≈ ${W$(h[3][0]*rooms)}–${krw(h[3][1]*rooms)} / night</span>`:'<span class="sub">Your original booking — keep the confirmation handy</span>'}${on&&k?'<span class="pill" style="align-self:start;margin:0">Now in your itinerary</span>':''}<div class="btns">${HBK(h[0]).map(([l,u],i)=>`<a ${i?'class="alt" ':''}href="${u}" target="_blank" rel="noopener">${l}</a>`).join('')}</div></div>`}).join('')}</div></div>`}).join('')}
+function renderHotels(){const rooms=Math.ceil(N/TRIP.roomCap);$('htWrap').innerHTML=HT.map(([city,when,c,hs],ci)=>{const pk=HP[ci]||0;return `<div class="hcity"><h3><span class="dot" style="background:${CITY[c]}"></span>${esc(city)} <span class="sub" style="font-family:inherit;font-weight:400">· ${esc(when)} · staying at <b>${esc(hs[pk][0])}</b></span></h3><div class="g4">${hs.map((h,k)=>{const on=k===pk;return `<div class="hcard${on?' cur':''}"><div style="display:flex;justify-content:space-between;gap:8px;align-items:start"><h4>${esc(h[0])}</h4><div class="yn" role="group" aria-label="Pick ${esc(h[0])}"><button type="button" class="y" data-hc="${ci}" data-hk="${k}" aria-pressed="${on}">Yes</button><button type="button" class="n" data-hc="${ci}" data-hk="0" data-of="${k}" aria-pressed="${!on}">No</button></div></div><span class="sub">${esc(h[1])}</span><p style="margin:0;font-size:14px">${esc(h[2])}</p>${h[3]?`<span class="price">~${W$(h[3][0])}–${krw(h[3][1])} / room / night<br><span class="sub">≈ ${S$(h[3][0])}–${S$(h[3][1])}</span></span><span class="sub">${rooms} room${rooms>1?'s':''} for ${N} (${TRIP.roomCap} per room) ≈ ${W$(h[3][0]*rooms)}–${krw(h[3][1]*rooms)} / night</span>`:'<span class="sub">Your original booking — keep the confirmation handy</span>'}${on&&k?'<span class="pill" style="align-self:start;margin:0">Now in your itinerary</span>':''}<div class="btns">${HBK(h[0]).map(([l,u],i)=>`<a ${i?'class="alt" ':''}href="${u}" target="_blank" rel="noopener">${l}</a>`).join('')}</div></div>`}).join('')}</div></div>`}).join('')}
 $('htWrap').addEventListener('click',e=>{const b=e.target.closest('button[data-hc]');if(!b)return;const ci=+b.dataset.hc,k=+b.dataset.hk;if(b.dataset.of!=null&&(HP[ci]||0)!==+b.dataset.of)return;HP[ci]=k;LS.set('hotelpick',HP);renderHotels();applyAll()});
 renderHotels();
 $('bkLinks').innerHTML=[['Klook','https://www.klook.com/en-SG/'],['Trip.com','https://sg.trip.com/'],['Booking.com','https://www.booking.com/'],['Agoda','https://www.agoda.com/'],['THSR (high-speed rail)','https://www.thsrc.com.tw/en'],['Alishan bus booking','https://cyhg.fontour.com/en'],['Taiwan Arrival Card (TWAC)','https://twac.immigration.gov.tw/']].map(([l,u],i)=>`<a ${i?'class="alt" ':''}href="${u}" target="_blank" rel="noopener">${l}</a>`).join('');
@@ -952,6 +1047,413 @@ $('phList').addEventListener('click',e=>{const b=e.target.closest('button[data-p
 $('bigX').addEventListener('click',()=>{$('bigPh').hidden=true});
 addEventListener('keydown',e=>{if(e.key==='Escape')$('bigPh').hidden=true});
 renderPh();
+
+
+// ===================== v4 add-ons =====================
+// Shift from a chosen time, close gaps when a stop is taken out, live transit links, way back to the hotel,
+// real photo maps, opening hours, two-currency amounts, settle-up per person, manual hotel location, read-only sharing.
+const CFG={cc:'tw',ctry:'Taiwan',kakao:false,
+  fix:/HSR|flight|tour|shuttle|7329|7322|airport mrt|TRA train|Pingxi Line|1062/i,
+  main:/HSR|Airport MRT|TRA|Pingxi|7329|7322|849|1062|tour/i,
+  busLive:n=>`https://www.google.com/search?q=${encodeURIComponent(n+' 公車 動態')}`,
+  live:[['Google Maps (live Taipei buses & MRT)','https://www.google.com/maps'],['Taipei eBus live arrivals','https://ebus.gov.taipei/'],['Taiwan intercity bus','https://www.taiwanbus.tw/'],['TRA trains','https://www.railway.gov.tw/tra-tip-web/tip'],['THSR high-speed rail','https://www.thsrc.com.tw/en'],['Alishan bus booking','https://cyhg.fontour.com/en']],
+  taxi:{base:85,baseKm:1.25,perKm:25,rnd:5},taxiApp:['Book with Uber / 55688','https://www.uber.com/tw/en/'],
+  lastNote:'Taipei MRT runs until about midnight; most city buses stop around 23:00. On day trips check the last 1062 (Jiufen), 849 (Wulai) and Chiayi buses — or take a taxi (Uber / 55688).'};
+const HRS={"Ay-Chung Flour-Rice Noodle Ximending": "09:00-22:30", "Houtong Cat Village": "Open all day (shops about 10:00-17:00)", "Shifen Old Street": "09:00-19:00", "Jiufen Shuqi Road": "10:00-20:00 (shops)", "Taipei Main Station": "05:00-24:00 (7-Eleven 24 hr)", "Alishan Bus Station": "07:00-18:00 (food stalls)", "Alishan Giant Tree Trail": "Open all day (daylight best)", "Alishan Station Forest Railway": "Train times vary — check the timetable", "breakfast shop near Taipei Main Station": "06:00-11:00", "Wulai Old Street": "10:00-20:00", "Wulai hot spring": "08:00-22:00 (varies by hotel)", "Elephant Mountain Taipei": "Open all day (trail)", "Ita Thao Sun Moon Lake": "09:00-20:00", "Taichung HSR Station": "07:00-21:00 (food court)", "Taipei Main Station underground mall": "10:00-22:00", "林東芳牛肉麵": "11:00-03:00 (closed Sun)", "永康牛肉麵": "11:00-21:00", "微風台北車站 美食街": "10:00-22:00", "劉芋仔": "16:30-24:00", "圓環邊蚵仔煎": "16:00-24:00", "方家雞肉飯": "08:00-21:00", "永和豆漿大王": "24 hr", "美而美": "06:00-12:00", "華山市場": "05:30-12:30", "十分老街 雞翅包飯": "10:00-18:30", "平溪老街": "10:00-18:00", "賴阿婆芋圓": "09:00-20:00", "九份魚丸伯仔": "09:00-19:00", "九份茶坊": "10:00-21:00", "台鐵便當": "09:00-19:00", "摩斯漢堡 台北車站": "06:30-22:00", "星巴克 台北車站": "07:00-22:00", "阿里山 美食街": "07:00-19:00", "阿里山賓館 餐廳": "07:00-20:00", "阿里山 山葵": "08:00-18:00", "劉里長雞肉飯": "06:30-14:30, 16:30-20:00", "林聰明沙鍋魚頭": "10:30-20:30", "文化路夜市": "17:00-24:00", "烏來老街 竹筒飯": "10:00-20:00", "烏來 原住民風味餐": "10:00-20:00", "烏來瀑布 小吃": "10:00-18:00", "鼎泰豐 信義A13": "11:00-21:30", "高記 信義": "10:00-21:30", "台北101 美食街": "11:00-21:30", "伊達邵老街": "09:00-20:00", "阿婆茶葉蛋": "08:30-18:00", "水社 餐廳": "10:30-20:00", "高鐵台中站 美食街": "07:00-21:00", "高鐵便當": "07:00-20:00", "春水堂": "11:00-21:30", "阜杭豆漿": "05:30-12:30 (closed Mon)", "鬍鬚張魯肉飯": "10:00-22:00", "高記 永康": "09:30-21:30", "台北車站 麵包店": "07:00-21:00", "士林市場 地下美食區": "16:00-24:00", "繼光香香雞": "11:00-22:00", "士林 胡椒餅": "16:00-24:00"};
+const enc=encodeURIComponent;
+const RO=!!window.TRIP_RO;
+const todayStr=(()=>{const n=new Date();return n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0')})();
+const nowMin=()=>{const n=new Date();return n.getHours()*60+n.getMinutes()};
+const hhmm=m=>fmtT(((m%1440)+1440)%1440).slice(0,5);
+const both=k=>`${MON(k)} · ${sgd(k)}`;
+function flash(t){let f=$('v4flash');if(!f){f=document.createElement('div');f.id='v4flash';f.setAttribute('role','status');document.body.appendChild(f)}f.textContent=t;f.classList.add('on');clearTimeout(flash.t);flash.t=setTimeout(()=>f.classList.remove('on'),3200)}
+
+// ---------- opening hours ----------
+function hrsHeur(txt,type){const t=(txt||'').toLowerCase();
+ if(/beach|해수욕장|rock|stream|park|trail|forest|skywalk|square|village|cat village|-ro\b|haean/.test(t)&&!/food|market|restaurant/.test(t))return 'Open all day (outdoor)';
+ if(/night market|夜市|야시장|pojangmacha|포장마차|nogari|골뱅이/.test(t))return '17:00-24:00';
+ if(/gs25|7-eleven|convenience|편의점|24 ?hr/.test(t))return '24 hr';
+ if(/food court|푸드코트|美食街|식당가|food hall|mall|백화점|department/.test(t))return '10:30-21:30';
+ if(/market|시장|市場/.test(t))return '09:00-21:00 (stalls vary)';
+ if(/paris baguette|파리바게뜨|starbucks|星巴克|bakery|麵包|mos burger/.test(t))return '07:00-22:00';
+ if(/airport|공항/.test(t))return '06:00-21:00 (food outlets)';
+ if(/cafe|카페|coffee|tea|茶/.test(t))return '10:00-21:00';
+ if(/old street|老街|street|거리|-gil|골목|alley/.test(t))return '10:00-21:00 (shops vary)';
+ if(type==='Breakfast')return '07:00-11:00';
+ if(/galbi|갈비|bbq|black pork|흑돼지|돼지|samgyeop|grill|구이|gopchang|clam/.test(t))return '11:30-23:00';
+ if(type==='Lunch'||type==='Dinner'||type==='Night')return '11:00-21:30';
+ return ''}
+function hrsFor(a,b,type){for(const n of [a,b]){if(!n)continue;if(HRS[n])return HRS[n];const k=Object.keys(HRS).find(k=>k.length>3&&(n.startsWith(k)||k.startsWith(n)));if(k)return HRS[k]}
+ if(type==='Transport'||type==='Flight'||type==='Hotel')return '';return hrsHeur((a||'')+' '+(b||''),type)}
+function openState(h,t){if(!h)return null;
+ const rs=[...h.matchAll(/(\d{1,2}):(\d{2})\s*[-–]\s*(\d{1,2}):(\d{2})/g)].map(m=>{const o=+m[1]*60+ +m[2];let c=+m[3]*60+ +m[4];if(c<=o)c+=1440;return [o,c]});if(!rs.length){if(/24 ?hr/i.test(h))return {ok:1,txt:'open 24 hours'};if(/all day/i.test(h))return {ok:1,txt:'open all day'};return null}
+ const tt=((t%1440)+1440)%1440;for(const [o,c] of rs){for(const x of [tt,tt+1440]){if(x>=o&&x<c){const left=c-x;return left<45?{warn:1,txt:`closes ${hhmm(c)} — only ${left} min after you arrive`}:{ok:1,txt:`open when you arrive · closes ${hhmm(c)}`}}}}
+ const nxt=rs.find(([o])=>o>tt);return nxt?{bad:1,txt:`opens ${hhmm(nxt[0])} — you arrive at ${hhmm(tt)}, too early`}:{bad:1,txt:`closed by ${hhmm(tt)} (closes ${hhmm(rs[rs.length-1][1])})`}}
+
+// ---------- geocoding (OpenStreetMap Nominatim, cached in this browser) ----------
+const GK=TRIP.base+'geo';
+let GEO=(()=>{try{return JSON.parse(localStorage.getItem(GK)||'{}')||{}}catch(e){return {}}})();
+const saveGEO=()=>{try{localStorage.setItem(GK,JSON.stringify(GEO))}catch(e){}};
+const GQ=[],GP=new Set();let gRun=false,gOff=false,gDirty=0;
+function geocode(name,hint){if(!name||gOff||Array.isArray(GEO[name])||GEO[name]===null||GP.has(name))return;GP.add(name);GQ.push([name,hint||'']);if(!gRun)gNext()}
+async function gNext(){const it=GQ.shift();if(!it){gRun=false;if(gDirty){gDirty=0;applyAll()}return}gRun=true;const [name,hint]=it;
+ const qs=[...new Set([hint?name+' '+hint:'',name].filter(Boolean))];let hit=null;
+ for(const q of qs){try{const r=await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=${CFG.cc}&q=${enc(q)}`,{headers:{'Accept-Language':'en'}});const j=await r.json();if(j&&j[0]){hit=[+(+j[0].lat).toFixed(5),+(+j[0].lon).toFixed(5)];break}}catch(e){gOff=true;GQ.length=0;GP.clear();gRun=false;return}
+  await new Promise(r=>setTimeout(r,1100))}
+ GEO[name]=hit;saveGEO();GP.delete(name);gDirty++;setTimeout(gNext,1100)}
+const parseLL=t=>{const m=String(t||'').match(/(-?\d{1,2}\.\d{3,})\s*,\s*(-?\d{1,3}\.\d{3,})/);return m?[+m[1],+m[2]]:null};
+
+// ---------- manual hotel locations ----------
+let HLOC=LS.get('hotelloc',{});
+function manualLL(m){if(!m)return null;if(m.ll)return m.ll;const k=m.q||m.name;if(Array.isArray(GEO[k]))return GEO[k];geocode(k,CFG.ctry);return null}
+
+// ---------- schedule rebuild: take-outs close the gap up to the next fixed booking ----------
+const isFixed=s=>s.type==='Flight'||(s.type==='Transport'&&CFG.fix.test(s.what+' '+(s.notes||'')));
+buildDays=function(withPicks){
+ return D0.days.map((d0,di)=>{const d=JSON.parse(JSON.stringify(d0));d.cost=scale(d.cost);
+  const e=ED[di]||{},sh=e.sh||{},off=e.off||[],gap=e.gap!==false;let cum=0,pull=0;const marks=[];const T0=d.stops.map(s=>toMin(s.t));
+  d.stops.forEach((s,k)=>{s.oi=k;s.krw=scale(s.krw);const t0=T0[k];cum+=(+sh[k]||0);if(isFixed(s))pull=0;const v=cum-pull;marks.push([t0,v]);s.sh=v;s.pulled=pull;s.t=fmtT(t0+v);
+   if(off.includes(k)){s.off=true;d.cost-=s.krw;if(gap&&k+1<T0.length&&!isFixed(s))pull+=Math.max(0,T0[k+1]-t0)}});
+  d.legs.forEach(l=>{const lt=toMin(l.t);let c=0;marks.forEach(([t,v])=>{if(t<=lt)c=v});l.t=fmtT(lt+c)});
+  const city=(d0.stops.find(s=>s.ll)||{}).city||'';
+  (e.add||[]).forEach(a=>{const k=Math.round(+a.krw||0);d.cost+=k;const g=GEO[a.what];d.stops.push({t:a.t,type:a.type||'Sight',what:a.what,place:a.what,city,krw:k,notes:'Added by you',hours:'',ll:Array.isArray(g)?g:null,cid:a.id})});
+  d.stops.sort((a,b)=>toMin(a.t)-toMin(b.t));
+  if(withPicks)applyPicks(d,di);
+  d.stops.forEach(s=>{if(!s.hours&&!['Transport','Flight','Hotel'].includes(s.type)){s.hours=hrsFor(s.place,s.what,s.type);s.hrsAuto=true}});
+  return d})};
+
+// ---------- picks move the map pin; manual hotel overrides everything ----------
+const _applyPicks=applyPicks;
+applyPicks=function(d,di){_applyPicks(d,di);
+ d.stops.forEach(s=>{if(!s.pick)return;const g=GEO[s.place];if(Array.isArray(g))s.ll=g;else{s.ll=null;geocode(s.place,s.city&&s.city!=='Flight'?s.city:CFG.ctry)}});
+ HT.forEach((c,ci)=>{const m=HLOC[ci];if(!m||!m.name)return;const booked=c[3][0][0],pk=c[3][HP[ci]||0][0],ll=manualLL(m);
+  if(sameName(d.hotel,booked)||sameName(d.hotel,pk)){d.hotel=m.name;d.hotelLL=ll}
+  d.stops.forEach(s=>{if(sameName(s.place,booked)||sameName(s.place,pk)){s.place=m.name;s.ll=ll;s.notes='Your own hotel location'+(m.q?' · '+m.q:'');s.pick=true;s.manual=true}})});
+};
+function hotelLoc(d){if(!d||!d.hotel||d.hotel==='-')return null;if(d.hotelLL)return d.hotelLL;
+ for(const x of D.days)for(const s of x.stops)if(s.ll&&s.type==='Hotel'&&sameName(s.place,d.hotel))return s.ll;
+ for(const x of D.days)for(const s of x.stops)if(s.ll&&sameName(s.place,d.hotel))return s.ll;
+ const g=GEO[d.hotel];if(Array.isArray(g))return g;geocode(d.hotel,CFG.ctry);return null}
+
+// ---------- day tools: move the rest of the day from a time ----------
+const PF={};
+dayTools=function(i){if(RO)return '';const e=ED[i]||{},d=D.days[i],today=d.date===todayStr;const changed=(e.add||[]).length||(e.off||[]).length||Object.values(e.sh||{}).some(v=>+v)||e.gap===false;
+ const def=PF[i]||(today?hhmm(nowMin()):String((d.stops[sel]||d.stops[0]||{t:'08:00'}).t).slice(0,5));
+ return `<div class="tools"><div class="trow"><b>Running late or early?</b> Move everything from <input type="time" id="pfT" value="${def}" aria-label="Move stops from this time" style="min-height:36px;padding:4px 8px"><button type="button" class="bt alt sm" data-now="1">Now</button></div>
+ <div class="trow">${[-60,-30,30,60,90].map(v=>`<button type="button" class="bt alt sm" data-push="${v}">${v>0?'+':''}${v} min</button>`).join('')}</div>
+ <div class="sub">Only stops at or after that time move — anything earlier in the day stays put. ${today?'Today is a trip day, so it starts at the current time.':'Tap a stop to start from it, or press Now on the day.'}</div>
+ <label class="ck" style="border:0;padding:4px 0"><input type="checkbox" id="gapT"${e.gap!==false?' checked':''}><span>When I take a stop out, pull the later stops earlier<small>Stops close the gap up to your next booked train, bus, tour or flight; bookings never move.</small></span></label>
+ <details><summary>＋ Add your own stop</summary><form class="ctl" id="addF" style="margin-top:8px"><label>Time<input type="time" id="adT" required value="12:00"></label><label style="flex:1 1 12em">What / place name<input type="text" id="adW" required placeholder="e.g. Coffee break"></label><label>Type<select id="adY">${['Sight','Breakfast','Lunch','Dinner','Cafe','Night','Transport'].map(t=>`<option>${t}</option>`).join('')}</select></label><label>Cost for ${N} (${TRIP.cur})<input type="number" id="adK" min="0" step="${TRIP.step}" style="width:8em"></label><button class="bt sm" type="submit">Add</button></form><p class="sub" style="margin:6px 0 0">Use a real place name and it gets a pin on the map.</p></details>
+ ${changed?`<div class="trow"><span class="sub">This day has your changes.</span><button type="button" class="bt alt sm" data-reset="1">Undo all changes to this day</button></div>`:''}</div>`};
+function pushFrom(v){if(cur<0)return;const d=D.days[cur],ed=edDay(cur),inp=$('pfT');const from=inp&&inp.value?toMin(inp.value):0;
+ const st=d.stops.find(s=>!s.cid&&toMin(s.t)>=from);let n=0;
+ if(st){ed.sh[st.oi]=(+ed.sh[st.oi]||0)+v;n=d.stops.filter(s=>!s.cid&&toMin(s.t)>=toMin(st.t)).length}
+ ed.add.forEach(a=>{if(toMin(a.t)>=from){a.t=fmtT(Math.max(0,toMin(a.t)+v));n++}});
+ if(!n){flash(`Nothing planned after ${hhmm(from)} to move.`);return}
+ saveED();applyAll();flash(`${n} stop${n>1?'s':''} from ${hhmm(from)} moved ${v>0?'+':''}${v} min. Earlier stops unchanged.`)}
+$('dayTools').addEventListener('click',e=>{const b=e.target.closest('[data-now]');if(!b)return;const v=hhmm(nowMin());$('pfT').value=v;PF[cur]=v});
+$('dayTools').addEventListener('change',e=>{if(e.target.id==='pfT')PF[cur]=e.target.value;if(e.target.id==='gapT'){edDay(cur).gap=e.target.checked;saveED();applyAll();flash(e.target.checked?'Taken-out stops now pull later stops earlier.':'Taken-out stops leave a free gap.')}});
+
+// ---------- live transit links ----------
+const plc=(n,d)=>{const x=String(n||'').trim();return /^(hotel|your hotel)$/i.test(x)&&d&&d.hotel&&d.hotel!=='-'?d.hotel:x};
+const gDir=(o,dst,mode)=>`https://www.google.com/maps/dir/?api=1&origin=${enc(o)}&destination=${enc(dst)}&travelmode=${mode||'transit'}`;
+const llS=ll=>ll?ll.join(','):'';
+function liveLinks(fr,to,frLL,toLL,mode){const o=frLL?llS(frLL):fr+', '+CFG.ctry,t=toLL?llS(toLL):to+', '+CFG.ctry;
+ const a=[[/walk/i.test(mode||'')?'Walking route':'Live times (Google Maps)',gDir(o,t,/walk/i.test(mode||'')?'walking':'transit')]];
+ if(CFG.kakao)a.push(['KakaoMap route',`https://map.kakao.com/?sName=${enc(fr)}&eName=${enc(to)}`]);
+ const bus=String(mode||'').match(/\b(?:bus|버스|公車)\s*([A-Z]?\d{2,4})|\b(\d{3,4})\b/i);if(bus&&CFG.busLive)a.push([`Bus ${bus[1]||bus[2]} arrivals`,CFG.busLive(bus[1]||bus[2])]);
+ return a}
+const lk=a=>a.map(([l,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)}</a>`).join('');
+renderLegs=function(){const el=$('legs');
+ const rows=cur<0?D.days.flatMap((d,k)=>d.legs.filter(l=>CFG.main.test(l.mode)).map(l=>({...l,di:k,day:fmtDate(d.date)}))):D.days[cur].legs.map(l=>({...l,di:cur,day:''}));
+ if(!rows.length){el.innerHTML='<p class="empty">No public transport needed — flight day.</p>';return}
+ const tot=rows.reduce((a,l)=>a+l.fare*N,0);
+ el.innerHTML=`<table class="stack"><thead><tr><th>${cur<0?'Day':'Leave'}</th><th>From → to</th><th>Mode / line</th><th style="text-align:right">Min</th><th style="text-align:right">For ${N}</th><th>Live</th></tr></thead><tbody>${rows.map(l=>{const d=D.days[l.di],fr=plc(l.fr,d),to=plc(l.to,d);return `<tr><td>${esc(cur<0?l.day:l.t)}</td><td>${esc(fr)} → ${esc(to)}</td><td><b>${esc(l.mode)}</b><br><span style="color:var(--mute)">${esc(l.how)}</span></td><td class="n">${l.min}</td><td class="n">${l.fare?`${MON(l.fare*N)}<br><span class="sub">${sgd(l.fare*N)}</span>${N>1?`<br><b class="pp" style="font-size:12px;color:var(--blue)">${MON(l.fare)} · ${sgd(l.fare)} pp</b>`:''}`:'–'}</td><td class="lv">${lk(liveLinks(fr,to,null,null,l.mode))}</td></tr>`}).join('')}<tr><td></td><td><b>${cur<0?'Main intercity legs':'Day total'}</b></td><td></td><td></td><td class="n"><b>${MON(tot)}</b><br><span class="sub">${sgd(tot)}</span>${N>1?`<br><b style="font-size:12px;color:var(--blue)">${MON(tot/N)} · ${sgd(tot/N)} pp</b>`:''}</td><td></td></tr></tbody></table>
+ <div class="lvbar"><b>Live departure boards</b>${lk(CFG.live)}</div><p class="sub">Live bus and train times open in the app or site that has them — this page can't read live arrival data itself.</p>`};
+
+// ---------- way back to the hotel ----------
+function homeInfo(d){if(!d||!d.hotel||d.hotel==='-')return null;const act=d.stops.filter(s=>!s.off&&s.type!=='Flight'&&s.type!=='Transport');const last=act[act.length-1];if(!last||last.type==='Hotel'||sameName(last.place,d.hotel))return null;
+ return {last,hLL:hotelLoc(d),legs:d.legs.filter(l=>toMin(l.t)>=toMin(last.t))}}
+function homeCard(d){const h=homeInfo(d);if(!h)return '';const fr=h.last.place,to=d.hotel;
+ return `<div class="home"><h4>After your last stop: back to the hotel</h4><p>From <b>${esc(h.last.what)}</b> (${esc(h.last.t)}) to <b>${esc(to)}</b>.</p>${h.legs.length?`<p class="sub" style="margin:4px 0">Planned: ${h.legs.map(l=>`${esc(l.t)} ${esc(l.mode)} — ${esc(l.how)}`).join(' · ')}</p>`:''}
+ <div class="lvl">${lk(liveLinks(fr,to,h.last.ll,h.hLL,'transit'))}<a href="${esc(gDir(h.last.ll?llS(h.last.ll):fr+', '+CFG.ctry,h.hLL?llS(h.hLL):to+', '+CFG.ctry,'driving'))}" target="_blank" rel="noopener">Taxi / driving time</a>${LOC.pos&&h.hLL?`<a href="${esc(gDir(llS(LOC.pos),llS(h.hLL),'transit'))}" target="_blank" rel="noopener">From where I am now</a>`:''}</div>
+ <p class="sub" style="margin:6px 0 0">${esc(CFG.lastNote)}</p></div>`}
+
+// ---------- show / pick / detail additions ----------
+const _show=show;
+show=function(i,s){_show(i,s);if(cur<0)return;const d=D.days[cur],list=$('list'),today=d.date===todayStr,nm=nowMin();let nextSet=false;
+ list.querySelectorAll('.stop[data-s]').forEach(b=>{const st=d.stops[+b.dataset.s];if(!st||st.off)return;const o=openState(st.hours,toMin(st.t));const span=b.querySelector(':scope > div > span');
+  if(o&&(o.bad||o.warn)&&span)span.insertAdjacentHTML('beforeend',`<small class="hwarn">Check hours: ${esc(o.txt)}</small>`);
+  if(today&&!nextSet&&toMin(st.t)>=nm){nextSet=true;b.classList.add('nextup');b.querySelector('time').insertAdjacentHTML('beforeend','<small class="nx">Next</small>')}});
+ list.insertAdjacentHTML('beforeend',homeCard(d))};
+const _pick=pick;
+pick=function(k){_pick(k);const p=$('pfT');if(p&&cur>=0&&!PF[cur]&&D.days[cur].date!==todayStr&&D.days[cur].stops[k])p.value=String(D.days[cur].stops[k].t).slice(0,5)};
+const _renderDetail=renderDetail;
+renderDetail=function(){_renderDetail();if(cur<0)return;const el=$('detail'),d=D.days[cur],s=d.stops[sel];if(!s)return;
+ const f=[...el.querySelectorAll('.fact')].find(x=>/Opening hours/.test(x.textContent));
+ if(f){const o=openState(s.hours,toMin(s.t));f.querySelector('small').textContent='Opening – closing';f.querySelector('b').innerHTML=s.hours?`${esc(s.hours)}${s.hrsAuto?' <span class="sub">(approx.)</span>':''}${o?`<span class="hs ${o.bad?'bad':o.warn?'warn':'ok'}">${esc(o.txt)}</span>`:''}`:'Check the map app'}
+ const prev=d.stops.slice(0,sel).filter(x=>!x.off&&(x.ll||x.place)).pop();
+ const leg=el.querySelector('.leg');const links=prev?liveLinks(prev.place,s.place,prev.ll,s.ll,(legFor(d,s)||{}).mode):[];
+ if(links.length){const h=`<div class="lvl">${lk(links)}</div>`;if(leg)leg.insertAdjacentHTML('beforeend',h);else el.querySelector('.btns')?.insertAdjacentHTML('beforebegin',`<div class="leg"><b>From the previous stop:</b> ${esc(prev.place)} → ${esc(s.place)}${h}</div>`)}
+ if(!RO&&!['Transport','Flight'].includes(s.type)){const miss=!s.ll;el.querySelector('.btns')?.insertAdjacentHTML('afterend',`<details class="fixloc"${miss?' open':''}><summary>${miss?(GP.has(s.place)?'Finding this place on the map…':'No map pin for this place yet — set it'):'Wrong pin? Fix the location'}</summary><form class="ctl" data-geo="${esc(s.place)}"><label style="flex:1 1 16em">Coordinates or a Google Maps link<input type="text" placeholder="e.g. 37.5665, 126.9780"></label><button class="bt sm" type="submit">Save pin</button></form><p class="sub" style="margin:4px 0 0">Open the place in Google Maps, long-press the spot and copy the numbers it shows.</p></details>`)}};
+$('detail').addEventListener('submit',e=>{const f=e.target.closest('form[data-geo]');if(!f)return;e.preventDefault();const ll=parseLL(f.querySelector('input').value);if(!ll){flash('Paste coordinates like 37.5665, 126.9780 or a Google Maps link with them.');return}
+ const s=D.days[cur].stops[sel];GEO[f.dataset.geo]=ll;saveGEO();if(s&&s.manual){const ci=HT.findIndex((c,ci)=>HLOC[ci]&&HLOC[ci].name===s.place);if(ci>=0){HLOC[ci].ll=ll;LS.set('hotelloc',HLOC)}}
+ if(s&&s.oi!=null&&!s.pick&&!s.cid){D0.days[cur].stops[s.oi].ll=ll}applyAll();flash('Pin saved — map and route updated.')});
+
+// ---------- restaurants: hours on every option ----------
+const _mealOpts=mealOpts;
+mealOpts=function(di,mi){const o=_mealOpts(di,mi);if(!o)return o;const t=(BASE[di].stops.find(s=>s.type===MEALS[mi])||{}).t;
+ const pst=BASE[di].stops.find(s=>s.type===MEALS[mi]);
+ return o.map(r=>{const h=r.plan&&pst&&pst.hours?pst.hours:hrsFor(r.ko,r.n,MEALS[mi]);const st=h&&t?openState(h,toMin(t)):null;return {...r,note:[r.note,h?`Open ${h}${st&&(st.bad||st.warn)?' — '+st.txt:''}`:''].filter(Boolean).join(' · ')}})};
+
+// ---------- hotels: your own hotel location ----------
+const _renderHotels=renderHotels;
+renderHotels=function(){_renderHotels();if(RO)return;$('htWrap').querySelectorAll('.hcity').forEach((el,ci)=>{const m=HLOC[ci]||{},ll=m.name?manualLL(m):null;
+ el.insertAdjacentHTML('beforeend',`<details class="hloc card"${m.name?' open':''}><summary>${m.name?`Using your own hotel: <b>${esc(m.name)}</b>`:'Staying somewhere else? Add your hotel manually'}</summary>
+ <form class="ctl" data-hl="${ci}"><label style="flex:1 1 12em">Hotel name<input type="text" name="n" required value="${esc(m.name||'')}" placeholder="e.g. My Airbnb"></label><label style="flex:1 1 14em">Address or place to search<input type="text" name="q" value="${esc(m.q||'')}" placeholder="Street address"></label><label style="flex:1 1 12em">Coordinates / Google Maps link (optional)<input type="text" name="ll" value="${esc(m.ll?m.ll.join(', '):'')}"></label><button class="bt sm" type="submit">Save &amp; update plan</button>${m.name?'<button class="bt alt sm" type="button" data-hlx="'+ci+'">Remove</button>':''}</form>
+ <p class="sub" style="margin:6px 0 0">${m.name?(ll?`Pinned at ${ll.join(', ')} — the route, map and the way back each night now use it.`:GP.has(m.q||m.name)?'Finding the address on the map…':'Location not found yet — paste coordinates to pin it.'):'Your hotel replaces the booking on every night of this stay: the day plans, the maps and the way back to the hotel all follow it.'}</p></details>`)})};
+renderHotels();
+$('htWrap').addEventListener('submit',e=>{const f=e.target.closest('form[data-hl]');if(!f)return;e.preventDefault();const ci=+f.dataset.hl,n=f.n.value.trim();if(!n)return;
+ HLOC[ci]={name:n,q:f.q.value.trim(),ll:parseLL(f.ll.value)};LS.set('hotelloc',HLOC);manualLL(HLOC[ci]);applyAll();renderHotels();flash(`${n} is now your hotel for this stay.`)});
+$('htWrap').addEventListener('click',e=>{const b=e.target.closest('[data-hlx]');if(!b)return;delete HLOC[+b.dataset.hlx];LS.set('hotelloc',HLOC);applyAll();renderHotels()});
+
+// ---------- settle up: per person ----------
+const _drawSpender=drawSpender;
+drawSpender=function(){_drawSpender();const paid=B.names.map(()=>0);let tot=0;B.exp.forEach(e=>{const k=toK(e);tot+=k;if(e.who===SPLIT||e.who>=N)paid.forEach((_,i)=>paid[i]+=k/N);else paid[e.who]+=k});
+ if(!tot)return;const share=tot/N;
+ $('bSettle').insertAdjacentHTML('beforeend',`<h4 style="margin:14px 0 6px;font:700 16px 'Gothic A1',sans-serif">Each person: spent and paid</h4><div class="scroll"><table class="stack"><thead><tr><th>Person</th><th style="text-align:right">Paid out</th><th style="text-align:right">Their share</th><th>Result</th></tr></thead><tbody>${B.names.map((n,i)=>{const bal=paid[i]-share;return `<tr><td><b>${esc(n)}</b></td><td class="n">${W$(paid[i])}<br><span class="sub">${S$(paid[i])}</span></td><td class="n">${W$(share)}<br><span class="sub">${S$(share)}</span></td><td>${Math.abs(bal)<1?'Square':bal>0?`<b style="color:var(--blue)">Gets back ${W$(bal)}</b><br><span class="sub">${S$(bal)}</span>`:`<b style="color:var(--red)">Pays ${W$(-bal)}</b><br><span class="sub">${S$(-bal)}</span>`}</td></tr>`}).join('')}<tr><td><b>Total trip spend</b></td><td class="n"><b>${W$(tot)}</b><br><span class="sub">${S$(tot)}</span></td><td class="n">${W$(share)} each</td><td></td></tr></tbody></table></div>`)};
+
+// ---------- real photo maps (Leaflet + Esri imagery), drawn map as fallback ----------
+const REAL={lib:false,ok:null,ly:LS.get('maplayer','photo'),maps:[]};
+const TILES={photo:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}','https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}'],street:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}']};
+function lsw(){return `<div class="lsw" role="group" aria-label="Map style">${[['photo','Photo'],['street','Map']].map(([k,l])=>`<button type="button" data-ly="${k}" aria-pressed="${REAL.ly===k}">${l}</button>`).join('')}</div>`}
+function mkMap(host){const box=document.createElement('div');box.className='lmapw';box.innerHTML=`<div class="lmap"></div>${lsw()}`;host.appendChild(box);host.classList.add('real');
+ const m=L.map(box.firstChild,{zoomControl:true,attributionControl:true,worldCopyJump:false});m.attributionControl.setPrefix('');
+ m._v4={box,host,layers:null,g:L.layerGroup().addTo(m)};setLayer(m);REAL.maps.push(m);
+ box.querySelector('.lsw').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;REAL.ly=b.dataset.ly;LS.set('maplayer',REAL.ly);REAL.maps.forEach(x=>{setLayer(x);x._v4.box.querySelectorAll('.lsw button').forEach(y=>y.setAttribute('aria-pressed',y.dataset.ly===REAL.ly))})});
+ return m}
+function setLayer(m){if(m._v4.layers)m._v4.layers.forEach(l=>m.removeLayer(l));m._v4.layers=TILES[REAL.ly].map(u=>{const l=L.tileLayer(u,{maxZoom:19,attribution:'Tiles © Esri, Maxar, Earthstar Geographics'});l.on('tileload',()=>{REAL.ok=true});l.addTo(m);return l})}
+function realFail(){if(REAL.ok===false)return;REAL.ok=false;REAL.maps.forEach(m=>{m._v4.host.classList.remove('real');m._v4.box.remove()});REAL.maps.length=0;RM=BM=null;
+ const lab=$('maplab');if(lab)lab.textContent+=' · photo map needs internet (and doesn’t load inside the Claude viewer)';_drawMap();_mapFit()}
+const pin=(n,c,big)=>L.divIcon({className:'lpinw',html:`<span class="lpin${big?' big':''}" style="background:${c}">${n}</span>`,iconSize:big?[34,34]:[26,26],iconAnchor:big?[17,17]:[13,13]});
+let RM=null,BM=null,rmDay=null;
+const _drawMap=drawMap;
+drawMap=function(){_drawMap();if(!REAL.lib||REAL.ok===false)return;
+ if(!RM){RM=mkMap($('mapbox'));setTimeout(()=>{if(REAL.ok!==true)realFail()},8000)}
+ const g=RM._v4.g;g.clearLayers();const bounds=[];
+ if(cur<0){D.days.forEach((d,di)=>{const c=CITY[dayCity(d)]||'#0a7ea8',pts=d.stops.filter(s=>s.ll&&!s.off).map(s=>s.ll);if(pts.length>1)L.polyline(pts,{color:c,weight:4,opacity:.9}).addTo(g);
+   pts.forEach((p,k)=>{bounds.push(p);L.circleMarker(p,{radius:5,color:'#fff',weight:2,fillColor:c,fillOpacity:1}).bindTooltip(`Day ${di+1} · ${esc(d.stops.filter(s=>s.ll&&!s.off)[k].place)}`).on('click',()=>show(di,d.stops.findIndex(s=>s.ll===p))).addTo(g)})});
+  if(rmDay!==-1&&bounds.length){RM.fitBounds(bounds,{padding:[20,20]});rmDay=-1}return}
+ const d=D.days[cur],c=CITY[dayCity(d)]||'#0a7ea8',st=d.stops.map((s,i)=>({s,i})).filter(o=>o.s.ll&&!o.s.off);
+ if(st.length>1)L.polyline(st.map(o=>o.s.ll),{color:c,weight:5,opacity:.9}).addTo(g);
+ st.forEach(o=>{bounds.push(o.s.ll);L.marker(o.s.ll,{icon:pin(o.i+1,o.i===sel?'#0e2a33':c,o.i===sel),zIndexOffset:o.i===sel?1000:0}).bindTooltip(`${o.i+1}. ${esc(o.s.place)} · ${esc(o.s.t)}`).on('click',()=>pick(o.i)).addTo(g)});
+ const h=homeInfo(d);if(h&&h.hLL){bounds.push(h.hLL);L.marker(h.hLL,{icon:pin('H','#c79a1e')}).bindTooltip('Hotel: '+esc(d.hotel)).addTo(g);if(h.last.ll)L.polyline([h.last.ll,h.hLL],{color:'#c79a1e',weight:4,dashArray:'6 8'}).addTo(g)}
+ if(rmDay!==cur&&bounds.length){RM.invalidateSize();bounds.length>1?RM.fitBounds(bounds,{padding:[28,28],maxZoom:16}):RM.setView(bounds[0],15);rmDay=cur}
+ else{const s=d.stops[sel];if(s&&s.ll)RM.panTo(s.ll)}
+ $('maplab').textContent=`${dayCity(d)} · ${st.length} places${h&&h.hLL?' · gold = way back to hotel':''}`};
+const _mDraw=mDraw,_mapFit=mapFit;
+function drawBig(fit){if(!BM){BM=mkMap($('mWrap'));setTimeout(()=>{if(REAL.ok!==true)realFail()},8000)}
+ const g=BM._v4.g;g.clearLayers();const pts=mPts();
+ if(mDayI>=0&&pts.length>1)L.polyline(pts.map(p=>p.ll),{color:CITY[dayCity(D.days[mDayI])],weight:5}).addTo(g);
+ pts.forEach((p,i)=>{const c=CITY[p.city]||'#0a7ea8',on=mSel===p;(mDayI>=0?L.marker(p.ll,{icon:pin(i+1,on?'#0e2a33':c,on)}):L.circleMarker(p.ll,{radius:on?9:6,color:'#fff',weight:2,fillColor:on?'#0e2a33':c,fillOpacity:1})).bindTooltip(esc(p.place)).on('click',()=>{mSel=p;drawBig(false);mPopup()}).addTo(g)});
+ if(fit){setTimeout(()=>{BM.invalidateSize();const r=REG.find(x=>x[0]===mReg);if(mDayI<0&&r&&r[2])BM.fitBounds([[r[2][0],r[2][1]],[r[2][2],r[2][3]]]);else{const b=(mDayI>=0?pts:MS).map(p=>p.ll);if(b.length)BM.fitBounds(b,{padding:[24,24],maxZoom:16})}},60)}}
+mDraw=function(){_mDraw();if(REAL.lib&&REAL.ok!==false&&BM)drawBig(false)};
+mapFit=function(){if(REAL.lib&&REAL.ok!==false)drawBig(true);else _mapFit()};
+(function loadLeaflet(){const l=document.createElement('link');l.rel='stylesheet';l.href='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css';document.head.appendChild(l);
+ const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js';s.onload=()=>{REAL.lib=true;drawMap();if(curTab==='map')mapFit()};s.onerror=()=>{REAL.ok=false};document.head.appendChild(s)})();
+
+const _openTab=openTab;
+openTab=function(t){_openTab(t);if(t==='route'&&RM)setTimeout(()=>{RM.invalidateSize();rmDay=null;drawMap()},60)};
+
+// ---------- read-only sharing (superadmin) ----------
+async function packShare(){const d={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith(TRIP.key)&&!k.endsWith(':mine'))d[k.slice(TRIP.key.length)]=localStorage.getItem(k)}
+ d.__geo=localStorage.getItem(GK)||'{}';const json=JSON.stringify({by:window.TRIP_USER,at:Date.now(),d});
+ const b64=u=>{let s='';u.forEach(c=>s+=String.fromCharCode(c));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+ try{const cs=new Blob([json]).stream().pipeThrough(new CompressionStream('gzip'));return 'z'+b64(new Uint8Array(await new Response(cs).arrayBuffer()))}catch(e){return 'j'+b64(new TextEncoder().encode(json))}}
+function shareModal(){let m=$('shareM');if(!m){m=document.createElement('div');m.id='shareM';m.className='au-modal';m.addEventListener('click',e=>{if(e.target===m)m.hidden=true});document.body.appendChild(m)}
+ m.innerHTML=`<div class="au-panel" style="width:min(620px,100%)"><div style="display:flex;justify-content:space-between;gap:10px;align-items:center"><h3 style="font-size:22px">Share this plan as read-only</h3><button class="bt alt sm" type="button" id="shX">Close</button></div>
+ <p class="sub">Shares a snapshot of the plan you're looking at now: schedule changes, restaurant and hotel picks, budget and expenses, shopping list and checklists. Your private emergency numbers are left out. People who open it can look but can't change anything — share again after you make changes.</p>
+ <label class="ctl" style="display:grid;margin:8px 0">Share link<textarea id="shL" rows="3" readonly style="width:100%;font-size:13px">Making link…</textarea></label>
+ <div class="ctl" style="margin:0"><button class="bt sm" type="button" id="shCL">Copy link</button><button class="bt alt sm" type="button" id="shCC">Copy code only</button><span class="sub" id="shMsg"></span></div>
+ <p class="sub" style="margin-top:10px">The link opens straight into the read-only view when they open this same v4 page. If a link can't carry the data (for example inside the Claude app), send the code: they open the page and paste it under “Open a shared plan” on the sign-in screen.</p></div>`;m.hidden=false;
+ $('shX').onclick=()=>m.hidden=true;
+ packShare().then(code=>{const link=location.href.split('#')[0]+'#share-'+code;$('shL').value=link;
+  const cp=async(t,msg)=>{try{await navigator.clipboard.writeText(t);$('shMsg').textContent=msg}catch(e){$('shL').select();$('shMsg').textContent='Copy was blocked — select the text and copy it.'}};
+  $('shCL').onclick=()=>cp(link,'Link copied.');$('shCC').onclick=()=>cp(code,'Code copied.')})}
+document.addEventListener('DOMContentLoaded',()=>{if(!window.TRIP_ADMIN||RO)return;const bar=document.querySelector('.au-bar');if(!bar)return;const b=document.createElement('button');b.type='button';b.textContent='Share read-only';b.onclick=shareModal;bar.insertBefore(b,bar.querySelector('#auPw'))});
+if(RO){const blockSel='#dayTools button,#detail .adj button,.fixloc,.yn button,#htWrap form,#bTable button,#shTable button[data-d],#fdBudget,#fdReset,#bPasteBtn,#bPasteGo,#ckWrap button,[data-hlx]';
+ document.addEventListener('click',e=>{if(e.target.closest(blockSel)){e.preventDefault();e.stopImmediatePropagation();flash('Read-only view — changes are switched off.')}},true);
+ document.addEventListener('submit',e=>{e.preventDefault();e.stopImmediatePropagation()},true);
+ const lock=()=>document.querySelectorAll('#tab-budget input,#tab-budget select,#tab-budget textarea,#ckWrap input,#shTable input,#shForm input,#sosMine input,#tab-hotels input,#visaWrap input,#appsWrap input').forEach(x=>{x.disabled=true});
+ new MutationObserver(lock).observe(document.body,{childList:true,subtree:true});lock()}
+// ===================== end v4 add-ons =====================
+// ---------- visa & entry ----------
+const VISA={"arrive": "2026-12-08", "card": "Taiwan Arrival Card (TWAC)", "cardUrl": "https://twac.immigration.gov.tw/", "cardNote": "Free, one per person, filled in online before you land — paper cards are no longer handed out on the plane. Submit in the 3 days before arrival.", "tiles": [["Visa", "Not needed", "Singapore passports: visa-free for up to 30 days. Your trip is 7 days."], ["TWAC arrival card", "Required (free)", "Submit online before landing on 8 Dec. Window opens 5 Dec 2026.", "bad"], ["Passport", "6+ months left", "Must be valid at least 6 months from arrival: past 8 Jun 2027."], ["Onward ticket", "Required", "Your 00:50 flight on 14 Dec back to Singapore covers this."]], "steps": [["Now: check every passport", "Expiry date after 8 Jun 2027 — Taiwan is strict about the 6 months."], ["5–7 Dec: submit a TWAC for each person", "On twac.immigration.gov.tw. Purpose: tourism. Address: Outstanding Taipei (Taipei Main Station). Have your flight number ready."], ["Screenshot the confirmation", "Keep it offline on each phone in case immigration asks."], ["At Taoyuan immigration", "Show passport; have your return flight (14 Dec 00:50) and hotel booking ready."], ["Leaving", "Your flight is 00:50 on 14 Dec — that is the night of 13 Dec. Do the VAT refund at the airport before security."]], "notes": [["30 days, not 90", "Singapore is on Taiwan’s 30-day visa-free list (90 days is for other countries). Overstaying brings fines and future entry bans.", "y"], ["Only use the official site", "twac.immigration.gov.tw is free. Ignore agencies that charge to “submit” it.", "y"], ["Travel insurance", "Not required for entry, but recommended (mountain days at Alishan and Cingjing).", "b"], ["Customs", "Declare cash over NT$100,000 or about US$10,000. Meat products (including pork floss and jerky) are banned — big fines.", "y"]], "checked": "5 Dec 2026", "src": [["TWAC (official)", "https://twac.immigration.gov.tw/"], ["Taiwan visa-free list (BOCA)", "https://www.boca.gov.tw/cp-149-4486-7785a-2.html"], ["Singapore Trade Office in Taipei", "https://www.mfa.gov.sg/Overseas-Mission/Taipei"]]};
+let VK=LS.get('visa',{});
+function renderVisa(){const el=$('visaWrap');if(!el)return;
+ const [y,m,dd]=VISA.arrive.split('-').map(Number),arr=new Date(y,m-1,dd),open=new Date(y,m-1,dd-3),now=new Date(),t0=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+ const days=Math.round((open-t0)/864e5),fd=d=>d.toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+ const st=t0>arr?['done','You have arrived — keep the confirmation until you leave.']:days>0?['wait',`Opens ${fd(open)} — in ${days} day${days>1?'s':''}.`]:['now',`Open now — submit before you land on ${fd(arr)}.`];
+ const done=B.names.filter((_,i)=>VK[i]).length;
+ el.innerHTML=`<div class="tiles">${VISA.tiles.map(([s,b,n,c])=>`<div class="tile${c?' '+c:''}"><small>${esc(s)}</small><b style="white-space:normal">${esc(b)}</b><span style="white-space:normal">${esc(n)}</span></div>`).join('')}</div>
+ <div class="g2"><div class="card"><h3>${esc(VISA.card)} for each traveller</h3><p class="vst ${st[0]}">${esc(st[1])}</p><p class="sub" style="margin:0 0 6px">${esc(VISA.cardNote)}</p>
+ <div class="prog"><i style="width:${B.names.length?done/B.names.length*100:0}%"></i></div><div class="sub">${done} of ${B.names.length} submitted</div>
+ ${B.names.map((n,i)=>`<label class="ck${VK[i]?' done':''}"><input type="checkbox" data-vk="${i}"${VK[i]?' checked':''}><span>${esc(n)}<small>${VK[i]?'Submitted — screenshot the confirmation':'Not submitted yet'}</small></span></label>`).join('')}
+ <div class="btns"><a href="${esc(VISA.cardUrl)}" target="_blank" rel="noopener">Open the official ${esc(VISA.card)} site</a></div>
+ <p class="sub" style="margin-top:8px">Official site: <b>${esc(VISA.cardUrl.replace('https://',''))}</b> — it's free. Ignore look-alike sites that charge a fee.</p></div>
+ <div class="card"><h3>Step by step</h3><ol class="vsteps">${VISA.steps.map(([h,p])=>`<li><b>${esc(h)}</b><br><span>${esc(p)}</span></li>`).join('')}</ol></div></div>
+ <div class="card" style="margin-top:18px"><h3>Good to know</h3><div class="rows">${VISA.notes.map(([h,p,c])=>`<div class="warn ${c||'b'}"><h4>${esc(h)}</h4><p>${esc(p)}</p></div>`).join('')}</div></div>
+ <p class="sub" style="margin-top:14px">Checked ${esc(VISA.checked)} for <b>Singapore passports</b>. Other passports have different rules. Entry rules can change — check the official links again a week before you fly.</p>
+ <div class="btns">${VISA.src.map(([l,u])=>`<a class="alt" href="${esc(u)}" target="_blank" rel="noopener">${esc(l)}</a>`).join('')}</div>`}
+$('visaWrap').addEventListener('change',e=>{const c=e.target.closest('input[data-vk]');if(!c)return;VK[c.dataset.vk]=c.checked;LS.set('visa',VK);renderVisa()});
+renderVisa();
+// ---------- live location (blue dot on both maps) ----------
+const LOC={on:!!LS.get('liveloc',false),pos:null,acc:0,watch:null,err:'',at:0,centred:false};
+const hav=(a,b)=>{const R=6371,r=x=>x*Math.PI/180,dl=r(b[0]-a[0]),dn=r(b[1]-a[1]),h=Math.sin(dl/2)**2+Math.cos(r(a[0]))*Math.cos(r(b[0]))*Math.sin(dn/2)**2;return 2*R*Math.asin(Math.sqrt(h))};
+const kmTxt=k=>k<1?Math.round(k*1000)+' m':k<10?k.toFixed(1)+' km':Math.round(k)+' km';
+function locStart(){LOC.err='';if(!navigator.geolocation){LOC.err='This browser can’t share your location.';locUI();return}
+ if(LOC.watch!=null)navigator.geolocation.clearWatch(LOC.watch);
+ LOC.watch=navigator.geolocation.watchPosition(p=>{const first=!LOC.pos;LOC.pos=[+p.coords.latitude.toFixed(6),+p.coords.longitude.toFixed(6)];LOC.acc=Math.round(p.coords.accuracy||0);LOC.at=Date.now();LOC.err='';LOC.asking=false;locDraw(first&&D.days.some(d=>d.stops.some(x=>x.ll&&hav(LOC.pos,x.ll)<200)));locUI();if(first&&cur>=0)show(cur,sel)},
+  e=>{LOC.asking=false;LOC.err=e.code===1?`You tapped Block (or the device has Location off). Follow the steps below for ${LHELP[BR][0]}, then turn it on again.`:e.code===3?'Still looking for a GPS fix… move near a window or outside.':'Couldn’t get your location right now.';locUI()},{enableHighAccuracy:true,maximumAge:10000,timeout:30000})}
+function locStop(){if(LOC.watch!=null&&navigator.geolocation)navigator.geolocation.clearWatch(LOC.watch);LOC.watch=null;LOC.pos=null;LOC.err='';LOC.centred=false;locDraw();locUI();if(cur>=0)show(cur,sel)}
+function locDraw(centre){REAL.maps.forEach(m=>{if(!m._v4.loc)m._v4.loc=L.layerGroup().addTo(m);const g=m._v4.loc;g.clearLayers();if(!LOC.pos)return;
+ if(LOC.acc&&LOC.acc<5000)L.circle(LOC.pos,{radius:LOC.acc,color:'#1a73e8',weight:1,fillColor:'#1a73e8',fillOpacity:.12,interactive:false}).addTo(g);
+ L.marker(LOC.pos,{icon:L.divIcon({className:'lpinw',html:'<span class="medot"></span>',iconSize:[22,22],iconAnchor:[11,11]}),zIndexOffset:2000}).bindTooltip('You are here').addTo(g);
+ if(centre)m.setView(LOC.pos,Math.max(m.getZoom(),15))})}
+function locTarget(){if(cur<0)return null;const d=D.days[cur],st=d.stops.filter(s=>s.ll&&!s.off);if(!st.length)return null;
+ if(d.date===todayStr){const nm=nowMin();return st.find(s=>toMin(s.t)>=nm)||null}return d.stops[sel]&&d.stops[sel].ll&&!d.stops[sel].off?d.stops[sel]:st[0]}
+function locUI(){document.querySelectorAll('.locbar').forEach(el=>{const on=LOC.watch!=null;let msg='';
+ if(!on)msg='<span class="sub">Turn on to see where you are on the map, how far your next stop is, and directions from right here.</span>';
+ else if(LOC.err)msg=`<span class="sub" style="color:var(--red)">${esc(LOC.err)}</span>`;
+ else if(!LOC.pos)msg='<span class="sub">Finding you…</span>';
+ else{const t=locTarget(),age=Math.round((Date.now()-LOC.at)/1000),h=cur>=0?homeInfo(D.days[cur]):null;
+  msg=`<span class="sub">Live · ±${LOC.acc} m · updated ${age<10?'just now':age+' s ago'}</span>`+(t?`<span>${D.days[cur].date===todayStr?'Next stop':'Selected stop'}: <b>${esc(t.place)}</b> — ${kmTxt(hav(LOC.pos,t.ll))} away</span><a href="${esc(gDir(llS(LOC.pos),llS(t.ll),'transit'))}" target="_blank" rel="noopener">Transit from here</a><a href="${esc(gDir(llS(LOC.pos),llS(t.ll),'walking'))}" target="_blank" rel="noopener">Walk from here</a>`:'')+(h&&h.hLL?`<a href="${esc(gDir(llS(LOC.pos),llS(h.hLL),'transit'))}" target="_blank" rel="noopener">Back to hotel from here</a>`:'')}
+ el.innerHTML=`<button type="button" class="bt sm${on?'':' alt'}" data-loc="t" aria-pressed="${on}">${on?'Live location: on':'Show my live location'}</button>${on&&LOC.pos&&REAL.maps.length?'<button type="button" class="bt alt sm" data-loc="c">Centre on me</button>':''}${msg}`})}
+function locBars(){[['mapbox','afterend'],['mWrap','afterend']].forEach(([id,w])=>{const h=$(id);if(h&&!(h.nextElementSibling&&h.nextElementSibling.classList.contains('locbar')))h.insertAdjacentHTML(w,'<div class="locbar" role="group" aria-label="Live location"></div>')});locUI()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-loc]');if(!b)return;
+ if(b.dataset.loc==='t'){if(LOC.watch!=null){LS.set('liveloc',false);locStop()}else{LS.set('liveloc',true);locStart();locUI()}}
+ if(b.dataset.loc==='c'&&LOC.pos)locDraw(true)});
+const _dmL=drawMap;drawMap=function(){_dmL();if(REAL.maps.length)locDraw(false);locUI()};
+const _dbL=drawBig;drawBig=function(f){_dbL(f);locDraw(false)};
+locBars();if(LOC.on)locStart();setInterval(()=>{if(LOC.watch!=null)locUI()},15000);
+// ---------- location permission help (Chrome, Edge, iPhone, Android) ----------
+const UA=navigator.userAgent,BR=/Edg\//.test(UA)?'edge':/SamsungBrowser/.test(UA)?'samsung':/iPhone|iPad|iPod/.test(UA)?'ios':/Android/.test(UA)?'android':/Chrome\//.test(UA)?'chrome':/Safari\//.test(UA)?'safari':'other';
+const LHELP={chrome:['Chrome on a computer','Click the icon at the left of the address bar (tune / lock icon) → Site settings → Location → Allow. Then reload the page and turn live location on.'],
+ edge:['Microsoft Edge','Click the lock icon at the left of the address bar → Permissions for this site → Location → Allow. Then reload and turn live location on. Also check Windows Settings → Privacy & security → Location is on.'],
+ android:['Chrome on Android','Tap ⋮ → Settings → Site settings → Location → make sure it is on, and remove this page from “Blocked”. Also turn on Location in your phone’s quick settings.'],
+ samsung:['Samsung Internet','Tap ≡ → Settings → Sites and downloads → Site permissions → Location → allow this page. Turn on Location in quick settings.'],
+ ios:['iPhone / iPad (Safari or Chrome)','Settings → Privacy & Security → Location Services → On → Safari Websites (or Chrome) → While Using the App. Then in Safari tap “aA” → Website Settings → Location → Allow, and reload.'],
+ safari:['Safari on Mac','Safari → Settings → Websites → Location → set this page to Allow. Also System Settings → Privacy & Security → Location Services → Safari on.'],
+ other:['Your browser','Open the site settings from the address bar and set Location to Allow, then reload.']};
+async function permState(){try{if(navigator.permissions&&navigator.permissions.query)return (await navigator.permissions.query({name:'geolocation'})).state}catch(e){}return 'unknown'}
+function locHelp(open){const order=[BR,...Object.keys(LHELP).filter(k=>k!==BR)];
+ return `<details class="lochelp"${open?' open':''}><summary>How to allow location on ${esc(LHELP[BR][0])}${BR==='other'?'':' (and other browsers)'}</summary><ul>${order.map((k,i)=>`<li${i?'':' class="me"'}><b>${esc(LHELP[k][0])}${i?'':' — this browser'}</b><br>${esc(LHELP[k][1])}</li>`).join('')}</ul>
+ <p class="sub">Phones only allow location on pages opened from a secure web address (https://). A file opened straight from the phone’s storage usually can’t use it — put the v4 folder on a free host such as Netlify Drop or GitHub Pages and open that link on your phone.</p></details>`}
+const _locStart=locStart;
+locStart=async function(){if(!window.isSecureContext){LOC.watch=-1;LOC.err='This page isn’t on a secure address, so the browser won’t share location. Open it from an https:// link (see help below).';locUI();return}
+ const st=await permState();LOC.perm=st;if(st==='denied'){LOC.watch=-1;LOC.err=`Location is blocked for this page in ${LHELP[BR][0]}. Follow the steps below to allow it, then turn it on again.`;locUI();return}
+ if(st==='prompt'||st==='unknown'){LOC.asking=true;locUI()}_locStart()};
+const _locStop=locStop;locStop=function(){if(LOC.watch===-1)LOC.watch=null;_locStop()};
+const _locUI=locUI;locUI=function(){_locUI();const bad=LOC.watch!=null&&(LOC.err||!LOC.pos);
+ document.querySelectorAll('.locbar').forEach(el=>{if(LOC.asking&&!LOC.pos&&!LOC.err)el.insertAdjacentHTML('beforeend','<span class="locask">Your browser will now ask to use your location — tap <b>Allow</b> (on a phone choose “While using” / “Allow this time”).</span>');
+  if(!LOC.pos)el.insertAdjacentHTML('beforeend',locHelp(bad&&!!LOC.err))})};
+try{navigator.permissions&&navigator.permissions.query({name:'geolocation'}).then(p=>{p.onchange=()=>{LOC.perm=p.state;if(p.state==='granted'&&LOC.watch===-1){LOC.watch=null;locStart()}else locUI()}})}catch(e){}
+// ---------- step-by-step public transport (exits, line, live times) ----------
+function legEnds(d,l){const lt=toMin(l.t),st=d.stops.filter(s=>!s.off&&s.ll);let a=null,b=null;
+ for(const s of st){if(toMin(s.t)<lt)a=s;else if(!b)b=s}
+ const hotel=x=>/^(hotel|your hotel)$/i.test(String(x).trim())?hotelLoc(d):null;
+ return {aLL:hotel(l.fr)||(a&&a.ll),bLL:hotel(l.to)||(b&&b.ll)}}
+const markX=t=>esc(t).replace(/(exits?\s*\d+[A-Za-z]?(?:\s*(?:\/|or|&amp;)\s*\d+)?|출구\s*\d+|\d+번\s*출구)/gi,'<mark class="exit">$1</mark>').replace(/\b(Line\s*\d+|Bus\s*[A-Z]?\d{2,4}|\b\d{3,4}\b(?=\s*(?:bus|\/|or|\)))|Red line|Blue line|Green line|Orange line|Brown line|Yellow line|Purple)/gi,'<b class="lnb">$1</b>');
+function liveBoards(mode){const m=String(mode||''),a=[];
+ if(CFG.cc==='kr'){if(/KTX|SRT|ITX|Korail|train/i.test(m))a.push(['Korail live train times','https://www.letskorail.com/']);if(/AREX/i.test(m))a.push(['AREX timetable','https://www.arex.or.kr/']);
+  if(/Line|Metro|subway/i.test(m))a.push(['Subway arrivals (KakaoMap)','https://map.kakao.com/'])}
+ else{if(/HSR/i.test(m))a.push(['THSR live timetable','https://www.thsrc.com.tw/en/TimeTable/SearchResult']);if(/TRA|Pingxi|train/i.test(m)&&!/HSR/i.test(m))a.push(['TRA live times','https://www.railway.gov.tw/tra-tip-web/tip']);
+  if(/MRT|line|Airport MRT/i.test(m))a.push(['Taipei Metro route & exits','https://web.metro.taipei/pages/en/']);if(/bus|7329|7322|849|1062|788|R30|255/i.test(m))a.push(['Taipei eBus live arrivals','https://ebus.gov.taipei/'])}
+ return a}
+function exactRoute(fr,to,aLL,bLL){const a=[];
+ if(CFG.cc==='kr'&&aLL&&bLL)a.push(['Exact route, exits & live arrivals (KakaoMap)',`https://map.kakao.com/link/by/publictransit/${enc(fr)},${aLL[0]},${aLL[1]}/${enc(to)},${bLL[0]},${bLL[1]}`]);
+ a.push([CFG.cc==='kr'?'Same route in Google Maps':'Exact route, exits & next departures (Google Maps)',gDir(aLL?llS(aLL):fr+', '+CFG.ctry,bLL?llS(bLL):to+', '+CFG.ctry,'transit')]);return a}
+function legSteps(d,l){const fr=plc(l.fr,d),to=plc(l.to,d),{aLL,bLL}=legEnds(d,l),walk=/^walk/i.test(l.mode);const arr=fmtT(toMin(l.t)+(+l.min||0));
+ const ex=(String(l.how)+' '+String(l.tip)).match(/exits?\s*\d+[A-Za-z]?|출구\s*\d+|\d+번\s*출구/gi);
+ const steps=walk?[`Leave <b>${esc(fr)}</b> at ${esc(l.t)} and walk to <b>${esc(to)}</b> (~${l.min} min).`,markX(l.how)]
+  :[`Leave <b>${esc(fr)}</b> by <b>${esc(l.t)}</b>.`,
+    `Take <b>${markX(l.mode)}</b>${l.how?` — ${markX(l.how)}`:''}.`,
+    l.fare?`Pay with <b>${esc(l.pay||'card')}</b>: ${MON(l.fare)} · ${sgd(l.fare)} per person${N>1?` (${MON(l.fare*N)} for ${N})`:''}.`:`Pay: ${esc(l.pay&&l.pay!=='-'?l.pay:'free')}.`,
+    `Arrive about <b>${esc(arr)}</b> at <b>${esc(to)}</b>${ex?` — use <mark class="exit">${esc(ex[ex.length-1])}</mark>`:' — check the exit in the route link below'}.`];
+ if(l.tip)steps.push(`<span class="sub">Tip: ${markX(l.tip)}</span>`);
+ return `<ol class="lstep">${steps.map(x=>`<li>${x}</li>`).join('')}</ol><div class="lvl">${lk(walk?[['Walking route',gDir(aLL?llS(aLL):fr+', '+CFG.ctry,bLL?llS(bLL):to+', '+CFG.ctry,'walking')]]:exactRoute(fr,to,aLL,bLL).concat(liveBoards(l.mode)))}</div>`}
+const _renderLegs2=renderLegs;
+renderLegs=function(){_renderLegs2();const rows=$('legs').querySelectorAll('tbody tr');const list=cur<0?D.days.flatMap((d,k)=>d.legs.filter(l=>CFG.main.test(l.mode)).map(l=>[d,l])):D.days[cur].legs.map(l=>[D.days[cur],l]);
+ list.forEach(([d,l],i)=>{const td=rows[i]&&rows[i].cells[2];if(td)td.insertAdjacentHTML('beforeend',`<details class="lsteps"><summary>Step by step: exits &amp; live times</summary>${legSteps(d,l)}</details>`)})};
+const _renderDetail2=renderDetail;
+renderDetail=function(){_renderDetail2();if(cur<0)return;const d=D.days[cur],s=d.stops[sel];if(!s)return;const l=legFor(d,s),box=$('detail').querySelector('.leg');
+ if(l&&box&&!/^walk/i.test(l.mode)&&toMin(s.t)-toMin(l.t)<=240)box.insertAdjacentHTML('beforeend',`<details class="lsteps" open><summary>Step by step: exits &amp; live times</summary>${legSteps(d,l)}</details>`)};
+
+// ---------- between stops: public transport vs taxi vs walk (time + cost) ----------
+const TAXI=CFG.taxi;
+function hopEst(a,b,leg){const km=hav(a.ll,b.ll),road=km*1.35,o={km,road};
+ o.walk=road<=3?Math.max(2,Math.round(road/4.5*60)):null;
+ o.taxiMin=Math.round(4+road/(road>15?55:22)*60);o.taxiFare=Math.round((TAXI.base+Math.max(0,road-TAXI.baseKm)*TAXI.perKm)/TAXI.rnd)*TAXI.rnd;o.taxiOk=road<=90;
+ const pt=leg&&!/^(walk|taxi)$/i.test(String(leg.mode).trim())?leg:null;
+ o.pt=pt?{min:+pt.min||0,mode:pt.mode,planned:true,fare:pt.fare}:road<1.2||road>150?null:{min:Math.round(10+road/(road>30?60:20)*60),mode:'Bus / subway',planned:false,fare:0};
+ return o}
+function legBetween(d,a,b){const ta=toMin(a.t),tb=toMin(b.t),tok=x=>String(x||'').toLowerCase().split(/[^a-z0-9]+/).filter(w=>w.length>2&&!/^(the|and|station|stn|street|market|old)$/.test(w));
+ const road=hav(a.ll,b.ll)*1.35,ok=l=>{const m=+l.min||0;if(!m)return false;const v=road/(m/60);return road<1.2?false:v>=1.5&&v<=330};
+ const bt=new Set(tok(b.place+' '+b.what)),c=d.legs.filter(l=>{const t=toMin(l.t);return t>=ta-5&&t<=tb&&ok(l)});if(!c.length)return null;
+ const sc=l=>tok(l.to).filter(w=>bt.has(w)).length;let best=null,bs=-1;c.forEach(l=>{const v=sc(l)*10+(toMin(l.t)<tb?1:0);if(v>=bs){bs=v;best=l}});return best}
+function hopHTML(d,a,b){const leg=legBetween(d,a,b),o=hopEst(a,b,leg),A=llS(a.ll),Bq=llS(b.ll);const fast=[o.pt&&['pt',o.pt.min],o.taxiOk&&['taxi',o.taxiMin],o.walk&&['walk',o.walk]].filter(Boolean).sort((x,y)=>x[1]-y[1])[0];
+ const opt=(k,html)=>`<span class="hopt${fast&&fast[0]===k?' best':''}">${html}</span>`;
+ return `<div class="hop"><div class="hopl">${kmTxt(o.km)} to ${esc(b.place)}</div><div class="hopo">
+ ${o.pt?opt('pt',`<b>${o.pt.planned?esc(o.pt.mode):'Bus / subway'}</b> ~${o.pt.min} min${o.pt.fare?` · ${MON(o.pt.fare)} pp`:''}${o.pt.planned?'':' <i>(est.)</i>'}`):''}
+ ${o.taxiOk?opt('taxi',`<b>Taxi</b> ~${o.taxiMin} min · ~${MON(o.taxiFare)} (${sgd(o.taxiFare)})${N>1?` · ${sgd(o.taxiFare/Math.min(N,4))} each`:''}`):''}
+ ${o.walk?opt('walk',`<b>Walk</b> ~${o.walk} min · free`):''}</div>
+ <div class="hopk"><a href="${esc(gDir(A,Bq,'transit'))}" target="_blank" rel="noopener">Live transit time</a><a href="${esc(gDir(A,Bq,'driving'))}" target="_blank" rel="noopener">Taxi time with traffic</a>${CFG.taxiApp?`<a href="${esc(CFG.taxiApp[1])}" target="_blank" rel="noopener">${esc(CFG.taxiApp[0])}</a>`:''}</div></div>`}
+const _showH=show;
+show=function(i,s){_showH(i,s);if(cur<0)return;const d=D.days[cur],btns=[...$('list').querySelectorAll('.stop[data-s]')];let prev=null;
+ btns.forEach(bn=>{const st=d.stops[+bn.dataset.s];if(!st||st.off||!st.ll)return;if(prev&&!(prev.ll[0]===st.ll[0]&&prev.ll[1]===st.ll[1]))bn.insertAdjacentHTML('beforebegin',hopHTML(d,prev,st));prev=st})};
+const _renderDetailH=renderDetail;
+renderDetail=function(){_renderDetailH();if(cur<0)return;const d=D.days[cur],s=d.stops[sel];if(!s||!s.ll)return;const prev=d.stops.slice(0,sel).filter(x=>!x.off&&x.ll).pop();if(!prev||(prev.ll[0]===s.ll[0]&&prev.ll[1]===s.ll[1]))return;
+ $('detail').querySelector('.facts')?.insertAdjacentHTML('afterend',`<div class="hopd"><b>Ways to get here from ${esc(prev.place)}</b>${hopHTML(d,prev,s)}</div>`)};
+// ---------- useful apps ----------
+const APPS=[["Getting around", [["Google Maps", "Google LLC", "Works very well in Taiwan: MRT, bus and walking routes with live Taipei bus times.", true, "Google Maps", ""], ["Bus+", "Bus+ (公車動態)", "Live arrival times for buses all over Taiwan, including 1062 (Jiufen) and 849 (Wulai).", true, "Bus+ 公車動態", ""], ["Taipei Metro Go", "Taipei Rapid Transit Corporation", "Official MRT app: route planner, station exits and service alerts.", false, "台北捷運Go", ""], ["T Express", "Taiwan High Speed Rail", "Official HSR app: book Taipei ↔ Chiayi / Taichung seats and show your ticket.", false, "T Express THSR", ""], ["Taiwan Railway e-booking", "Taiwan Railway Corporation", "TRA train times and tickets (Ruifang, Pingxi Line connections).", false, "台鐵e訂通", ""], ["55688 Taiwan Taxi", "Taiwan Taxi", "Call a licensed taxi — handy back from night markets.", false, "55688 Taiwan Taxi", ""], ["Uber", "Uber", "Works in Taipei and Taichung; pays by card, English app.", true, "Uber", ""]]], ["Money & bookings", [["Klook", "Klook", "Your eSIM, HSR, Taipei 101 and Sun Moon Lake tour vouchers from this plan.", true, "Klook", "https://www.klook.com/en-SG/"], ["Trip.com", "Trip.com", "Jiufen and Alishan tour options from this plan.", false, "Trip.com", "https://sg.trip.com/"], ["LINE", "LINE Corporation", "Taiwan’s main chat app — hotels, tour guides and some restaurants use it to message you.", false, "LINE", ""]]], ["Language & weather", [["Google Translate", "Google LLC", "Camera translation for menus and signs; download Chinese (Traditional) for offline use.", true, "Google Translate", ""], ["CWA Weather", "Central Weather Administration", "Official forecasts and warnings — check Alishan and Cingjing before the mountain days.", false, "生活氣象", ""]]]];
+let AI=LS.get('apps',{});
+const ios=q=>`https://apps.apple.com/sg/search?term=${enc(q)}`,gp=q=>`https://play.google.com/store/search?q=${enc(q)}&c=apps`;
+const isIOS=/iPhone|iPad|iPod/.test(navigator.userAgent),isAnd=/Android/.test(navigator.userAgent);
+function renderApps(){const el=$('appsWrap');if(!el)return;const all=APPS.flatMap(g=>g[1]),must=all.filter(a=>a[3]),got=all.filter(a=>AI[a[0]]).length;
+ el.innerHTML=`<div class="tiles"><div class="tile"><small>Installed</small><b>${got} / ${all.length}</b><span>tick as you install</span></div><div class="tile${must.some(a=>!AI[a[0]])?' bad':''}"><small>Must-haves left</small><b>${must.filter(a=>!AI[a[0]]).length}</b><span>${esc(must.filter(a=>!AI[a[0]]).map(a=>a[0]).join(', ')||'all done')}</span></div></div>
+ ${APPS.map(([g,list])=>`<h3 style="margin:24px 0 10px;font-size:20px">${esc(g)}</h3><div class="apps">${list.map(([n,dev,why,must,q,site])=>`<div class="app${AI[n]?' got':''}"><div class="apph"><span class="appi" style="background:${esc(appCol(n))}">${esc(n.replace(/[^A-Za-z0-9]/g,'').slice(0,2))}</span><div><b>${esc(n)}</b>${must?'<span class="pill" style="background:#f2545b;color:#fff">Must-have</span>':''}<br><span class="sub">by ${esc(dev)}</span></div></div>
+  <p>${esc(why)}</p><div class="btns">${!isAnd?`<a href="${esc(ios(q||n))}" target="_blank" rel="noopener">App Store</a>`:''}${!isIOS?`<a class="${isAnd?'':'alt'}" href="${esc(gp(q||n))}" target="_blank" rel="noopener">Google Play</a>`:''}${site?`<a class="alt" href="${esc(site)}" target="_blank" rel="noopener">Website</a>`:''}</div>
+  <label class="ck" style="border:0;padding:6px 0 0"><input type="checkbox" data-app="${esc(n)}"${AI[n]?' checked':''}><span>Installed${AI[n]?' — sign in / set up before you fly':''}</span></label></div>`).join('')}</div>`).join('')}
+ <p class="sub" style="margin-top:18px">The store buttons open a search — install the app whose developer matches the “by” name above. Set up sign-ins (and add a card where needed) while you still have home Wi-Fi.</p>`}
+function appCol(n){let h=0;for(const c of n)h=(h*31+c.charCodeAt(0))%360;return `hsl(${h} 55% 42%)`}
+$('appsWrap').addEventListener('change',e=>{const c=e.target.closest('input[data-app]');if(!c)return;AI[c.dataset.app]=c.checked;LS.set('apps',AI);renderApps()});
+renderApps();
+// ---------- restaurant menus: what to order, with quantities ----------
+const MENU=[["din tai fung|鼎泰豐|kao chi|高記|xiao long|小籠", [["Pork soup dumplings (10)", "小籠包", 280], ["Crab & pork soup dumplings (10)", "蟹粉小籠包", 480], ["Pork-chop fried rice", "排骨蛋炒飯", 290], ["Shrimp shumai", "蝦仁燒賣", 330], ["Stir-fried greens", "炒青菜", 260], ["Hot & sour soup", "酸辣湯", 140], ["Wontons in chilli oil", "紅油抄手", 230]]], ["beef noodle|牛肉麵|liu shandong|lin dong|yongkang", [["Braised beef noodle soup", "紅燒牛肉麵", 250], ["Clear-broth beef noodles", "清燉牛肉麵", 280], ["Extra beef tendon", "加牛筋", 60], ["Side dishes", "小菜", 40], ["Blanched greens", "燙青菜", 60]]], ["soy milk|豆漿|breakfast|早餐|美而美|fu hang|阜杭|yonghe|永和|danbing|turnip", [["Soy milk (hot or cold)", "豆漿", 30], ["Thick egg flatbread", "厚餅夾蛋", 45], ["Flatbread with cruller", "燒餅油條", 50], ["Egg crepe", "蛋餅", 35], ["Sticky rice roll", "飯糰", 45], ["Turnip cake", "蘿蔔糕", 35], ["Milk tea", "奶茶", 30]]], ["turkey|火雞|chicken rice|雞肉飯|pen shui|噴水|liu li|劉里長", [["Turkey rice", "火雞肉飯", 50], ["Sliced turkey rice", "火雞肉片飯", 60], ["Miso soup", "味噌湯", 25], ["Braised egg", "滷蛋", 15], ["Blanched greens", "燙青菜", 40]]], ["fish head|魚頭|lin cong", [["Fish-head casserole", "沙鍋魚頭", 400], ["Rice", "白飯", 15], ["Braised pork rice", "魯肉飯", 40]]], ["taro|芋圓|芋仔|teahouse|茶坊|a-mei|阿妹|tea", [["Taro & sweet-potato balls", "芋圓", 60], ["Tea set (per person)", "茶套餐", 350], ["Tea snacks", "茶點", 150], ["Fish-ball soup", "魚丸湯", 50]]], ["atayal|aboriginal|原住民|bamboo|竹筒|boar|山豬|wulai|烏來|ita thao|伊達邵|thao|taiya|泰雅", [["Bamboo-tube rice", "竹筒飯", 100], ["Wild-boar sausage", "山豬肉香腸", 60], ["Millet wine", "小米酒", 150], ["Mountain greens", "山野菜", 150], ["Grilled lake fish", "烤奇力魚", 200], ["Lake shrimp", "湖蝦", 200]]], ["night market|夜市|ningxia|寧夏|raohe|饒河|shilin|士林|oyster|蚵仔|wenhua|文化|pepper|胡椒", [["Oyster omelette", "蚵仔煎", 80], ["Braised pork rice", "魯肉飯", 40], ["Pepper bun", "胡椒餅", 60], ["Stinky tofu", "臭豆腐", 70], ["Giant fried chicken cutlet", "大雞排", 90], ["Sausage in sticky-rice bun", "大腸包小腸", 70], ["Bubble tea", "珍珠奶茶", 60]]], ["chun shui|春水堂|bubble", [["Bubble milk tea", "珍珠奶茶", 95], ["Kung-fu noodles", "功夫麵", 120], ["Braised tofu", "滷豆干", 60]]], ["ji guang|繼光|fried chicken", [["Popcorn chicken", "香雞", 70], ["Chicken cutlet", "雞排", 90], ["Bubble tea", "珍珠奶茶", 60]]], ["shifen|十分|pingxi|平溪|wing|雞翅|old street|老街|jiufen|九份", [["Stuffed chicken wing", "雞翅包飯", 80], ["Grilled sausage", "烤香腸", 40], ["Peanut ice-cream roll", "花生捲冰淇淋", 50], ["Fish-ball soup", "魚丸湯", 50], ["Taro balls", "芋圓", 60]]], ["alishan|阿里山|wasabi|山葵", [["Mountain-vegetable set meal", "山菜套餐", 250], ["Bento", "便當", 150], ["Wasabi sausage", "山葵香腸", 50], ["High-mountain oolong tea", "高山烏龍茶", 150]]], ["bento|便當|hsr|railway|台鐵|station|車站|mos|摩斯|starbucks|星巴克|bakery|麵包|7-eleven|food court|美食街|101|breeze|微風", [["Pork-chop bento", "排骨便當", 90], ["Chicken-leg bento", "雞腿便當", 110], ["Tea egg", "茶葉蛋", 15], ["Rice burger", "米漢堡", 90], ["Coffee", "咖啡", 120], ["Beef noodles (food court)", "牛肉麵", 220]]], [".", [["Braised pork rice", "魯肉飯", 40], ["Beef noodle soup", "牛肉麵", 220], ["Blanched greens", "燙青菜", 50], ["Bubble tea", "珍珠奶茶", 60]]]].map(([re,items])=>[new RegExp(re,'i'),items]);
+let ORD=LS.get('orders',{});
+const menuFor=(...t)=>{const s=t.filter(Boolean).join(' ');const m=MENU.find(([re])=>re.test(s));return m?m[1]:MENU[MENU.length-1][1]};
+const ordKey=(di,mi,k)=>`${di}-${mi}-${k}`;
+const ordTot=(items,o)=>items.reduce((a,it,i)=>a+(+(o&&o.q&&o.q[i])||0)*it[2],0);
+function menuHTML(di,mi,k,r){const items=menuFor(r.n,r.ko,r.dish),key=ordKey(di,mi,k),o=ORD[key]||{q:{}},tot=ordTot(items,o),n=Object.values(o.q||{}).reduce((a,v)=>a+(+v||0),0);
+ return `<details class="menu"${n?' open':''}><summary>Menu: what to order${n?` · ${n} item${n>1?'s':''} · ${MON(tot)}`:''}</summary><div class="mrows">${items.map((it,i)=>{const q=+(o.q[i]||0);return `<div class="mrow${q?' on':''}"><div><b>${esc(it[0])}</b> <span lang="${CFG.cc==='kr'?'ko':'zh-Hant'}" class="mko">${esc(it[1])}</span><br><span class="sub">${MON(it[2])} · ${sgd(it[2])}</span></div><div class="qty" role="group" aria-label="Quantity of ${esc(it[0])}"><button type="button" data-mq="${key}|${i}|-1" aria-label="One less">−</button><span>${q}</span><button type="button" data-mq="${key}|${i}|1" aria-label="One more">+</button></div></div>`}).join('')}</div>
+ ${n?`<div class="mtot"><b>Your order: ${MON(tot)} (${sgd(tot)})</b>${N>1?` · ${MON(tot/N)} (${sgd(tot/N)}) per person`:''}</div>`:`<p class="sub" style="margin:6px 0 0">Tap + on the dishes you want — quantities are for the whole group of ${N}.</p>`}
+ <div class="ctl" style="margin-top:8px"><button type="button" class="bt sm" data-mshow="${key}"${n?'':' disabled'}>Show order to staff</button>${n?`<label class="ck" style="border:0;padding:0;min-height:0"><input type="checkbox" data-muse="${key}"${o.use?' checked':''}><span>Use as this meal’s cost in my plan</span></label><button type="button" class="bt alt sm" data-mclr="${key}">Clear</button>`:''}</div>
+ <p class="sub" style="margin:4px 0 0">Typical dishes and prices (approx., Dec 2026) — menus and prices vary.</p></details>`}
+const _renderFoodM=renderFood;
+renderFood=function(){_renderFoodM();$('fdMeals').querySelectorAll('.meal').forEach((card,mi)=>{const o=mealOpts(fdDay,mi);if(!o)return;
+ card.querySelectorAll('.ropt').forEach((ro,k)=>{const r=o[k];if(r)ro.insertAdjacentHTML('beforeend',menuHTML(fdDay,mi,k,r))})})};
+$('fdMeals').addEventListener('click',e=>{const q=e.target.closest('[data-mq]'),sh=e.target.closest('[data-mshow]'),cl=e.target.closest('[data-mclr]');
+ if(q){const [key,i,dv]=q.dataset.mq.split('|');const o=ORD[key]=ORD[key]||{q:{}};o.q[i]=Math.max(0,(+o.q[i]||0)+(+dv));if(!o.q[i])delete o.q[i];if(!Object.keys(o.q).length)delete ORD[key];LS.set('orders',ORD);if(ORD[key]?.use||(!ORD[key]))applyAll();renderFood()}
+ if(cl){delete ORD[cl.dataset.mclr];LS.set('orders',ORD);applyAll();renderFood()}
+ if(sh){const [di,mi,k]=sh.dataset.mshow.split('-').map(Number),r=mealOpts(di,mi)[k],items=menuFor(r.n,r.ko,r.dish),o=ORD[sh.dataset.mshow];
+  $('bigK').innerHTML=`<div class="bigord">${items.map((it,i)=>+o.q[i]?`<div>${esc(it[1])} × ${+o.q[i]}</div>`:'').join('')}</div>`;$('bigE').textContent=`${CFG.cc==='kr'?'이렇게 주문할게요. 감사합니다!':'我要點這些，謝謝！'} · ${r.ko||r.n}`;$('bigPh').hidden=false;$('bigX').focus()}});
+$('fdMeals').addEventListener('change',e=>{const u=e.target.closest('[data-muse]');if(!u)return;const o=ORD[u.dataset.muse];if(o){o.use=u.checked;LS.set('orders',ORD);applyAll();renderFood();flash(u.checked?'Meal cost in your plan now uses your order.':'Back to the typical price for this meal.')}});
+const _applyPicksM=applyPicks;
+applyPicks=function(d,di){_applyPicksM(d,di);MEALS.forEach((m,mi)=>{const k=FP[di+'-'+mi]??0;if(k<0)return;const o=ORD[ordKey(di,mi,k)];if(!o||!o.use)return;const st=d.stops.find(s=>s.type===m&&!s.cid&&!s.off);if(!st)return;
+ const r=(mealOpts(di,mi)||[])[k];if(!r)return;const t=ordTot(menuFor(r.n,r.ko,r.dish),o);d.cost+=t-st.krw;st.krw=t;st.notes=(st.notes?st.notes+' · ':'')+'Cost from your menu order'})};
+const _renderDetailM=renderDetail;
+renderDetail=function(){_renderDetailM();if(cur<0)return;const s=D.days[cur].stops[sel];if(!s||!['Breakfast','Lunch','Dinner','Cafe','Night'].includes(s.type)||s.off)return;
+ const items=menuFor(s.what,s.place);$('detail').querySelector('.facts')?.insertAdjacentHTML('afterend',`<div class="hopd"><b>What to order here</b><div class="mchips">${items.map(it=>`<span class="hopt"><b>${esc(it[0])}</b> <span class="mko">${esc(it[1])}</span> · ${MON(it[2])} (${sgd(it[2])})</span>`).join('')}</div><p class="sub" style="margin:4px 0 0">Approx. prices. Pick quantities and get a “show to staff” card on the Restaurants tab.</p></div>`)};
 
 applyAll();
 const h=location.hash.match(/^#day-(\d+)$/);
