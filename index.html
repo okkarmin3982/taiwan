@@ -167,6 +167,15 @@ h3 .stk6{width:1.6em;height:1.6em;font-size:16px}
 .kpi b{display:block;font:800 clamp(22px,2.6vw,30px)/1.1 "Gothic A1",sans-serif;white-space:nowrap}
 .kpi span{font-size:13px;opacity:.9}
 </style>
+<style>
+.top{padding-top:14px!important;padding-bottom:14px!important}
+.top h1{font-size:clamp(20px,2.4vw,26px)!important;line-height:1.2;margin:0}
+.top p{display:none}
+.kpis{display:flex!important;flex-wrap:wrap;gap:6px!important;margin-top:10px!important}
+.kpi{padding:4px 10px!important;border-radius:999px!important;display:flex;align-items:baseline;gap:6px}
+.kpi b{display:inline!important;font-size:15px!important}
+.kpi span{font-size:12px!important}
+</style>
 <header class="band top"><div class="wrap">
 <h1>Taipei · Jiufen · Alishan · Sun Moon Lake, 7 days</h1>
 <p>Your 8 – 14 Dec 2026 plan as a route map. Pick a day to see every stop, how to get there by public transport, and the Klook / Trip.com options for that day.</p>
@@ -1024,9 +1033,9 @@ mSvg.addEventListener('pointermove',e=>{if(!drag)return;ptrs.set(e.pointerId,e);
 const mUp=e=>{ptrs.delete(e.pointerId);if(drag&&drag.moved<6&&e.type==='pointerup'){const g=document.elementFromPoint(e.clientX,e.clientY)?.closest('g[data-m]');if(g){mSel=MS[+g.dataset.m];mDraw();mPopup()}}if(!ptrs.size)drag=null};
 mSvg.addEventListener('pointerup',mUp);mSvg.addEventListener('pointercancel',mUp);
 function mPopup(){const el=$('mPop');
- if(!mSel){if(mDayI>=0){const pts=mPts();const w=pts.slice(1,-1).slice(0,9).map(p=>p.ll.join(',')).join('|');el.innerHTML=`<h3>${esc(dayLbl(mDayI))} · ${esc(dayCity(D.days[mDayI]))}</h3><p style="margin:0">${pts.length} stops in order. Tap a numbered dot for details.</p>${pts.length>1?`<div class="btns"><a href="https://www.google.com/maps/dir/?api=1&origin=${pts[0].ll.join(',')}&destination=${pts[pts.length-1].ll.join(',')}${w?'&waypoints='+encodeURIComponent(w):''}" target="_blank" rel="noopener">Open today's route in Google Maps</a></div>`:''}`}else el.innerHTML='<p class="empty2" style="padding:6px 0;text-align:left">Tap a dot on the map to see the stop and open live directions.</p>';return}
+ if(!mSel){if(mDayI>=0){const pts=mPts();const w=pts.slice(1,-1).slice(0,9).map(p=>nmQ(p.place)).join('|');el.innerHTML=`<h3>${esc(dayLbl(mDayI))} · ${esc(dayCity(D.days[mDayI]))}</h3><p style="margin:0">${pts.length} stops in order. Tap a numbered dot for details.</p>${pts.length>1?`<div class="btns"><a href="https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(nmQ(pts[0].place))}&destination=${encodeURIComponent(nmQ(pts[pts.length-1].place))}${w?'&waypoints='+encodeURIComponent(w):''}" target="_blank" rel="noopener">Open today's route in Google Maps</a></div>`:''}`}else el.innerHTML='<p class="empty2" style="padding:6px 0;text-align:left">Tap a dot on the map to see the stop and open live directions.</p>';return}
  const s=mSel,dd=mDayI>=0?mDayI:s.di,ds=D.days[dd].stops.filter(x=>x.ll),ix=ds.findIndex(x=>x.place===s.place),prev=ix>0?ds[ix-1]:null;
- el.innerHTML=`<h3>${esc(s.place)}</h3><p style="margin:0">${s.days.map(i=>esc(dayLbl(i))).join(' · ')} — ${esc(s.t)} · ${esc(s.what)}</p>${s.notes?`<p class="sub" style="margin:4px 0 0">${esc(s.notes)}</p>`:''}<div class="btns"><a href="https://www.google.com/maps/search/?api=1&query=${s.ll.join(',')}" target="_blank" rel="noopener">Google Maps</a><a class="alt" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(s.place+' Taiwan')}" target="_blank" rel="noopener">Search by name</a>${prev?`<a class="alt" href="https://www.google.com/maps/dir/?api=1&origin=${prev.ll.join(',')}&destination=${s.ll.join(',')}&travelmode=transit" target="_blank" rel="noopener">Transit from previous stop</a>`:''}</div>`}
+ el.innerHTML=`<h3>${esc(s.place)}</h3><p style="margin:0">${s.days.map(i=>esc(dayLbl(i))).join(' · ')} — ${esc(s.t)} · ${esc(s.what)}</p>${s.notes?`<p class="sub" style="margin:4px 0 0">${esc(s.notes)}</p>`:''}<div class="btns"><a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(nmQ(s.place))}" target="_blank" rel="noopener">Google Maps</a>${prev?`<a class="alt" href="https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(nmQ(prev.place))}&destination=${encodeURIComponent(nmQ(s.place))}&travelmode=transit" target="_blank" rel="noopener">Transit from previous stop</a>`:''}</div>`}
 new ResizeObserver(()=>{if(curTab==='map')mDraw()}).observe($('mWrap'));
 
 // ---------- transport vs Klook ----------
@@ -1259,7 +1268,8 @@ $('dayTools').addEventListener('change',e=>{if(e.target.id==='pfT')PF[cur]=e.tar
 const plc=(n,d)=>{const x=String(n||'').trim();return /^(hotel|your hotel)$/i.test(x)&&d&&d.hotel&&d.hotel!=='-'?d.hotel:x};
 const gDir=(o,dst,mode)=>`https://www.google.com/maps/dir/?api=1&origin=${enc(o)}&destination=${enc(dst)}&travelmode=${mode||'transit'}`;
 const llS=ll=>ll?ll.join(','):'';
-function liveLinks(fr,to,frLL,toLL,mode){const o=frLL?llS(frLL):fr+', '+CFG.ctry,t=toLL?llS(toLL):to+', '+CFG.ctry;
+const nmQ=n=>{n=String(n||'').trim();return /taiwan|台灣|臺灣/i.test(n)?n:n+', Taiwan'};
+function liveLinks(fr,to,frLL,toLL,mode){const o=nmQ(fr),t=nmQ(to);
  const a=[[/walk/i.test(mode||'')?'Walking route':'Live times (Google Maps)',gDir(o,t,/walk/i.test(mode||'')?'walking':'transit')]];
  if(CFG.kakao)a.push(['KakaoMap route',`https://map.kakao.com/?sName=${enc(fr)}&eName=${enc(to)}`]);
  const bus=String(mode||'').match(/\b(?:bus|버스|公車)\s*([A-Z]?\d{2,4})|\b(\d{3,4})\b/i);if(bus&&CFG.busLive)a.push([`Bus ${bus[1]||bus[2]} arrivals`,CFG.busLive(bus[1]||bus[2])]);
@@ -1277,7 +1287,7 @@ function homeInfo(d){if(!d||!d.hotel||d.hotel==='-')return null;const act=d.stop
  return {last,hLL:hotelLoc(d),legs:d.legs.filter(l=>toMin(l.t)>=toMin(last.t))}}
 function homeCard(d){const h=homeInfo(d);if(!h)return '';const fr=h.last.place,to=d.hotel;
  return `<div class="home"><h4>After your last stop: back to the hotel</h4><p>From <b>${esc(h.last.what)}</b> (${esc(h.last.t)}) to <b>${esc(to)}</b>.</p>${h.legs.length?`<p class="sub" style="margin:4px 0">Planned: ${h.legs.map(l=>`${esc(l.t)} ${esc(l.mode)} — ${esc(l.how)}`).join(' · ')}</p>`:''}
- <div class="lvl">${lk(liveLinks(fr,to,h.last.ll,h.hLL,'transit'))}<a href="${esc(gDir(h.last.ll?llS(h.last.ll):fr+', '+CFG.ctry,h.hLL?llS(h.hLL):to+', '+CFG.ctry,'driving'))}" target="_blank" rel="noopener">Taxi / driving time</a>${LOC.pos&&h.hLL?`<a href="${esc(gDir(llS(LOC.pos),llS(h.hLL),'transit'))}" target="_blank" rel="noopener">From where I am now</a>`:''}</div>
+ <div class="lvl">${lk(liveLinks(fr,to,h.last.ll,h.hLL,'transit'))}<a href="${esc(gDir(nmQ(fr),nmQ(to),'driving'))}" target="_blank" rel="noopener">Taxi / driving time</a>${LOC.pos&&h.hLL?`<a href="${esc(gDir(llS(LOC.pos),nmQ(to),'transit'))}" target="_blank" rel="noopener">From where I am now</a>`:''}</div>
  <p class="sub" style="margin:6px 0 0">${esc(CFG.lastNote)}</p></div>`}
 
 // ---------- show / pick / detail additions ----------
@@ -1428,7 +1438,7 @@ function locUI(){document.querySelectorAll('.locbar').forEach(el=>{const on=LOC.
  else if(LOC.err)msg=`<span class="sub" style="color:var(--red)">${esc(LOC.err)}</span>`;
  else if(!LOC.pos)msg='<span class="sub">Finding you…</span>';
  else{const t=locTarget(),age=Math.round((Date.now()-LOC.at)/1000),h=cur>=0?homeInfo(D.days[cur]):null;
-  msg=`<span class="sub">Live · ±${LOC.acc} m · updated ${age<10?'just now':age+' s ago'}</span>`+(t?`<span>${D.days[cur].date===todayStr?'Next stop':'Selected stop'}: <b>${esc(t.place)}</b> — ${kmTxt(hav(LOC.pos,t.ll))} away</span><a href="${esc(gDir(llS(LOC.pos),llS(t.ll),'transit'))}" target="_blank" rel="noopener">Transit from here</a><a href="${esc(gDir(llS(LOC.pos),llS(t.ll),'walking'))}" target="_blank" rel="noopener">Walk from here</a>`:'')+(h&&h.hLL?`<a href="${esc(gDir(llS(LOC.pos),llS(h.hLL),'transit'))}" target="_blank" rel="noopener">Back to hotel from here</a>`:'')}
+  msg=`<span class="sub">Live · ±${LOC.acc} m · updated ${age<10?'just now':age+' s ago'}</span>`+(t?`<span>${D.days[cur].date===todayStr?'Next stop':'Selected stop'}: <b>${esc(t.place)}</b> — ${kmTxt(hav(LOC.pos,t.ll))} away</span><a href="${esc(gDir(llS(LOC.pos),nmQ(t.place),'transit'))}" target="_blank" rel="noopener">Transit from here</a><a href="${esc(gDir(llS(LOC.pos),nmQ(t.place),'walking'))}" target="_blank" rel="noopener">Walk from here</a>`:'')+(h&&h.hLL?`<a href="${esc(gDir(llS(LOC.pos),nmQ(D.days[cur].hotel),'transit'))}" target="_blank" rel="noopener">Back to hotel from here</a>`:'')}
  el.innerHTML=`<button type="button" class="bt sm${on?'':' alt'}" data-loc="t" aria-pressed="${on}">${on?'Live location: on':'Show my live location'}</button>${on&&LOC.pos&&REAL.maps.length?'<button type="button" class="bt alt sm" data-loc="c">Centre on me</button>':''}${msg}`})}
 function locBars(){[['mapbox','afterend'],['mWrap','afterend']].forEach(([id,w])=>{const h=$(id);if(h&&!(h.nextElementSibling&&h.nextElementSibling.classList.contains('locbar')))h.insertAdjacentHTML(w,'<div class="locbar" role="group" aria-label="Live location"></div>')});locUI()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-loc]');if(!b)return;
@@ -1473,7 +1483,7 @@ function liveBoards(mode){const m=String(mode||''),a=[];
  return a}
 function exactRoute(fr,to,aLL,bLL){const a=[];
  if(CFG.cc==='kr'&&aLL&&bLL)a.push(['Exact route, exits & live arrivals (KakaoMap)',`https://map.kakao.com/link/by/publictransit/${enc(fr)},${aLL[0]},${aLL[1]}/${enc(to)},${bLL[0]},${bLL[1]}`]);
- a.push([CFG.cc==='kr'?'Same route in Google Maps':'Exact route, exits & next departures (Google Maps)',gDir(aLL?llS(aLL):fr+', '+CFG.ctry,bLL?llS(bLL):to+', '+CFG.ctry,'transit')]);return a}
+ a.push([CFG.cc==='kr'?'Same route in Google Maps':'Exact route, exits & next departures (Google Maps)',gDir(nmQ(fr),nmQ(to),'transit')]);return a}
 function legSteps(d,l){const fr=plc(l.fr,d),to=plc(l.to,d),{aLL,bLL}=legEnds(d,l),walk=/^walk/i.test(l.mode);const arr=fmtT(toMin(l.t)+(+l.min||0));
  const ex=(String(l.how)+' '+String(l.tip)).match(/exits?\s*\d+[A-Za-z]?|출구\s*\d+|\d+번\s*출구/gi);
  const steps=walk?[`Leave <b>${esc(fr)}</b> at ${esc(l.t)} and walk to <b>${esc(to)}</b> (~${l.min} min).`,markX(l.how)]
@@ -1482,7 +1492,7 @@ function legSteps(d,l){const fr=plc(l.fr,d),to=plc(l.to,d),{aLL,bLL}=legEnds(d,l
     l.fare?`Pay with <b>${esc(l.pay||'card')}</b>: ${MON(l.fare)} · ${sgd(l.fare)} per person${N>1?` (${MON(l.fare*N)} for ${N})`:''}.`:`Pay: ${esc(l.pay&&l.pay!=='-'?l.pay:'free')}.`,
     `Arrive about <b>${esc(arr)}</b> at <b>${esc(to)}</b>${ex?` — use <mark class="exit">${esc(ex[ex.length-1])}</mark>`:' — check the exit in the route link below'}.`];
  if(l.tip)steps.push(`<span class="sub">Tip: ${markX(l.tip)}</span>`);
- return `<ol class="lstep">${steps.map(x=>`<li>${x}</li>`).join('')}</ol><div class="lvl">${lk(walk?[['Walking route',gDir(aLL?llS(aLL):fr+', '+CFG.ctry,bLL?llS(bLL):to+', '+CFG.ctry,'walking')]]:exactRoute(fr,to,aLL,bLL).concat(liveBoards(l.mode)))}</div>`}
+ return `<ol class="lstep">${steps.map(x=>`<li>${x}</li>`).join('')}</ol><div class="lvl">${lk(walk?[['Walking route',gDir(nmQ(fr),nmQ(to),'walking')]]:exactRoute(fr,to,aLL,bLL).concat(liveBoards(l.mode)))}</div>`}
 const _renderLegs2=renderLegs;
 renderLegs=function(){_renderLegs2();const rows=$('legs').querySelectorAll('tbody tr');const list=cur<0?D.days.flatMap((d,k)=>d.legs.filter(l=>CFG.main.test(l.mode)).map(l=>[d,l])):D.days[cur].legs.map(l=>[D.days[cur],l]);
  list.forEach(([d,l],i)=>{const td=rows[i]&&rows[i].cells[2];if(td)td.insertAdjacentHTML('beforeend',`<details class="lsteps"><summary>Step by step: exits &amp; live times</summary>${legSteps(d,l)}</details>`)})};
@@ -1502,7 +1512,7 @@ function legBetween(d,a,b){const ta=toMin(a.t),tb=toMin(b.t),tok=x=>String(x||''
  const road=hav(a.ll,b.ll)*1.35,ok=l=>{const m=+l.min||0;if(!m)return false;const v=road/(m/60);return road<1.2?false:v>=1.5&&v<=330};
  const bt=new Set(tok(b.place+' '+b.what)),c=d.legs.filter(l=>{const t=toMin(l.t);return t>=ta-5&&t<=tb&&ok(l)});if(!c.length)return null;
  const sc=l=>tok(l.to).filter(w=>bt.has(w)).length;let best=null,bs=-1;c.forEach(l=>{const v=sc(l)*10+(toMin(l.t)<tb?1:0);if(v>=bs){bs=v;best=l}});return best}
-function hopHTML(d,a,b){const leg=legBetween(d,a,b),o=hopEst(a,b,leg),A=llS(a.ll),Bq=llS(b.ll);const fast=[o.pt&&['pt',o.pt.min],o.taxiOk&&['taxi',o.taxiMin],o.walk&&['walk',o.walk]].filter(Boolean).sort((x,y)=>x[1]-y[1])[0];
+function hopHTML(d,a,b){const leg=legBetween(d,a,b),o=hopEst(a,b,leg),A=nmQ(plc(a.place,d)),Bq=nmQ(plc(b.place,d));const fast=[o.pt&&['pt',o.pt.min],o.taxiOk&&['taxi',o.taxiMin],o.walk&&['walk',o.walk]].filter(Boolean).sort((x,y)=>x[1]-y[1])[0];
  const opt=(k,html)=>`<span class="hopt${fast&&fast[0]===k?' best':''}">${html}</span>`;
  return `<div class="hop"><div class="hopl">${kmTxt(o.km)} to ${esc(b.place)}</div><div class="hopo">
  ${o.pt?opt('pt',`<b>${o.pt.planned?esc(o.pt.mode):'Bus / subway'}</b> ~${o.pt.min} min${o.pt.fare?` · ${MON(o.pt.fare)} pp`:''}${o.pt.planned?'':' <i>(est.)</i>'}`):''}
@@ -1574,9 +1584,9 @@ function tmShown(){return TM.items.filter(o=>(TM.f==='all'?o.kind!=='move':TM.f=
 const tmDays=o=>o.ds?(o.ds.length>1?`Days ${o.ds[0]+1}–${o.ds[o.ds.length-1]+1}`:`Day ${o.ds[0]+1}`):`Day ${o.di+1}`;
 function tmIcon(o,on){const c=o.kind==='hotel'?TMK.hotel[1]:o.kind==='food'?TMK.food[1]:o.kind==='move'?TMK.move[1]:(CITY[dayCity(D.days[o.di])]||TMK.sight[1]);
  const lbl=o.kind==='hotel'?'H':o.kind==='food'?tmLetter(o):o.kind==='move'?'•':o.di+1;return pin(lbl,on?'#0e2a33':c,on||o.kind==='hotel')}
-function tmPopup(o){const dst=llS(o.ll),q=enc(o.place);
+function tmPopup(o){const dst=nmQ(o.place),q=enc(o.place);
  return `<div class="tmpop"><b>${esc(o.kind==='hotel'?o.place:o.what)}</b><span class="sub">${esc(TMK[o.kind][0].replace(/s$/,''))} · ${esc(tmDays(o))}${o.t?' · '+esc(o.t):''}${o.pick?' · <span class="tmpk">your pick</span>':''}${LOC.pos?' · '+kmTxt(hav(LOC.pos,o.ll))+' from you':''}</span>
- <a href="https://www.google.com/maps/search/?api=1&query=${esc(dst)}" target="_blank" rel="noopener">Google Maps</a>${LOC.pos?`<a href="${esc(gDir(llS(LOC.pos),dst,'transit'))}" target="_blank" rel="noopener">Transit from me</a><a href="${esc(gDir(llS(LOC.pos),dst,'walking'))}" target="_blank" rel="noopener">Walk from me</a>`:`<a href="https://www.google.com/maps/dir/?api=1&destination=${esc(dst)}" target="_blank" rel="noopener">Directions</a>`}${o.kind!=='hotel'?`<a href="#" data-tmgo="${o.di}|${o.k}">Open in Route</a>`:''}</div>`}
+ <a href="https://www.google.com/maps/search/?api=1&query=${enc(nmQ(o.place))}" target="_blank" rel="noopener">Google Maps</a>${LOC.pos?`<a href="${esc(gDir(llS(LOC.pos),dst,'transit'))}" target="_blank" rel="noopener">Transit from me</a><a href="${esc(gDir(llS(LOC.pos),dst,'walking'))}" target="_blank" rel="noopener">Walk from me</a>`:`<a href="https://www.google.com/maps/dir/?api=1&destination=${esc(dst)}" target="_blank" rel="noopener">Directions</a>`}${o.kind!=='hotel'?`<a href="#" data-tmgo="${o.di}|${o.k}">Open in Route</a>`:''}</div>`}
 function tmControls(){
  const cnt=k=>TM.items.filter(o=>(k==='all'?o.kind!=='move':o.kind===k)&&(TM.day<0||(o.ds?o.ds.includes(TM.day):o.di===TM.day))).length;
  $('tmF').innerHTML=[['all','All'],['hotel','Hotels'],['food','Restaurants'],['sight','Sights'],['move','Transport']].map(([k,l])=>`<button type="button" data-f="${k}" aria-pressed="${TM.f===k}">${l} (${cnt(k)})</button>`).join('');
@@ -1759,7 +1769,7 @@ pushFrom=function(v){if(cur<0)return;const d=D.days[cur],ed=edDay(cur),inp=$('pf
 // ---------- bus / line numbers between stops ----------
 function goFor6(d,s){if(!s)return '';if(s.home)return s.go||GO6[d.hotel]||'';if(s.go)return s.go;return GO6[s.place]||''}
 function exactLink6(a,b){if(CFG.cc==='kr'&&a.ll&&b.ll)return ['Exact bus / subway number (KakaoMap)',`https://map.kakao.com/link/by/publictransit/${enc(a.place)},${a.ll[0]},${a.ll[1]}/${enc(b.place)},${b.ll[0]},${b.ll[1]}`];
- return ['Exact bus / MRT number (Google Maps)',gDir(a.ll?llS(a.ll):a.place+', '+CFG.ctry,b.ll?llS(b.ll):b.place+', '+CFG.ctry,'transit')]}
+ return ['Exact bus / MRT number (Google Maps)',gDir(nmQ(a.place),nmQ(b.place),'transit')]}
 const _hopHTML6=hopHTML;
 hopHTML=function(d,a,b){let h=_hopHTML6(d,a,b);const leg=legBetween(d,a,b);
  const plan=!b.swap&&!b.home&&leg&&!/^(walk|taxi)$/i.test(String(leg.mode).trim())&&leg.how?leg.how:'';const go=goFor6(d,b);const ex=exactLink6(a,b);
@@ -1894,7 +1904,7 @@ renderBook6();renderAnn6();
 try{const f=sessionStorage.getItem(TRIP.key+'flash6');if(f){sessionStorage.removeItem(TRIP.key+'flash6');setTimeout(()=>flash(f),400)}}catch(e){}
 
 // ---------- stickers / icons on every stop ----------
-const ICK6=[[/night market|야시장|夜市/i,'🏮'],[/fish market|jagalchi|noryangjin|seafood|hoe\b|clam|eel|galchi|oyster/i,'🦀'],[/bbq|black pork|samgyeop|galbi|beef|bulgogi|grill|boar|pork belly|chicken wing/i,'🍖'],[/fried chicken|chimaek|hot-star|chicken/i,'🍗'],[/noodle|guksu|kalguksu|milmyeon|naengmyeon|ramen|beef noodle|dakhanmari/i,'🍜'],[/soup|haejang|gukbap|samgyetang|bokguk|jjigae|stew/i,'🥣'],[/dumpling|xiao long bao|din tai fung|kyoja/i,'🥟'],[/toast|bakery|bread|bun|hotteok|danbing|pineapple cake/i,'🥐'],[/taro|tea set|teahouse|green tea|soy milk/i,'🍵'],[/cafe|coffee/i,'☕'],[/market|shopping|olive young|daiso|dept|department|mall|souvenir|pop-up/i,'🛍️'],[/temple|grotto|shrine|bongeunsa|yonggungsa|bulguksa/i,'⛩️'],[/palace|hanok|wolji|tomb|memorial hall|museum|folk/i,'🏯'],[/waterfall/i,'💦'],[/beach|coast|sea|cliff|rock|skywalk|lighthouse|pier|lake|island|river|cruise|stream/i,'🌊'],[/hallasan|mountain|peak|ilchulbong|oreum|trail|hike|forest|tree|alishan/i,'⛰️'],[/garden|park|camellia|flower|grassland|farm|sheep/i,'🌸'],[/lantern/i,'🏮'],[/cat village/i,'🐱'],[/tower|observatory|seoul sky|101|n seoul/i,'🗼'],[/hot spring/i,'♨️'],[/cable car|capsule|log cart|gondola/i,'🚡'],[/busking|walking street|night view|lights|ddp/i,'✨'],[/library|book/i,'📚'],[/street|village|alley|old street|-gil|dong\b/i,'🏘️']];
+const ICK6=[[/night market|야시장|夜市/i,'🏮'],[/fish market|jagalchi|noryangjin|seafood|hoe\b|clam|eel|galchi|oyster/i,'🦀'],[/bbq|black pork|samgyeop|galbi|beef|bulgogi|grill|boar|pork belly|chicken wing/i,'🍖'],[/fried chicken|chimaek|hot-star|chicken/i,'🍗'],[/noodle|guksu|kalguksu|milmyeon|naengmyeon|ramen|beef noodle|dakhanmari/i,'🍜'],[/soup|haejang|gukbap|samgyetang|bokguk|jjigae|stew/i,'🥣'],[/dumpling|xiao long bao|din tai fung|kyoja/i,'🥟'],[/toast|bakery|bread|bun|hotteok|danbing|pineapple cake/i,'🥐'],[/taro|tea set|teahouse|green tea|soy milk/i,'🍵'],[/cafe|coffee/i,'☕'],[/market|shopping|olive young|daiso|dept|department|mall|souvenir|pop-up/i,'🛍️'],[/temple|grotto|shrine|bongeunsa|yonggungsa|bulguksa/i,'⛩️'],[/palace|hanok|wolji|tomb|memorial hall|museum|folk/i,'🏯'],[/waterfall/i,'💦'],[/beach|coast|sea|cliff|rock|skywalk|lighthouse|pier|lake|island|river|cruise|stream/i,'🌊'],[/hallasan|mountain|peak|ilchulbong|oreum|trail|hike|forest|tree|alishan/i,'⛰️'],[/garden|park|camellia|flower|grassland|farm|sheep/i,'🌸'],[/lantern/i,'🏮'],[/cat village/i,'🐱'],[/tower|observatory|seoul sky|101|n seoul/i,'🗼'],[/hot spring/i,'♨️'],[/cable car|capsule|log cart|gondola/i,'🚡'],[/busking|walking street|night view|lights|ddp/i,'🌃'],[/library|book/i,'📚'],[/street|village|alley|old street|-gil|dong\b/i,'🏘️']];
 const TYK6={Hotel:'🏨',Flight:'✈️',Breakfast:'🍳',Lunch:'🍱',Dinner:'🍽️',Cafe:'☕',Night:'🌙',Sight:'📍'};
 function icon6(s){if(!s)return '📍';if(s.home)return '🛏️';if(s.type==='Flight')return '✈️';if(s.type==='Hotel')return '🏨';
  if(s.type==='Transport'){const w=s.what||'';return /KTX|HSR|ITX|train|AREX|TRA|Pingxi|MRT/i.test(w)?'🚄':/bus|shuttle|7329|7322|849|1062/i.test(w)?'🚌':/car|drive|tour/i.test(w)?'🚐':/ferry|boat/i.test(w)?'⛴️':'🧳'}
@@ -2047,6 +2057,29 @@ const xlName=()=>`${TRIP.country} expenses ${stamp()}.xlsx`,bkName=()=>`${TRIP.c
 $('exXl9').addEventListener('click',()=>{save(buildXl(),xlName());msg('Excel file downloaded.')});
 $('exBk9').addEventListener('click',()=>{save(buildBk(),bkName());msg('Backup file downloaded.')});
 $('exXlS9').addEventListener('click',()=>share(buildXl(),xlName(),TRIP.country+' expenses'));
+
+// ---------- trip plan + all options → Excel ----------
+function buildPlanXl(){const r=rate(),L=LOCL8,mine=hcGet(),gm=n=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(nmQ(n));
+ const hp=(d,p)=>/^(hotel|your hotel)$/i.test(String(p||'').trim())&&d.hotel&&d.hotel!=='-'?d.hotel:p;
+ const days=[['Day','Date','Weekday','Plan','Area','Sleep at',`Day cost for ${N} (${L})`,`Per person (${L})`,'Per person (S$)','Weather','Wear','Rain plan']].concat(D.days.map((d,i)=>[i+1,d.date,d.dow,d.plan,dayCity(d),d.hotel,+d.cost||0,(+d.cost||0)/N,(+d.cost||0)/N/r,d.weather||'',d.wear||'',d.planB||'']));
+ const plan=[['Day','Date','Time','Stop','Place','Type','Status',`Cost for ${N} (${L})`,`Per person (${L})`,'Per person (S$)','Opening hours','Notes','Google Maps']];
+ const opts=[['Day','Date','Time','Stop (in your plan now)','Option','Chosen?']];
+ const hops=[['Day','Date','From','To','Distance (km)','Way','Minutes',`Cost per person (${L})`,'Details','Added by you?','Directions (Google Maps)']];
+ D.days.forEach((d,i)=>{let prev=null;
+  d.stops.forEach(s=>{const p=hp(d,s.place);plan.push([i+1,d.date,s.t||'',s.what||'',p||'',s.type||'',s.off?'Taken out':'In plan',+s.krw||0,(+s.krw||0)/N,(+s.krw||0)/N/r,s.hours||'',s.notes||'',p?gm(p):'']);
+   const o=swapOpts6(i,s);if(o)o.opts.forEach(([v,l])=>opts.push([i+1,d.date,s.t||'',s.what||'',String(l).replace(/^Plan: /,'Plan: '),String(v)===String(o.sel)?'Yes':'']));
+   if(!s.off&&s.ll){if(prev&&!(prev.ll[0]===s.ll[0]&&prev.ll[1]===s.ll[1])){const leg=legBetween(d,prev,s),e=hopEst(prev,s,leg),fr=hp(d,prev.place),to=hp(d,s.place),dir=`https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(nmQ(fr))}&destination=${encodeURIComponent(nmQ(to))}&travelmode=transit`,km=Math.round(e.km*10)/10;
+    if(e.pt)hops.push([i+1,d.date,fr,to,km,e.pt.planned?String(e.pt.mode):'Bus / subway (est.)',e.pt.min,e.pt.planned&&e.pt.fare!=null?+e.pt.fare:'',e.pt.planned&&leg&&leg.how?leg.how:'','',dir]);
+    if(e.taxiOk)hops.push([i+1,d.date,fr,to,km,'Taxi',e.taxiMin,e.taxiFare/Math.min(N,4),`~${MON(e.taxiFare)} per taxi`,'',dir.replace('=transit','=driving')]);
+    if(e.walk)hops.push([i+1,d.date,fr,to,km,'Walk',e.walk,0,'','',dir.replace('=transit','=walking')]);
+    (mine[hcKey(d,prev,s)]||[]).forEach(m=>hops.push([i+1,d.date,fr,to,km,(m.type==='Other'?'':m.type+' ')+(m.name||''),m.min!==''?+m.min:'',m.cost!==''&&m.cost!=null?+m.cost:'',m.note||'','Yes',dir]))}
+    prev=s}})});
+ return xlsx([['Trip plan',plan,[6,12,8,40,32,10,10,14,14,12,18,40,50]],['Getting there',hops,[6,12,30,30,10,26,9,14,40,10,50]],['Other options',opts,[6,12,8,40,50,9]],['Days',days,[6,12,10,60,18,26,16,14,12,16,16,30]]])}
+const planName=()=>`${TRIP.country} trip plan ${stamp()}.xlsx`;
+card.querySelector('h4').insertAdjacentHTML('beforebegin',`<h4>Trip plan in Excel</h4><div class="sub">Four sheets: every stop with costs and Google Maps links, all ways of getting between stops (including the ones you added), the other options for each stop, and a day summary.</div><div class="ctl"><button class="bt" type="button" id="exPlan9">Download trip plan (.xlsx)</button></div>`);
+const dlPlan=()=>{try{save(buildPlanXl(),planName());msg('Trip plan Excel downloaded.')}catch(e){msg('Sorry, the Excel file could not be made.');console.error(e)}};
+$('exPlan9').addEventListener('click',dlPlan);
+{const hd=document.querySelector('header.top .kpis');if(hd){hd.insertAdjacentHTML('afterend','<button type="button" class="xlhd" id="exPlanTop">⬇ Excel trip plan</button>');$('exPlanTop').addEventListener('click',dlPlan)}}
 $('exBkS9').addEventListener('click',()=>share(buildBk(),bkName(),TRIP.country+' trip backup'));
 if(canShare(new File(['x'],'t.json',{type:'application/json'}))){$('exXlS9').hidden=false;$('exBkS9').hidden=false}
 $('exRs9').addEventListener('click',()=>$('exIn9').click());
@@ -2062,8 +2095,157 @@ $('exIn9').addEventListener('change',async e=>{const f=e.target.files[0];e.targe
 applyAll();
 const h=location.hash.match(/^#day-(\d+)$/);
 show(h?Math.min(+h[1],ND)-1:-1,0);
+// ---------- your own travel options (+ Add) on every "getting there" box ----------
+const HCK=TRIP.key+'hopmine';
+const hcGet=()=>{try{return JSON.parse(localStorage.getItem(HCK)||'{}')||{}}catch(e){return {}}};
+const hcSet=v=>{try{localStorage.setItem(HCK,JSON.stringify(v))}catch(e){}};
+const hcKey=(d,a,b)=>(d.date||'')+'|'+a.place+'>'+b.place;
+const HCI={Bus:'🚌',MRT:'🚇',Train:'🚆',Taxi:'🚕',Walk:'🚶',Bike:'🚲',Ferry:'⛴️',Other:'📍'};
+const hcEsc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hcRedraw=()=>{const y=scrollY;const n=(D.days[cur]||{stops:[0]}).stops.length;show(cur,Math.max(0,Math.min(sel,n-1)));scrollTo(0,y)};
+const _hopHTMLmine=hopHTML;
+hopHTML=function(d,a,b){let h=_hopHTMLmine(d,a,b);const k=hcKey(d,a,b),mine=hcGet()[k]||[];
+ const chips=mine.map((o,i)=>`<span class="hopt hmine"><b>${hcEsc(o.type==='Other'&&o.name?o.name:o.type)}</b>${o.name&&o.type!=='Other'?' '+hcEsc(o.name):''}${o.min?` ~${+o.min} min`:''}${o.cost!==''&&o.cost!=null?` · ${+o.cost?MON(+o.cost)+' pp':'free'}`:''}${o.note?` <i>· ${hcEsc(o.note)}</i>`:''}<button type="button" class="hdel" data-hdel="${hcEsc(k)}|${i}" title="Remove" aria-label="Remove this option">×</button></span>`).join('');
+ const add=`<div class="hadd" data-hk="${hcEsc(k)}">${chips?`<div class="hopo hmrow">${chips}</div>`:''}<button type="button" class="hplus" data-hplus="1">＋ Add your own option</button></div>`;
+ const i=h.lastIndexOf('</div>');return i>0?h.slice(0,i)+add+h.slice(i):h+add};
+document.addEventListener('click',e=>{
+ if(e.target.closest('.hform')&&!e.target.closest('.hcancel')){e.stopPropagation();return}
+ const p=e.target.closest('[data-hplus]');
+ if(p){e.preventDefault();e.stopPropagation();const box=p.closest('.hadd');if(box.querySelector('.hform'))return;
+  p.insertAdjacentHTML('beforebegin',`<form class="hform"><select name="type" aria-label="Type">${Object.keys(HCI).map(t=>`<option>${t}</option>`).join('')}</select><input name="name" placeholder="e.g. Bus 201, Uber" aria-label="Name or number"><input name="min" type="number" min="0" inputmode="numeric" placeholder="min" aria-label="Minutes"><input name="cost" type="number" min="0" step="any" inputmode="decimal" placeholder="${hcEsc(TRIP.cur||'')} pp" aria-label="Cost per person"><input name="note" placeholder="Note (optional)" aria-label="Note"><button type="submit" class="hsave">Add</button><button type="button" class="hcancel">Cancel</button></form>`);
+  p.hidden=true;box.querySelector('.hform input[name=name]').focus();return}
+ const c=e.target.closest('.hcancel');if(c){e.preventDefault();e.stopPropagation();const box=c.closest('.hadd');c.closest('.hform').remove();box.querySelector('.hplus').hidden=false;return}
+ const x=e.target.closest('[data-hdel]');if(x){e.preventDefault();e.stopPropagation();const v=x.dataset.hdel,j=v.lastIndexOf('|'),k=v.slice(0,j),n=+v.slice(j+1);const all=hcGet();if(all[k]){all[k].splice(n,1);if(!all[k].length)delete all[k];hcSet(all)}hcRedraw();return}
+},true);
+['keydown','keyup','input','change'].forEach(t=>document.addEventListener(t,e=>{if(e.target.closest&&e.target.closest('.hform'))e.stopPropagation()},true));
+document.addEventListener('submit',e=>{const f=e.target.closest('.hform');if(!f)return;e.preventDefault();
+ e.stopPropagation();const k=f.closest('.hadd').dataset.hk,v=Object.fromEntries(new FormData(f));
+ if(!v.name&&!v.min&&!v.cost&&!v.note){f.querySelector('input[name=name]').focus();return}
+ const all=hcGet();(all[k]=all[k]||[]).push({type:v.type,name:String(v.name||'').trim().slice(0,60),min:v.min,cost:v.cost,note:String(v.note||'').trim().slice(0,80)});hcSet(all);hcRedraw()},true);
+// ---------- fold / unfold each "getting there" box (+ / −) ----------
+const HOPOPEN=new Set();
+const _hopHTMLfold=hopHTML;
+hopHTML=function(d,a,b){const h=_hopHTMLfold(d,a,b),k=hcKey(d,a,b);const t=document.createElement('template');t.innerHTML=h.trim();const box=t.content.querySelector('.hop');if(!box)return h;
+ const open=HOPOPEN.has(k);box.classList.add('hfold');if(!open)box.classList.add('hc');box.dataset.fk=k;
+ const best=box.querySelector('.hopt.best')||box.querySelector('.hopt');const sum=best?best.textContent.replace(/\s*·\s*fastest/,'').replace(/\s+/g,' ').trim():'';
+ const l=box.querySelector('.hopl');const head=document.createElement('div');head.className='hhead';
+ head.innerHTML=`<button type="button" class="htog" aria-expanded="${open}" aria-label="${open?'Hide':'Show'} travel details">${open?'−':'+'}</button>`;
+ if(l){head.appendChild(l.cloneNode(true));l.remove()}
+ if(sum){const sp=document.createElement('span');sp.className='hsum';sp.textContent=sum;head.appendChild(sp)}
+ box.prepend(head);return t.innerHTML};
+document.addEventListener('click',e=>{const g=e.target.closest('.htog');if(!g)return;e.preventDefault();e.stopPropagation();
+ const box=g.closest('.hop');const k=box.dataset.fk;const open=box.classList.toggle('hc')===false;open?HOPOPEN.add(k):HOPOPEN.delete(k);
+ g.textContent=open?'−':'+';g.setAttribute('aria-expanded',open);g.setAttribute('aria-label',(open?'Hide':'Show')+' travel details');
+ document.querySelectorAll(`.hop[data-fk="${CSS.escape(k)}"]`).forEach(o=>{if(o===box)return;o.classList.toggle('hc',!open);const b=o.querySelector('.htog');if(b){b.textContent=open?'−':'+';b.setAttribute('aria-expanded',open)}})},true);
+// ---------- small Google Maps link on every stop box ----------
+(function(){
+ const list=document.getElementById('list');if(!list)return;
+ const q=n=>{n=String(n||'').trim();return /taiwan|台灣|臺灣/i.test(n)?n:n+', Taiwan'};
+ const url=n=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q(n));
+ let busy=false;
+ function add(){if(busy)return;busy=true;
+  try{const day=cur>=0?D.days[cur]:null;
+   list.querySelectorAll('.stop[data-s]').forEach(b=>{if(b.querySelector('.gm6')||!day)return;const st=day.stops[+b.dataset.s];if(!st||!st.place||/^flight/i.test(st.city||''))return;
+    let p=st.place;if(/^(hotel|your hotel)$/i.test(p)&&day.hotel&&day.hotel!=='-')p=day.hotel;
+    const box=b.querySelector(':scope > div');if(!box)return;const r=document.createElement('span');r.className='gm6r';
+    r.innerHTML=`<span class="gm6" role="link" tabindex="0" data-gm="${url(p).replace(/"/g,'&quot;')}" title="Open ${p.replace(/"/g,'&quot;')} in Google Maps">📍 Google Maps</span>`;box.appendChild(r)});
+  }catch(e){}
+  setTimeout(()=>{busy=false},0)}
+ const go=e=>{const g=e.target.closest('.gm6');if(!g)return false;e.preventDefault();e.stopPropagation();window.open(g.dataset.gm,'_blank','noopener');return true};
+ list.addEventListener('click',go,true);
+ list.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('gm6'))go(e)},true);
+ new MutationObserver(()=>{if(!busy)add()}).observe(list,{childList:true,subtree:true});
+ add();
+})();
 fromHash();addEventListener('hashchange',fromHash);
 
 }
+
+
+
+
 </script>
+<style>
+.tabs .tabcfg{margin-left:auto;opacity:.9;font-size:16px;padding:10px 12px}
+.tcov{position:fixed;inset:0;z-index:200;background:rgba(10,20,30,.45);display:grid;place-items:center;padding:16px}
+.tcbox{background:var(--bg,#fff);color:var(--ink,#111);border-radius:16px;max-width:420px;width:100%;max-height:85vh;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.tcbox h3{margin:0;padding:16px 18px 4px;font-size:18px}.tcbox>p{margin:0;padding:0 18px 10px;font-size:13px;color:var(--mute,#666)}
+.tclist{list-style:none;margin:0;padding:0 12px;overflow:auto;flex:1}
+.tclist li{display:flex;align-items:center;gap:8px;padding:8px;border:1px solid var(--line,#ddd);border-radius:10px;margin:0 0 6px;background:var(--bg,#fff);cursor:grab;user-select:none}
+.tclist li.off{opacity:.5}.tclist li.drag{outline:2px dashed var(--blue,#1a85cc)}
+.tclist li .gr{color:var(--mute,#888);font-size:18px;line-height:1}
+.tclist li label{flex:1;display:flex;gap:8px;align-items:center;cursor:pointer;font-weight:600}
+.tclist li button{border:1px solid var(--line,#ddd);background:transparent;color:inherit;border-radius:8px;width:32px;height:32px;cursor:pointer;font-size:14px}
+.tcbtns{display:flex;gap:8px;justify-content:space-between;padding:12px 18px 16px}
+.tcbtns button{min-height:38px;padding:0 16px;border-radius:10px;border:1px solid var(--line,#ddd);background:transparent;color:inherit;font-weight:700;cursor:pointer}
+.tcbtns .pri{background:var(--blue,#1a85cc);border-color:var(--blue,#1a85cc);color:#fff}
+</style>
+<script>
+// ---------- customizable tabs: reorder + show/hide, saved on this device ----------
+(function(){
+ const bar=document.getElementById('tabs');if(!bar)return;
+ const KEY=(window.TRIP&&TRIP.key?TRIP.key:(typeof TRIP!=='undefined'&&TRIP.key?TRIP.key:'trip-'))+'tabcfg';
+ let all=[];const scan=()=>{all=[...bar.querySelectorAll('button[data-t]')].map(b=>({k:b.dataset.t,l:b.textContent,b}))};
+ const load=()=>{try{return JSON.parse(localStorage.getItem(KEY)||'null')||{}}catch(e){return {}}};
+ const save=c=>{try{localStorage.setItem(KEY,JSON.stringify(c))}catch(e){}};
+ const gear=document.createElement('button');gear.type='button';gear.className='tabcfg';gear.title='Customize tabs';gear.setAttribute('aria-label','Customize tabs');gear.textContent='⚙︎ Tabs';
+ let busy=false;
+ function apply(){if(busy)return;busy=true;scan();const c=load(),ord=Array.isArray(c.order)?c.order:[],hid=new Set(Array.isArray(c.hidden)?c.hidden:[]);hid.delete('route');
+  const list=all.slice().sort((a,b)=>{const ia=ord.indexOf(a.k),ib=ord.indexOf(b.k);return (ia<0?999+all.indexOf(a):ia)-(ib<0?999+all.indexOf(b):ib)});
+  list.forEach(t=>{bar.appendChild(t.b);t.b.hidden=hid.has(t.k)&&t.b.getAttribute('aria-selected')!=='true'});if(all.length)bar.appendChild(gear);setTimeout(()=>{busy=false},0)}
+ gear.addEventListener('click',e=>{e.stopPropagation();openCfg()});
+ function openCfg(){scan();const c=load(),ord=Array.isArray(c.order)?c.order:[];let hid=new Set(Array.isArray(c.hidden)?c.hidden:[]);
+  let items=all.slice().sort((a,b)=>{const ia=ord.indexOf(a.k),ib=ord.indexOf(b.k);return (ia<0?999+all.indexOf(a):ia)-(ib<0?999+all.indexOf(b):ib)}).map(t=>t.k);
+  const lab=k=>all.find(t=>t.k===k).l;
+  const ov=document.createElement('div');ov.className='tcov';
+  ov.innerHTML='<div class="tcbox" role="dialog" aria-modal="true" aria-label="Customize tabs"><h3>Customize tabs</h3><p>Drag to reorder (or use the arrows). Untick a tab to hide it. Saved on this device.</p><ul class="tclist"></ul><div class="tcbtns"><button type="button" data-a="reset">Reset</button><span style="display:flex;gap:8px"><button type="button" data-a="cancel">Cancel</button><button type="button" class="pri" data-a="save">Save</button></span></div></div>';
+  const ul=ov.querySelector('.tclist');
+  function draw(){ul.innerHTML=items.map((k,i)=>`<li draggable="true" data-k="${k}" class="${hid.has(k)?'off':''}"><span class="gr">⋮⋮</span><label><input type="checkbox" ${hid.has(k)?'':'checked'} ${k==='route'?'disabled title="Always shown"':''}> ${lab(k).replace(/[&<>]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[m]))}</label><button type="button" data-mv="-1" ${i?'':'disabled'} aria-label="Move up">▲</button><button type="button" data-mv="1" ${i<items.length-1?'':'disabled'} aria-label="Move down">▼</button></li>`).join('')}
+  draw();
+  ul.addEventListener('change',e=>{const li=e.target.closest('li');if(!li)return;const k=li.dataset.k;e.target.checked?hid.delete(k):hid.add(k);li.classList.toggle('off',!e.target.checked)});
+  ul.addEventListener('click',e=>{const b=e.target.closest('[data-mv]');if(!b)return;const k=b.closest('li').dataset.k,i=items.indexOf(k),j=i+ +b.dataset.mv;if(j<0||j>=items.length)return;items.splice(i,1);items.splice(j,0,k);draw()});
+  let dk=null;
+  ul.addEventListener('dragstart',e=>{const li=e.target.closest('li');if(!li)return;dk=li.dataset.k;li.classList.add('drag');e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain',dk)}catch(_){}});
+  ul.addEventListener('dragover',e=>{if(!dk)return;e.preventDefault();const li=e.target.closest('li');if(!li||li.dataset.k===dk)return;const r=li.getBoundingClientRect(),after=e.clientY>r.top+r.height/2;items.splice(items.indexOf(dk),1);items.splice(items.indexOf(li.dataset.k)+(after?1:0),0,dk);draw();ul.querySelector(`[data-k="${dk}"]`).classList.add('drag')});
+  ul.addEventListener('dragend',()=>{dk=null;draw()});
+  const close=()=>{ov.remove();document.removeEventListener('keydown',esc)};const esc=e=>{if(e.key==='Escape')close()};document.addEventListener('keydown',esc);
+  ov.addEventListener('click',e=>{if(e.target===ov)return close();const a=e.target.closest('[data-a]');if(!a)return;
+   if(a.dataset.a==='cancel')close();
+   if(a.dataset.a==='reset'){items=all.map(t=>t.k);hid=new Set();draw()}
+   if(a.dataset.a==='save'){hid.delete('route');save({order:items,hidden:[...hid]});apply();close()}});
+  document.body.appendChild(ov);ul.querySelector('button,input')?.focus()}
+ window.addEventListener('hashchange',()=>setTimeout(apply,0));
+ new MutationObserver(()=>{if(!busy&&bar.querySelector('button[data-t]')&&!bar.contains(gear))apply()}).observe(bar,{childList:true});
+ apply();
+})();
+</script>
+<style>
+.stop .gm6{display:inline-flex;align-items:center;gap:3px;margin-left:6px;padding:1px 8px;border-radius:999px;border:1px solid currentColor;color:#1a73e8;font-size:12px;font-weight:700;line-height:1.6;cursor:pointer;white-space:nowrap;vertical-align:middle}
+.stop .gm6:hover{background:#1a73e8;color:#fff}
+.stop .gm6r{display:block;margin-top:4px}
+</style>
+
+<style>
+.hadd{margin-top:6px}.hmrow{margin-bottom:6px}
+.hopt.hmine{border-style:dashed;border-color:#8a4fbf;display:inline-flex;align-items:center;gap:4px}
+.hdel{border:0;background:transparent;color:var(--mute);font-size:16px;line-height:1;cursor:pointer;padding:0 0 0 4px}.hdel:hover{color:#d9363e}
+.hplus{border:1px dashed var(--line);background:transparent;color:var(--blue);border-radius:999px;padding:3px 12px;font-weight:700;font-size:13px;cursor:pointer}
+.hplus:hover{border-color:var(--blue)}
+.hform{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.hform select,.hform input{min-height:34px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);padding:0 8px;font:inherit;font-size:13px}
+.hform input[name=name]{flex:1 1 9em}.hform input[name=min]{width:5.5em}.hform input[name=cost]{width:7em}.hform input[name=note]{flex:1 1 10em}
+.hform button{min-height:34px;border-radius:8px;padding:0 12px;font-weight:700;cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--ink)}
+.hform .hsave{background:var(--blue);border-color:var(--blue);color:#fff}
+</style>
+<style>
+.hop.hfold .hhead{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.hop.hfold .hhead .hopl{margin:0}
+.htog{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--blue);background:var(--bg);color:var(--blue);font:800 17px/1 "Gothic A1",sans-serif;display:grid;place-items:center;cursor:pointer;padding:0}
+.htog:hover{background:var(--blue);color:#fff}
+.hop.hfold .hsum{display:none;font-size:12px;color:var(--mute);font-weight:600}
+.hop.hfold.hc .hsum{display:inline}
+.hop.hfold.hc>*:not(.hhead){display:none!important}
+.hop.hfold>*:not(.hhead){margin-left:34px}
+</style>
+<style>.xlhd{margin-top:10px;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.18);color:#fff;border-radius:999px;padding:5px 14px;font:700 13px "Gothic A1",sans-serif;cursor:pointer}.xlhd:hover{background:rgba(255,255,255,.3)}</style>
 </body></html>
